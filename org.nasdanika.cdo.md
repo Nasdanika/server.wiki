@@ -5,7 +5,7 @@ This bundle provides the following classes and interfaces:
 * _**RepositoryProvider**_ interface shall be implemented by components which provide repositories for the **ServerComponent**
 * **ServerComponent** exposes one or more CDO repositories over JVM or TCP transports.
 
-## Sample server component definition
+### Sample server component definition
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" immediate="true" name="Credit Cards">
