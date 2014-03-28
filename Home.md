@@ -5,4 +5,4 @@ This repository contains Nasdanika open source components, mostly focused around
 ## CDO Bundles
 Nasdanika CDO bundles allow to declaratively assemble CDO server applications and to enroll CDO transactions into distributed JTA XA transactions.
 
-* **[[org.nasdanika.cdo|cdo]]** bundle provides OSGi components for CDO repositories, servers, and repository initializers to register packages and load initial data.
+* **[[org.nasdanika.cdo]]** bundle provides OSGi components for CDO repositories, servers, and repository initializers to register packages and load initial data.
