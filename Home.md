@@ -7,3 +7,4 @@ Nasdanika CDO bundles allow to declaratively assemble CDO server applications an
 
 * **[[org.nasdanika.cdo]]** bundle provides OSGi components for CDO repositories, servers, and repository initializers to register packages and load initial data.
 * **[[org.nasdanika.cdo.h2]]** bundle contains a repository provider component for H2.
+* **[[org.nasdanika.cdo.xa]]** enables CDO XA transactions to participate in JTA XA transactions.
