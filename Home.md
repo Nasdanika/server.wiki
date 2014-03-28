@@ -1,1 +1,3 @@
-Welcome to the nasdanika wiki!
+This repository contains Nasdanika open source components, mostly focused around [OSGi/Equinox](http://en.wikipedia.org/wiki/Equinox_OSGi), and [EMF/CDO](http://www.eclipse.org/cdo/)
+
+* **org.nasdanika.web** is a web framework which operates with the concept of routes which can be bound to URL's and object-relative URL's. More information is available at [Web Routing Framework wiki page](http://www.nasdanika.com/wiki/doku.php?id=products:osgi:web:routing).
