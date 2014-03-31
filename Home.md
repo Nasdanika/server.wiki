@@ -10,7 +10,7 @@ Nasdanika CDO bundles allow to declaratively assemble CDO server applications an
 * **[[org.nasdanika.cdo]]** bundle provides OSGi components for CDO repositories, servers, and repository initializers to register packages and load initial data.
 * **[[org.nasdanika.cdo.h2]]** bundle contains a repository provider component for H2.
 * **[[org.nasdanika.cdo.xa]]** enables CDO XA transactions to participate in JTA XA transactions.
-* **[[org.nasdanika.cdo.web]]** provides routes and converters for CDO and EMF classes.
+* **[org.nasdanika.cdo.web](../tree/master/org.nasdanika.cdo.web)** provides routes and converters for CDO and EMF classes.
 
 ### Examples
 * **[org.nasdanika.examples.bank](../tree/master/org.nasdanika.examples.bank)** bundle contains a bank model which is used by the bank application. The model provides SystemOfRecord, Product, Customer, Account, Statement, Transaction and other classes.
