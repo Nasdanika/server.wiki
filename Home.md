@@ -13,6 +13,8 @@ Nasdanika CDO bundles allow to declaratively assemble CDO server applications an
 * **[[org.nasdanika.cdo.xa]]** enables CDO XA transactions to participate in JTA XA transactions.
 * **[org.nasdanika.cdo.web](../tree/master/org.nasdanika.cdo.web)** provides routes and converters for CDO and EMF classes.
 
+![Components assembly](http://www.nasdanika.com/wiki/lib/exe/fetch.php?media=products:cdo:components.png)
+
 ### Examples
 * **[org.nasdanika.examples.bank](../tree/master/org.nasdanika.examples.bank)** bundle contains a bank model which is used by the bank application. The model provides SystemOfRecord, Product, Customer, Account, Statement, Transaction and other classes.
 * **[org.nasdanika.examples.bank.app](../tree/master/org.nasdanika.examples.bank.app)** is a sample banking web application built on Nasdanika CDO/Web components.
