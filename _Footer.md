@@ -1,1 +1,0 @@
-[API Docs](http://www.nasdanika.org/server/apidocs/)
