@@ -25,4 +25,6 @@ models residing in [CDO](https://www.eclipse.org/cdo/) repositories.
 * Product binaries:
   * [Windows 64](http://www.nasdanika.org/examples/products/org.nasdanika.server-win32.win32.x86_64.zip)
   * [Linux x86 64](http://www.nasdanika.org/examples/products/org.nasdanika.server-linux.gtk.x86_64.zip)
+* [Foundation Server presentation](http://www.slideshare.net/PavelVlasov2/nasdanika-foundation-server)
+* [Nasdanika HTML presentation](http://www.slideshare.net/slideshow/embed_code/34274148)
  
