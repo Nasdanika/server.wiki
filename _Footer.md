@@ -1,1 +1,0 @@
-[API Docs](http://www.nasdanika.org/server/apidocs/) * P2 repository - ``http://www.nasdanika.org/server/repository``
