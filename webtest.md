@@ -80,6 +80,9 @@ execution time. A click on the method name scrolls the carousel to the screensho
 carousel. Note that Nasdanika WebTest detects and eliminates duplicate screenshots, therefore one screenshot can be associated with several 
 methods and a screenshot title can differ from the name clicked.   
 
+In the case of failure or error the details cell contains error type and message in addition to method description. A mouse click on the 
+error opens its stack trace. Another click hides the stack trace.
+
 ## Usage scenarios
 
 ### Single application
