@@ -1,18 +1,21 @@
 WebTest
 ===
 
-Nasdanika WebTest is a Web UI automated testing and documentation generation framework
+Nasdanika WebTest is a UI automated testing and documentation generation framework
 built on [Selenium WebDriver](http://www.seleniumhq.org/projects/webdriver/) and
-[JUnit](http://junit.org/).
+[JUnit](http://junit.org/). It can be used for automated testing of Web and mobile applications 
+by teams using [Acceptance Test-Driven Development](http://en.wikipedia.org/wiki/Acceptance_test-driven_development). 
 
-The framework provides JUnit test runner class and test suite runner classes which 
+The framework provides JUnit test runner and test suite runner classes which 
 generate an [HTML report](http://www.nasdanika.org/examples/test-report/) with detailed 
 screenshots after test/suite execution. Screenshots are collected transparently by 
-intercepting invocations of test, actor, and page methods.  
+intercepting invocations of test, actor, and page methods. Collected screenshots can be used for educational purposes - to show
+UI flows, and for quality reviews - to quickly explore how the target applications behaves on different browsers, devices and screen sizes. 
 
 The framework encourages separation of actor/page specification and implementation. 
 Such separation enables parallelization of development of tests and actor/page implementations against page specifications. 
-It also allows to write page/actor implementation-independent tests and run them against different implementations. 
+It also allows to write page/actor implementation-independent tests and run them against different implementations. The report provides 
+information about page/actor methods coverage which allows to track development progress in terms of delivered functionality.
 
 The framework also provides several annotations which allow to customize test execution and report generation.  
 
@@ -42,6 +45,13 @@ be ``My very complex test``.
 to appear in the report.
 * **[Pending](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Pending.html)** - test methods with this annotation are not executed
 but included into the report. Tests which don't call any page or actor methods are automatically marked as pending. 
+* **[Wait](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Wait.html)** - test/actor/page methods and page classes may use this annotation to 
+wait for a certain condition (e.g. visibility of a particular page element loaded using AJAX) before taking a screenshot and executing the method or initializing the page class.
+* **[Waits](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Waits.html)** - Composite wait - a collection of Wait annotations.
+* **[Screenshot](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Screenshot.html)** - Method annotation which allows to suppress taking screenshots or introduce a delay before taking a screenshot - 
+this can be useful when testing mobile applications in emulators.
+* **[ActorFactory](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/ActorFactory.html)** - A field annotation to inject actor factory OSGi service into a test class.
+* **[PageFactory](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/PageFactory.html)** - A field annotation to inject page factory OSGi service into a test class.
 
 ## Report structure
 
@@ -58,7 +68,10 @@ Click on items in the navigation panel loads item details to the details panel.
 ### Details panel
 
 #### Summary
-Report summary displays a table of test cases with statistics. Click on test case name loads test case details to the details panel.
+Report summary displays three tabs:
+* Tests - a table of test cases with statistics. Click on test case name loads test case details to the details panel.
+* Actors - a table of actors with coverage. Click on actor name loads actor details.
+* Pages - a table of pages with coverage. Click on page name loads page details.
 
 #### Test case details
 Test case details displays test case name and description and a table of tests in the case with success/fail/error/pending status, description,
@@ -83,18 +96,24 @@ methods and a screenshot title can differ from the name clicked.
 In the case of failure or error the details cell contains error type and message in addition to method description. A mouse click on the 
 error opens its stack trace. Another click hides the stack trace.
 
+#### Actor details
+A table of actor methods with descriptions and number of invocations for each method.
+
+#### Page details
+A table of page methods with descriptions and number of invocations for each method.
+
 ## Usage scenarios
 
 ### Single application
-This scenario is realized in [Example Bank Application](https://github.com/Nasdanika/examples). The diagram below depicts a partial plug-in
+This scenario was realized in [an early version Example Bank Application](https://github.com/Nasdanika/examples/tree/07d6388c8d6447d9bab6a774f0e806e2260aed23). The diagram below depicts a partial plug-in
 dependency graph:
 
 ![Partial Dependency Graph](examples.app.tests-dependency-graph.png) 
 
-#### [org.nasdanika.examples.bank.app.tests](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.bank.app.tests) 
-This bundle is a fragment for [org.nasdanika.examples.bank.app](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.bank.app). Tests can be executed 
+#### [org.nasdanika.examples.bank.app.tests](https://github.com/Nasdanika/examples/tree/07d6388c8d6447d9bab6a774f0e806e2260aed23/org.nasdanika.examples.bank.app.tests) 
+This bundle is a fragment for [org.nasdanika.examples.bank.app](https://github.com/Nasdanika/examples/tree/07d6388c8d6447d9bab6a774f0e806e2260aed23/org.nasdanika.examples.bank.app). Tests can be executed 
 either as an OSGi application ``TestRunner`` (e.g. in Eclipse IDE), or as Maven/Tycho eclipse-test-plugin (e.g. during an automated build by Jenkins).
-This bundle contains tests which operate with actors and pages. The code snippet below shows part of the [Registration](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank.app.tests/src/org/nasdanika/examples/bank/app/tests/Registration.java) test: 
+This bundle contains tests which operate with actors and pages. The code snippet below shows part of the [Registration](https://github.com/Nasdanika/examples/blob/07d6388c8d6447d9bab6a774f0e806e2260aed23/org.nasdanika.examples.bank.app.tests/src/org/nasdanika/examples/bank/app/tests/Registration.java) test: 
 ```java
 @RunWith(NasdanikaTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
@@ -129,8 +148,8 @@ public class Registration implements WebTest {
 	}
 ``` 
 
-#### [org.nasdanika.examples.bank.app.tests.actors](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.bank.app.tests.actors) 
-This bundle contains actors and actor factory specifications. E.g. [Guest](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank.app.tests.actors/src/org/nasdanika/examples/bank/app/tests/actors/Guest.java) actor is defined as:
+#### [org.nasdanika.examples.bank.app.tests.actors](https://github.com/Nasdanika/examples/tree/07d6388c8d6447d9bab6a774f0e806e2260aed23/org.nasdanika.examples.bank.app.tests.actors) 
+This bundle contains actors and actor factory specifications. E.g. [Guest](https://github.com/Nasdanika/examples/blob/07d6388c8d6447d9bab6a774f0e806e2260aed23/org.nasdanika.examples.bank.app.tests.actors/src/org/nasdanika/examples/bank/app/tests/actors/Guest.java) actor is defined as:
 ```java
 @Description("Unauthenticated user")
 public interface Guest extends Actor {
@@ -158,8 +177,8 @@ public interface Guest extends Actor {
 }
 ``` 
 
-#### [org.nasdanika.examples.bank.app.tests.actors.impl](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.bank.app.tests.actors.impl) 
-This bundle contains actors and actor factory implementations. Actor implementatios operate on page specifications as demonstrated in the snippet below, which shows [GuestImpl](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank.app.tests.actors.impl/src/org/nasdanika/examples/bank/app/tests/actors/impl/GuestImpl.java).signuUp() method:
+#### [org.nasdanika.examples.bank.app.tests.actors.impl](https://github.com/Nasdanika/examples/tree/07d6388c8d6447d9bab6a774f0e806e2260aed23/org.nasdanika.examples.bank.app.tests.actors.impl) 
+This bundle contains actors and actor factory implementations. Actor implementations operate on page specifications as demonstrated in the snippet below, which shows [GuestImpl](https://github.com/Nasdanika/examples/blob/07d6388c8d6447d9bab6a774f0e806e2260aed23/org.nasdanika.examples.bank.app.tests.actors.impl/src/org/nasdanika/examples/bank/app/tests/actors/impl/GuestImpl.java).signuUp() method:
 ```java
 @Override
 public Actor signUp(
@@ -186,8 +205,8 @@ public Actor signUp(
 }
 ``` 
 
-#### [org.nasdanika.examples.bank.app.tests.pages](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.bank.app.tests.pages) 
-This is a page specification bundle, it contains page and page factory interfaces, e.g. [GuestHome](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank.app.tests.pages/src/org/nasdanika/examples/bank/app/tests/pages/guest/GuestHome.java) page interface:
+#### [org.nasdanika.examples.bank.app.tests.pages](https://github.com/Nasdanika/examples/tree/07d6388c8d6447d9bab6a774f0e806e2260aed23/org.nasdanika.examples.bank.app.tests.pages) 
+This is a page specification bundle, it contains page and page factory interfaces, e.g. [GuestHome](https://github.com/Nasdanika/examples/blob/07d6388c8d6447d9bab6a774f0e806e2260aed23/org.nasdanika.examples.bank.app.tests.pages/src/org/nasdanika/examples/bank/app/tests/pages/guest/GuestHome.java) page interface:
 ```java
 public interface GuestHome extends Page {
 
@@ -211,8 +230,8 @@ public interface GuestHome extends Page {
 }
 ``` 
 
-#### [org.nasdanika.examples.bank.app.tests.pages.impl](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.bank.app.tests.pages.impl) 
-This is page implementation bundle. Page implementations use Selenium WebDriver to drive browsers as shown in a fragment of [GuestHomeImpl](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank.app.tests.pages.impl/src/org/nasdanika/examples/bank/app/tests/pages/impl/guest/GuestHomeImpl.java) below:
+#### [org.nasdanika.examples.bank.app.tests.pages.impl](https://github.com/Nasdanika/examples/tree/07d6388c8d6447d9bab6a774f0e806e2260aed23/org.nasdanika.examples.bank.app.tests.pages.impl) 
+This is a page implementation bundle. Page implementations use Selenium WebDriver to drive browsers as shown in a fragment of [GuestHomeImpl](https://github.com/Nasdanika/examples/blob/07d6388c8d6447d9bab6a774f0e806e2260aed23/org.nasdanika.examples.bank.app.tests.pages.impl/src/org/nasdanika/examples/bank/app/tests/pages/impl/guest/GuestHomeImpl.java) below:
 ```java
 public class GuestHomeImpl implements GuestHome {
 
@@ -253,6 +272,9 @@ especially taking into account that the latter phrase can be placed into ``@Desc
 * Possible generation of specifications from, say, UML use case diagrams, BDD specs, or Excel spreadsheets.
 * Documentation - application UI flows are automatically documented by tests taking screenshots. 
 * Screenshots provide an opportunity for an additional visual inspection by people other than testers.
+* Declarative assembly of test suites with different implementations even in the same test run - actor/page factory filters are patterns which can contain {0}...{n} tokens expanded with parameter values for parameterized tests. It allows to select
+different actor factory implementations based on parameter, e.g. [Appium](http://appium.io/) implementation when testing iOS device, [Selendroid](http://selendroid.io/) implementation when testing
+an older Android device, and a regular Selenium implementation for testing in a browser.
 
 In the case of a larger organization which uses software product lines approach to build multiple applications for different regions and lines
 of business the layered approach to UI testing is even more beneficial:  
@@ -265,30 +287,65 @@ of business the layered approach to UI testing is even more beneficial:
     elicited from the actor specifications by (an)other group(s).
     * Testers write actor and test implementations against the specification.
     * Application developers implement application functionality and page implementations to test that functionality, because they are the people
-    most knowledgeable in the application/page internal.    
+    most knowledgeable in the application/page internals.    
     
 The process outlined above is similar to the [Java Community Process](https://www.jcp.org/en/home/index), where a standard body defines a 
 specification (e.g. JDBC or JMS) then software vendors develop servers and drivers implementing the specification, and application developers develop their 
-systems against the specification.      
+systems against the specification. Continuing analogy with the JCP, a tests suite serves the role of a [Technology Compatibility Kit (TCK)](http://en.wikipedia.org/wiki/Technology_Compatibility_Kit).
+In outsourcing scenarios a tests suite can be developed by the client organization and provided to the contractor organization. Actor/Page coverage reports may be used to track development progress.
+
+The software product lines scenario is implemented in the current version of the examples application:
+* Page and actor specifications and implementations reside in [examples-bank-ui-driver](https://github.com/Nasdanika/examples-bank-ui-driver) repository. They are independent of 
+tests and of the application code. In general, specification and implementations shall be different components possibly produced by different teams and there might be multiple
+implementations of actor/page specifications - e.g. implementations for different devices or different flavors of UI (e.g. region or LOB-specific variations).
+* The application and tests reside in [examples](https://github.com/Nasdanika/examples) repository. Tests may reside in a different repository and have no dependency on the
+application code or actor/page implementations, only on actor/page specifications.           
     
 #### Guidelines
 ##### Use OSGi dynamic services to look-up page/actor factories. 
 In order to make tests independent of actor/page implementations the whiteboard patterns shall be used to lookup implementations by specifications.
 It becomes especially important in the case of multi-module system with possibly multiple actor and pages bundles.
 
-Factory lookup can be implemented by using Equinox extensions mechanism, but OSGi dynamic services seem to be more appropriate because in their 
-case lookup is done by service (page/actor factory) type.
+ActorFactory and PageFactory annotations implement the whiteboard pattern for factories and inject OSGi factory services into tests. Typically only actor factories shall be injected into tests, and actor components providing
+factory services shall in turn shall be wired to page factory services. In cases where there is no actor layer page factories can be directly injected into tests.
 
-Test methods shall lookup only actor factories, and actor components providing factory services shall in turn shall be wired to page factory services.
+The code snippet below shows injection of actor factory into a test:
+```java
+@ActorFactory
+public BankActorFactory actorFactory;
+```
 
-Wiring of factory implementations shall be done declaratively:
+The actor factory component uses page factory service:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" activate="activate" immediate="true" name="Bank Actor Factory">
+   <implementation class="org.nasdanika.examples.bank.ui.driver.actors.impl.BankActorFactoryImpl"/>
+   
+   <reference 
+   		bind="setPageFactory" 
+   		cardinality="1..1" 
+   		interface="org.nasdanika.examples.bank.ui.driver.pages.BankPageFactory" 
+   		name="BankPageFactory" 
+   		policy="static"/>
+   		
+   <service>
+      <provide interface="org.nasdanika.examples.bank.ui.driver.actors.BankActorFactory"/>
+   </service>
+</scr:component>
+```
+
+[NasdanikaWhiteBoardTestSuite](https://github.com/Nasdanika/server/blob/master/org.nasdanika.webtest/src/org/nasdanika/webtest/NasdanikaWhiteBoardWebTestSuite.java) class 
+is an extension of a JUnit Suite class. In addition to collecting tests from @Suite annotation, it also loads tests from ``org.nasdanika.webtest.test:test`` extensions.
+It allows to have multiple test bundles and declaratively combine them into test suites. For example, if a banking system was assembled with the mortgages module (bundle/feature), then a test suite for it shall include mortgage tests bundle or feature.
+
+Wiring of test and factory implementation bundles shall be done declaratively:
 * In ``pom.xml`` if tests are executed by Maven/Tycho.
 * In the product configuration if tests are built and executed as Eclipse products.
 
 ##### Factories shall be stateless and factory methods shall take WebDriver parameter
 In the single application scenario described above factories are instantiated explicitly and WebDriver is passed as a parameter to factory
 constructor. In the case of factories implemented as OSGi services this approach wouldn't work and WebDriver shall be passed as a parameter
-to factory methods creating actors and pages.
+to factory methods creating actors and pages, possibly with additional parameter - e.g. actor factories may take additional parameters for selecting an appropriate page factory for a test.
    
 ### Integration
 Although the primary purpose of building actor/page libraries is to use and re-use them in testing activities, it is also possible to use them 
