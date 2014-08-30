@@ -1,7 +1,7 @@
 WebTest
-===
+====
 
-Nasdanika WebTest is a UI automated testing and documentation generation framework
+[Nasdanika WebTest](https://github.com/Nasdanika/server/tree/master/org.nasdanika.webtest) is a UI automated testing and documentation generation framework
 built on [Selenium WebDriver](http://www.seleniumhq.org/projects/webdriver/) and
 [JUnit](http://junit.org/). It can be used for automated testing of Web and mobile applications 
 by teams using [Acceptance Test-Driven Development](http://en.wikipedia.org/wiki/Acceptance_test-driven_development). 
