@@ -1,7 +1,7 @@
 HTML
 ====
 
-[Nasdanika HTML](https://github.com/Nasdanika/server/tree/master/org.nasdanika.html) provides Java API for building HTML and 
+[Nasdanika HTML](https://github.com/Nasdanika/server/tree/master/org.nasdanika.html) provides [Java API](http://www.nasdanika.org/server/apidocs/org/nasdanika/html/package-summary.html) for building HTML and 
 [Bootstrap](http://getbootstrap.com/) markup and single page Web applications. 
 
 An overview of the library concepts is available in this presentation - [Nasdanika HTML presentation](http://www.slideshare.net/slideshow/embed_code/34274148). 
