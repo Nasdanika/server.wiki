@@ -8,7 +8,7 @@ An overview of the library concepts is available in this presentation - [Nasdani
 Some code snippets in the presentation may be outdated. For up-to date information refer to [JavaDoc](http://www.nasdanika.org/server/apidocs/org/nasdanika/html/package-summary.html)
 and sources which utilize the library:
 
-Code | Description | HTML
+Code | Description | Output
 -----|-------------|---------
 [AppRoute.java](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank.app/src/org/nasdanika/examples/bank/app/AppRoute.java#L41) | A route to test HTML generation. | [Snapshot](http://www.nasdanika.org/examples/test-report/screenshots/screenshot_-vfdnmm_AFTER.png)
 [GuestImpl.home()](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank/src/org/nasdanika/examples/bank/impl/GuestImpl.java#L178) | Generates guest single page web application and home page. | [Snapshot](http://www.nasdanika.org/examples/test-report/screenshots/screenshot_-6wqb06_AFTER.png)
