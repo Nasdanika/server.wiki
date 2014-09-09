@@ -5,7 +5,7 @@
   * h2
   * security
   * xa
-* core
+* [Core](core)
 * [HTML](html)
 * transaction 
 * web
