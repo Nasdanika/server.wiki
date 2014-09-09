@@ -12,7 +12,7 @@ models residing in [CDO](https://www.eclipse.org/cdo/) repositories.
   * h2
   * security
   * xa
-* core
+* [Core](core) - foundation classes used by other bundles.
 * [HTML](html) - Java API for constructing HTML, including [Bootstrap](http://getbootstrap.com/) UI elements and single-page Web applications.
 * transaction 
 * web
