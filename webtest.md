@@ -298,7 +298,11 @@ The software product lines scenario is implemented in the current version of the
 tests and of the application code. In general, specification and implementations shall be different components possibly produced by different teams and there might be multiple
 implementations of actor/page specifications - e.g. implementations for different devices or different flavors of UI (e.g. region or LOB-specific variations).
 * The application and tests reside in [examples](https://github.com/Nasdanika/examples) repository. Tests may reside in a different repository and have no dependency on the
-application code or actor/page implementations, only on actor/page specifications.           
+application code or actor/page implementations, only on actor/page specifications. 
+
+The diagram below demonstrates dependencies and assembly of page and actor specifications, implementations, and tests:
+
+![Assembly](webtest.png)          
     
 #### Guidelines
 ##### Use OSGi dynamic services to look-up page/actor factories. 
