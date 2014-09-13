@@ -1,12 +1,12 @@
 This bundle allows CDO transactions to participate in JTA transactions. This functionality is pending for inclusion in core CDO - [Bug 409756](https://bugs.eclipse.org/bugs/show_bug.cgi?id=409756).
 
 The diagram below demonstrates how integration works.
-![](http://www.nasdanika.com/wiki/lib/exe/fetch.php?media=products:cdo_xa:cdoxa_sd.png)
+![xyz](http://www.nasdanika.com/wiki/lib/exe/fetch.php?media=products:cdo_xa:cdoxa_sd.png)
 
 Components which provide XA-enabled CDO transactions shall implement org.nasdanika.cdo.xa.ViewsProvider, components which operate on CDO views/transactions shall obtain them through view providers. 
 
 Component definition - it combines two CDOTransaction's into CDOXATransaction and enrolls it into a JTA transaction.
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="Credit Cards and Deposits XA Views">
    <service>
