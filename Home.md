@@ -6,7 +6,7 @@ Nasdanika Foundation Server is a collection of OSGi/Equinox bundles for building
 models residing in [CDO](https://www.eclipse.org/cdo/) repositories.  
 
 ## Bundles
-* cdo
+* [CDO](cdo) - routes, converters, and object path resolvers for exposing CDO repository content over HTTP.
   * boxing
   * flow
   * h2
