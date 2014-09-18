@@ -3,7 +3,7 @@
   * boxing
   * flow
   * h2
-  * security
+  * [Security](cdo.security)
   * xa
 * [Core](core)
 * [HTML](html)

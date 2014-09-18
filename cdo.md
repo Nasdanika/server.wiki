@@ -28,6 +28,9 @@ Subroutes of EObject are described below.
 #### self
 Routes to self, similar to ``this`` in Java.
 
+#### container
+Routes to object returned by ``eContainer()`` method.
+
 #### feature
 Routes to EObject feature. For example ``router/nasdanika/elements/bank/L3/feature/products/1.html`` routes to feature ``products``,
 which is a many reference and then routes to the second element (with index ``1``) in the products collection.

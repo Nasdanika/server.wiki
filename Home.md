@@ -10,7 +10,7 @@ models residing in [CDO](https://www.eclipse.org/cdo/) repositories.
   * boxing
   * flow
   * h2
-  * security
+  * [Security](cdo.security) - model and helper classes for protecting access to repository objects at the application level.
   * xa
 * [Core](core) - foundation classes used by other bundles.
 * [HTML](html) - Java API for constructing HTML, including [Bootstrap](http://getbootstrap.com/) UI elements and single-page Web applications.
@@ -40,6 +40,7 @@ models residing in [CDO](https://www.eclipse.org/cdo/) repositories.
 * Test - fragment or plugin, launch config
 * Feature
 * Parent
+* Target platform
 * Repository - products
 
 #### Aggregator
@@ -48,6 +49,8 @@ Aggregator POM - options.
 #### Jenkins job
 
 ### Variability (variation points)
+Logical - bundles, repositories, workspaces.
+Physical - CDO Server in a different process, OSGi remote services. 
 multiple repos
 initializer co-located with a model
 live deployments
