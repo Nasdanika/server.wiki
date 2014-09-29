@@ -37,6 +37,15 @@ Declaration in [plugin.xml](https://github.com/Nasdanika/examples/blob/master/or
   </servlet>
 </extension>
 ```
+
+#### Init parameters
+* ``jsonPrettyPrint`` - ``true`` value causes JSON output to be indented.
+* ``adapter-service-filter`` - service filter for adapter services
+* ``route-service-filter`` - service filter for route services
+* ``ui-part-service-filter`` - service filter for UI part services
+* ``html-factory`` - Name of HTML factory extension to use
+* ``default-access-decision`` - ``deny`` sets default access decision to ``DENY``, ``ALLOW`` otherwise
+
 ### Routes
 #### Root route
 ##### Route extension
