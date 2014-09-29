@@ -1,5 +1,5 @@
 [Home](Home)
-* [CDO](cdo) - routes, converters, and object path resolvers for exposing CDO repository content over HTTP.
+* [CDO](cdo)
   * boxing
   * flow
   * h2
