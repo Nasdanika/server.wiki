@@ -80,6 +80,11 @@ Routes to [AppRoute](https://github.com/Nasdanika/examples/blob/master/org.nasda
 </scr:component>
 ``` 
 
+If ``pattern`` property contains ``${bundleId}`` token(s), this token is expanded to bundle id. This allows avoid route conflicts in situations when 
+component routes do not serve application landing pages, but are referenced from such pages. In this case the landing page component can lookup 
+bundles to be referenced by symbolic name and version using ``BundleContext.getBundles()`` method and generate links to routes exposed by bundle's components.
+This kind of assembly of a web application from loosely coupled components is similar and complementary to the UI parts approach.
+
 #### Object route
 Declaration in [plugin.xml](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank.app/plugin.xml#L12):
 ```xml

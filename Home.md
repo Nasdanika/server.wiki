@@ -13,6 +13,7 @@ models residing in [CDO](https://www.eclipse.org/cdo/) repositories.
   * [Security](cdo.security) - model and helper classes for protecting access to repository objects at the application level.
   * xa
 * [Core](core) - foundation classes used by other bundles.
+* [Function](function) - API for functional programming and asynchronous/persistent function invocations.
 * [HTML](html) - Java API for constructing HTML, including [Bootstrap](http://getbootstrap.com/) UI elements and single-page Web applications.
 * transaction 
 * [Web](web) - classes, interfaces and extensions for exposing application functionality over HTTP.

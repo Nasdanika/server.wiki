@@ -6,6 +6,7 @@
   * [Security](cdo.security)
   * xa
 * [Core](core)
+* [Function](function)
 * [HTML](html)
 * transaction 
 * [Web](web)
