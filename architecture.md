@@ -18,8 +18,8 @@ The diagram below shows logical architecture of the [Examples Bank Application](
 ![bank_architecture](bank_architecture.png)
 
 ## Physical
-Components in the system are packaged into one or more Eclipse products. Eclipse products can contain native launchers and be bundled with a JRE, 
-which makes them self-contained units which can be easily installed into target execution environments.
+Components in the system are packaged into one or more Eclipse products. Eclipse products can contain native launchers and be bundled with a JRE. 
+It makes them self-contained units which can be easily installed into target execution environments.
 
 Sections below describe several packaging options. 
 
