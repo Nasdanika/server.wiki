@@ -95,7 +95,6 @@ This class is a binding of ProtectionDomain to LoginPasswordCredentials.
 ## LoginPasswordHashUser
 User which uses login and password for authentication.
 
-
 ## AuthorizationHelper   
 Helper class for Principal implementations. It should be create with the principal implementation as a constructor argument and the principal's
 ``authorize()`` method shall delegate to the helper:

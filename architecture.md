@@ -3,4 +3,51 @@ Architecture
 ========
 
 ## Logical
-An system built on Nasdanika Foundation Server contains a component which registers [RoutingServlet](web#routing-servlet)
+An system built on Nasdanika Foundation Server contains a bundle(plug-in) which registers [RoutingServlet](web#concepts) and bundles which provide
+routes either through extensions or services. If there is more than one routing servlet in the system, then routes shall be exposed through services
+and service filters shall be used to bind routes to routing servlets.
+
+Route-providing components/bundles may use services and extensions provided by other components/bundles to perform their operations, 
+e.g. CDO server components. 
+
+CDO server components use CDO repository components for storing models and CDOSessionInitializer components for registering packages, 
+provided by model bundles, and performing other repository initializations, e.g. populating it with initial models.
+
+The diagram below shows logical architecture of the [Examples Bank Application](https://github.com/Nasdanika/examples):
+
+![bank_architecture](bank_architecture.png)
+
+## Physical
+Components in the system are packaged into one or more Eclipse products. Eclipse products can contain native launchers and be bundled with a JRE, 
+which makes them self-contained units which can be easily installed into target execution environments.
+
+Sections below describe several packaging options. 
+
+### Single product
+#### Embedded database
+With this option the repository database, CDO server, and other system components reside in the same product and the same JVM at runtime.
+#### External database
+With this option the CDO repository component is configured to connect to an external database, which results in two processing nodes at runtime 
+- the server and the database, which can run on different machines.
+
+### Two products
+With this options the CDO Server and CDO Repository components can be packaged into one product, and the rest of the components into another. 
+The server can use either embedded or external database. 
+
+### Multiple products
+If the system uses multiple CDO Server components, each of them can reside in its own product. Other components can be packaged into multiple products
+and communicate with each other using [Eclipse Communication Framework](https://www.eclipse.org/ecf/) or other means.
+
+## Configuration Management
+Bundles' source code can be stored in one or more source repositories. Bundles can be grouped into features. Automated ([Tycho](https://www.eclipse.org/tycho/)/[Jenkins](http://jenkins-ci.org/))
+ or manual (Eclipse IDE) build process stores bundles to [P2](https://www.eclipse.org/equinox/p2/) or [Nexus](http://www.sonatype.com/nexus) repositories, from which they can be used to develop 
+ and build other bundles, and to package them into products, which also can be stored in Nexus repositories or published to web servers for further 
+ deployment to execution environments.
+ 
+ The diagram below depicts some relationships between bundles, products, and repositories:
+ 
+ ![Configuration Management](configuration_management.png)
+ 
+ Bundle dependencies, components, services, extension points and extensions, and bundle and product versions are not shown for the sake of brevity. 
+
+ 
