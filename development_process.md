@@ -38,12 +38,15 @@ It is recommended to store sources in a version control system and set up a Cont
 ### Increment
 This section lists possible increment steps. Not all of them might be required or executed in the sequence in which they are listed, and some of them
 may be performed in parallel - e.g. modification of actor/page/test methods and implementation of new functionality in the model. 
+* Define acceptance tests for the increment, leave them empty - they will be marked as Pending in reports.
+* Modify actor and page specifications.
+* Implement acceptance tests in terms of specifications, annotate them as Pending until implementations are ready.
 * Modify existing models or add new model plug-ins.
 * Generate model classes.
 * Modify generated classes if required, e.g. add route methods.
 * Create/modify default security policy model.
 * Add helper/service plug-ins.
-* Modify actor and page specifications.
-* Modify actor and page implementations. 
-* Add and/or modify tests.
+* Modify actor and page implementations, remove Pending annotations from tests  
 * Build the product, tests will be executed as part of the build.
+
+![Increment](increment.png)

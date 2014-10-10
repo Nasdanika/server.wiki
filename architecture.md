@@ -3,12 +3,17 @@ Architecture
 ========
 
 ## Logical
-An system built on Nasdanika Foundation Server contains a bundle(plug-in) which registers [RoutingServlet](web#concepts) and bundles which provide
+An system built on Nasdanika Foundation Server (NFS) contains a bundle(plug-in) which registers [RoutingServlet](web#concepts) and bundles which provide
 routes either through extensions or services. If there is more than one routing servlet in the system, then routes shall be exposed through services
 and service filters shall be used to bind routes to routing servlets.
 
 Route-providing components/bundles may use services and extensions provided by other components/bundles to perform their operations, 
-e.g. CDO server components. 
+e.g. CDO server components. Repository elements can also expose routes. Components/bundles can access repository elements and vice versa.
+
+An NFS system can be thought as a [PaaS](http://en.wikipedia.org/wiki/Platform_as_a_service) cloud for bundles/components and repository
+elements with bundles/components/elements being micro-applications exposing their functionality to the outside world through routes. Such an system
+can function as a multi-tenant [SaaS](http://en.wikipedia.org/wiki/Software_as_a_service) platform in which a new application is provisioned by
+creating and configuring a new repository element and granting users access to it.
 
 CDO server components use CDO repository components for storing models and CDOSessionInitializer components for registering packages, 
 provided by model bundles, and performing other repository initializations, e.g. populating it with initial models.
@@ -19,7 +24,8 @@ The diagram below shows logical architecture of the [Examples Bank Application](
 
 ## Physical
 Components in the system are packaged into one or more Eclipse products. Eclipse products can contain native launchers and be bundled with a JRE. 
-It makes them self-contained units which can be easily installed into target execution environments.
+It makes them self-contained units which can be easily installed into target execution environments - servers, cloud, or even [Raspberry Pi](http://eclipsesource.com/blogs/2013/05/02/java-equinox-and-eclipsert-on-the-raspberry-pi/) and 
+a [smart bulb](https://wiki.eclipse.org/Zoodiscovery).
 
 Sections below describe several packaging options. 
 
