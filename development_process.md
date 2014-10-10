@@ -23,11 +23,14 @@ model.
   * Test - fragment or plug-in, launch configuration. See [org.nasdanika.examples.bank.app.tests](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.bank.app.tests) 
 * Feature - grouping of application or UI Driver plug-ins, see [org.nasdanika.examples.feature](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.feature) and [org.nasdanika.examples.bank.ui.driver.feature](https://github.com/Nasdanika/examples-bank-ui-driver/tree/master/org.nasdanika.examples.bank.ui.driver.feature)
 * Parent - contains parent POM, see [org.nasdanika.examples.parent](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.parent) and [org.nasdanika.examples.bank.ui.driver.parent](https://github.com/Nasdanika/examples-bank-ui-driver/tree/master/org.nasdanika.examples.bank.ui.driver.parent) 
-* Target platform - target platform definition, see [org.nasdanika.examples.target](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.target)
+* Target platform - target platform definition, see [org.nasdanika.examples.target](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.target). Set as the target platform in Eclipse.
 * Repository - product(s) definition(s), see [org.nasdanika.examples.repository](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.repository) and [org.nasdanika.examples.bank.ui.driver.repository](https://github.com/Nasdanika/examples-bank-ui-driver/tree/master/org.nasdanika.examples.bank.ui.driver.repository) 
 
 #### Aggregator
 Aggregator POM lists modules to be built, see [Examples aggregator](https://github.com/Nasdanika/examples/blob/master/pom.xml) and [UI Driver Aggregator](https://github.com/Nasdanika/examples-bank-ui-driver/blob/master/pom.xml)
+
+#### Security Policy Editor
+Install Nasdanika CDO Security editor to edit security policy files.
 
 #### CI job
 It is recommended to store sources in a version control system and set up a Continuous Integration job or multiple jobs (say, build the UI Driver and then the application), e.g. using [Jenkins](http://jenkins-ci.org/).
@@ -38,6 +41,7 @@ may be performed in parallel - e.g. modification of actor/page/test methods and 
 * Modify existing models or add new model plug-ins.
 * Generate model classes.
 * Modify generated classes if required, e.g. add route methods.
+* Create/modify default security policy model.
 * Add helper/service plug-ins.
 * Modify actor and page specifications.
 * Modify actor and page implementations. 
