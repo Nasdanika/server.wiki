@@ -8,12 +8,12 @@ a reference or a template for workspace setup.
 #### Plug-in projects
 * Model - one or more EMF projects which contains domain models and generated code, e.g. [org.nasdanika.examples.bank](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.bank) is a model plug-in. 
 * Application - a plug-in which defines RoutingServlet extension and also can contain other extensions and component definitions, e.g. [org.nasdanika.examples.bank.app](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.bank.app).
-The examples application contains definitions of credit cards OSGi components, although these definitions could have been hosted by a different plug-in. Also, the session initializer could have been hosted in a different plug-in, e.g. co-located with the
+The examples application contains definitions of the credit cards OSGi components, although these definitions could have been hosted by a different plug-in. Also, the session initializer could have been hosted by a different plug-in, e.g. co-located with the
 model. 
 * Automated acceptance testing 
   * UI driver (see Examples Bank UI Driver above and [WebTest](webtest)). In the Examples Bank UI Driver specifications and implementations are stored
   in the same repository. However, it is not a requirement and in a general case there may be multiple page and actor implementations for the same specification
-  residing in their own repositories and having their own release cycles.
+  residing in their own repositories and having their own release cycles. Also the specification may span multiple bundles.
     * Specifications  
       * Actor, e.g. [org.nasdanika.examples.bank.ui.driver.actors](https://github.com/Nasdanika/examples-bank-ui-driver/tree/master/org.nasdanika.examples.bank.ui.driver.actors)
       * Page, e.g. [org.nasdanika.examples.bank.ui.driver.pages](https://github.com/Nasdanika/examples-bank-ui-driver/tree/master/org.nasdanika.examples.bank.ui.driver.pages)
@@ -30,14 +30,15 @@ model.
 Aggregator POM lists modules to be built, see [Examples aggregator](https://github.com/Nasdanika/examples/blob/master/pom.xml) and [UI Driver Aggregator](https://github.com/Nasdanika/examples-bank-ui-driver/blob/master/pom.xml)
 
 #### CI job
-It is recommended to store source in a version control system and set up a Continuous Integration job or multiple jobs (say, build the UI Driver and then the application), e.g. using [Jenkins](http://jenkins-ci.org/).
+It is recommended to store sources in a version control system and set up a Continuous Integration job or multiple jobs (say, build the UI Driver and then the application), e.g. using [Jenkins](http://jenkins-ci.org/).
 
 ### Increment
 This section lists possible increment steps. Not all of them might be required or executed in the sequence in which they are listed, and some of them
 may be performed in parallel - e.g. modification of actor/page/test methods and implementation of new functionality in the model. 
-* Modify the model.
+* Modify existing models or add new model plug-ins.
 * Generate model classes.
 * Modify generated classes if required, e.g. add route methods.
+* Add helper/service plug-ins.
 * Modify actor and page specifications.
 * Modify actor and page implementations. 
 * Add and/or modify tests.
