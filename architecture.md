@@ -48,6 +48,14 @@ The diagram below depicts some relationships between bundles, products, and repo
  
 ![Configuration Management](configuration_management.png)
  
-Bundle dependencies, components, services, extension points and extensions, and bundle and product versions are not shown for the sake of brevity. 
+Bundle dependencies, components, services, extension points and extensions, and bundle and product versions are not shown for the sake of brevity.
+
+### Sample scenario
+In a global organization one team may be producing domain models containing core domain classes, e.g. Customer/Account/Transaction, another team may
+be extending the core models to produce line-of-business specific classes, e.g. CreditCardAccount, and yet another team may extend CreditCardAccount
+and add regional/country specifics. Each team would produce releases of bundles at their own pace and publish them to intranet repositories. The downstream team would
+take a particular version of the upstream bundle to build an extension bundle based on it. Lowest level bundles would define factory extensions to
+instantiate domain objects. Using this approach products for different lines of business/regions/countries can be declaratively assembled by specifying
+which bundles/features to include into the product.  
 
  
