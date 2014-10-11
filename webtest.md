@@ -349,6 +349,46 @@ Wiring of test and factory implementation bundles shall be done declaratively:
 In the single application scenario described above factories are instantiated explicitly and WebDriver is passed as a parameter to factory
 constructor. In the case of factories implemented as OSGi services this approach wouldn't work and WebDriver shall be passed as a parameter
 to factory methods creating actors and pages, possibly with additional parameter - e.g. actor factories may take additional parameters for selecting an appropriate page factory for a test.
+
+### [One Web](http://www.w3.org/2006/Talks/0404-sb-ctia-mwi/Overview.html#(8)) scenarios
+We live in the age when the same UI application shall run (and be tested) on a multitude of different devices, screen sizes, orientations, pixel densities, etc.
+This section describes several ways to address device variability.
+
+#### [Responsive design](http://en.wikipedia.org/wiki/Responsive_web_design)
+A responsive web page may behave differently on different devices. For example, [Bootstrap NavBar](http://getbootstrap.com/components/#navbar) collapses on narrow
+devices. In simple situations it can be addressed by using conditional statements as in a code snippet shown below:
+```java
+if (!this.onlineId.isDisplayed() && navBarToggleButton.isDisplayed()) {
+	navBarToggleButton.click();
+	webDriverWait.until(ExpectedConditions.visibilityOf(this.onlineId));
+}
+```  
+If conditional logic becomes too complex, different page implementations can be created and some sort of selection algorithm to select 
+appropriate implementation, e.g.
+* If page implementations reside in the same bundle and are created by the same page factory, then page factory methods shall take an argument
+allowing to select page implementation or make selection using existing arguments, e.g. retrieve page size from the WebDriver.
+* If page implementations reside in different bundles then there are the following options available:
+  * Each page factory creates and returns a page instance only if the page is compatible with the target device/driver, otherwise it returns null. Page factory services
+  are iterated by the test or actor implementation and the first non-null result is used.
+  * Same as above, but page factories are sorted in the order of specificity using certain factory service properties and iterated from the most specific to the most generic.
+  * Hub factory - similar to above, but iteration is done by a hub factory implementation. Actor/test code uses a filter to bind to a factory with role "hub", and
+  the hub factory uses a filter to iterate over factories with role "node". 
+
+#### [Adaptive design](http://en.wikipedia.org/wiki/Adaptive_web_design)
+An adaptive web application may behave differently on different clients. For example, an insurance quote wizard may be 3-pages on a large device and
+5 pages on a small, while taking all the same input fields.
+ 
+This kind of variability may be addressed by having multiple page specifications and implementations and a single
+actor specification with multiple implementations for different devices - the small device implementation will use a factory for small 
+pages and will enter quote data into 5 pages, while the large device implementation will use large pages factory and will enter quote data into
+3 pages.
+
+In more complex cases where variability cannot be abstracted at the actor level, the [strategy pattern](http://en.wikipedia.org/wiki/Strategy_pattern) at the test level can be used, 
+e.g. by having test interface specification and multiple implementations selected similarly to actors/pages based on the target device.
+
+#### Mobile applications
+Tests might be shared/reused between web applications and mobile applications by using different web drivers (e.g. [Selendroid](http://selendroid.io/) for Android applications, 
+and [ios-driver](http://ios-driver.github.io/ios-driver/) for iOS applications) and different page/actor implementations for different targets.  
    
 ### Integration
 Although the primary purpose of building actor/page libraries is to use and re-use them in testing activities, it is also possible to use them 
