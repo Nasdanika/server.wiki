@@ -2,8 +2,8 @@
 Nasdanika Foundation Server
 ========
 
-Nasdanika Foundation Server is a collection of OSGi/Equinox bundles for building (web) applications which operate on domain 
-models residing in [CDO](https://www.eclipse.org/cdo/) repositories.  
+Nasdanika Foundation Server is a collection of OSGi/Equinox bundles providing a full stack for building Java Web applications
+which operate on domain models residing in [CDO](https://www.eclipse.org/cdo/) repositories.  
 
 ## Documentation
 * [Architecture](architecture)
