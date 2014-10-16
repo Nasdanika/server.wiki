@@ -5,6 +5,8 @@ WebTest
 built on [Selenium WebDriver](http://www.seleniumhq.org/projects/webdriver/) and
 [JUnit](http://junit.org/).  
 
+[Nasdanika WebTest presentation on SlideShare](http://www.slideshare.net/PavelVlasov2/nasdanika-webtest)
+
 The framework provides JUnit test runner and test suite runner classes which 
 generate an [HTML report](http://www.nasdanika.org/examples/test-report/) with detailed 
 screenshots after test/suite execution. Screenshots are collected transparently by 
