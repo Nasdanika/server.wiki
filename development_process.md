@@ -1,8 +1,52 @@
 Development Process
 ========
 
-### Set up
-[Examples](https://github.com/Nasdanika/examples) and [Examples Bank UI Driver](https://github.com/Nasdanika/examples-bank-ui-driver) can be used as
+### Workspace set-up
+#### Install Nasdanika Workspace Wizard and Security Policy Editor
+![Install Nasdanika Workspace Wizard and Security Policy Editor](install-wizard-and-policy-editor.png)
+
+#### Install Maven Integration For Eclipse from Eclipse Marketplace
+![Install m2e](m2e-eclipse-marketplace.png)
+
+#### Generate workspace projects
+Select File > New > Nasdanika > Nasdanika Application Workspace and click Next.
+![Workspace Wizard](application-workspace-wizard.png)
+
+On the General Information page enter application name, group id, and version:
+![General Information Page](wizard-general-information.png)
+
+For example:
+![General Information Filled Out](wizard-general-information-filled-out.png)
+
+Then click Next and select application projects to be generated:
+![Application Projects](wizard-projects.png)
+
+Depending on your development pipeline setup you may generate all projects at once or only some of them, e.g.
+only UI driver projects or only the tests project. If the tests project is generated with the application project, 
+it is generated as a fragment to the application project. Otherwise it is generated as an Eclipse application.
+
+If the application project is selected then there is one more page to configure application components:
+![Application configuration](wizard-components.png)
+
+Depending on the architecture and modularity of the system the application project may include all the components
+or only some of them.
+
+Click Finish. After some processing the wizard will generate application projects.
+
+#### Install Tycho m2e connectors
+After project generation pom.xml files may have error markers on them if Tycho M2E connectors have not been installed.
+Open one of pom.xml files and click on the error message, then click on "Discover new m2e connectors":
+![m2e errors](m2e-errors.png)
+
+Install Tycho Configurator:
+![tycho configurator](tycho-m2e-connectors-marketplace.png)
+
+#### Configure and set Target Platform 
+
+
+
+
+Also [Examples](https://github.com/Nasdanika/examples) and [Examples Bank UI Driver](https://github.com/Nasdanika/examples-bank-ui-driver) can be used as
 a reference or a template for workspace setup.
 
 #### Plug-in projects

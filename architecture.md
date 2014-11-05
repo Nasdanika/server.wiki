@@ -3,7 +3,7 @@ Architecture
 ========
 
 ## Logical
-An system built on Nasdanika Foundation Server (NFS) contains a bundle(plug-in) which registers [RoutingServlet](web#concepts) and bundles which provide
+A system built on Nasdanika Foundation Server (NFS) contains a bundle (plug-in) which registers [RoutingServlet](web#concepts) and bundles which provide
 routes either through extensions or services. If there is more than one routing servlet in the system, then routes shall be exposed through services
 and service filters shall be used to bind routes to routing servlets.
 
