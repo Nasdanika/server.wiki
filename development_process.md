@@ -10,6 +10,7 @@ Development Process
 
 #### Generate workspace projects
 Select File > New > Nasdanika > Nasdanika Application Workspace and click Next.
+
 ![Workspace Wizard](application-workspace-wizard.png)
 
 On the General Information page enter application name, group id, and version:
@@ -41,15 +42,27 @@ Open one of pom.xml files and click on the error message, then click on "Discove
 Install Tycho Configurator:
 ![tycho configurator](tycho-m2e-connectors-marketplace.png)
 
-#### Configure and set Target Platform 
+#### Configure and set the Target Platform 
+The workspace wizard generates a target platform project and file. Open the target platform file and click "Set as
+Target Platform" link in the editor.
+ 
+Sometimes, the platform fails to resolve. If you see error messages in the locations section, click on the location,
+then click the Edit button, select features, depending on workspace configuration, and click OK.
 
+![Edit target](edit-target.png)  
 
-
+Select:
+* CDO Runtime Bundles - if the application uses CDO.
+* Nasdanika HTML/Bootstrap UI Builder - if the application uses [Nasdanika HTML](html) to build UI.
+* Nasdanika Jetty Server Feature - if the application has HTTP interface, e.g. it registers RoutingServlet and has Web content.
+* Nasdanika WebTest - if the application features UI tests and UI driver classes. 
 
 Also [Examples](https://github.com/Nasdanika/examples) and [Examples Bank UI Driver](https://github.com/Nasdanika/examples-bank-ui-driver) can be used as
 a reference or a template for workspace setup.
 
 #### Plug-in projects
+![workspace projects](workspace-projects.png)
+
 * Model - one or more EMF projects which contains domain models and generated code, e.g. [org.nasdanika.examples.bank](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.bank) is a model plug-in. 
 * Application - a plug-in which defines RoutingServlet extension and also can contain other extensions and component definitions, e.g. [org.nasdanika.examples.bank.app](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.bank.app).
 The examples application contains definitions of the credit cards OSGi components, although these definitions could have been hosted by a different plug-in. Also, the session initializer could have been hosted by a different plug-in, e.g. co-located with the
