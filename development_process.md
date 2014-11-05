@@ -46,7 +46,7 @@ Install Tycho Configurator:
 The workspace wizard generates a target platform project and file. Open the target platform file and click "Set as
 Target Platform" link in the editor.
  
-Sometimes, the platform fails to resolve. If you see error messages in the locations section, click on the location,
+Sometimes the target fails to resolve. If you see error messages in the locations section, click on the location,
 then click the Edit button, select features, depending on workspace configuration, and click OK.
 
 ![Edit target](edit-target.png)  
