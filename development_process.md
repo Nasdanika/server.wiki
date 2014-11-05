@@ -85,9 +85,7 @@ model.
 
 #### Aggregator
 Aggregator POM lists modules to be built, see [Examples aggregator](https://github.com/Nasdanika/examples/blob/master/pom.xml) and [UI Driver Aggregator](https://github.com/Nasdanika/examples-bank-ui-driver/blob/master/pom.xml)
-
-#### Security Policy Editor
-Install Nasdanika CDO Security editor to edit security policy files.
+Use the aggregator project/pom.xml to build the workspace with [Maven](http://maven.apache.org/) and [Tycho](https://www.eclipse.org/tycho/).
 
 #### CI job
 It is recommended to store sources in a version control system and set up a Continuous Integration job or multiple jobs (say, build the UI Driver and then the application), e.g. using [Jenkins](http://jenkins-ci.org/).
