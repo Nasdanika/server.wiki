@@ -76,7 +76,7 @@ Either from Eclipse or the command line start a Maven ``clean install`` build in
 Functional tests executed during the build use Firefox, so you'll either need to have Firefox installed, or install a different driver and modify test code.
 Also you'll need Maven installed and configured if you want to run build from the command line.
   
-##### Launch built product
+##### Launch the built product
 Open the binary product folder in the repository project, e.g. ``/org.nasdanika.organization.repository/target/products/org.nasdanika.organization.product/win32/win32/x86_64`` for
 
 ![binary product](built-product.png)
