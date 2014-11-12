@@ -57,9 +57,37 @@ Select:
 * Nasdanika Jetty Server Feature - if the application has HTTP interface, e.g. it registers RoutingServlet and has Web content.
 * Nasdanika WebTest - if the application features UI tests and UI driver classes. 
 
-Also [Examples](https://github.com/Nasdanika/examples) and [Examples Bank UI Driver](https://github.com/Nasdanika/examples-bank-ui-driver) can be used as
-a reference or a template for workspace setup.
+#### Launch the product from Eclipse
+Open the product definition in the repository project and click "Launch an Eclipse application". You shall see console
+output that Jetty and other components has started:
 
+![console output](product-console-output.png)
+
+Open a Web browser and navigate to ``http://localhost:8080/<routing servlet alias>/<application dashed name>.html``, e.g.
+``http://localhost:8080/router/orgaization-model.html`` for default alias and application name "Organization Model". You should see
+something like:
+
+![Org model page](org-model-page.png)
+
+Issue ``shutdown`` command in the console to stop the server.
+
+#### Build the product
+Either from Eclipse or the command line start a Maven ``clean install`` build in the aggregator project. 
+Functional tests executed during the build use Firefox, so you'll either need to have Firefox installed, or install a different driver and modify test code.
+Also you'll need Maven installed and configured if you want to run build from the command line.
+  
+##### Launch built product
+Open the binary product folder in the repository project, e.g. ``/org.nasdanika.organization.repository/target/products/org.nasdanika.organization.product/win32/win32/x86_64`` for
+
+![binary product](built-product.png)
+
+Start ``eclipse`` or ``eclipsec`` executable. You should see console output similar to what you've seen when started
+the product from Eclipse. Open a Web Browser, check that the application works. Stop the server.
+
+##### Browse functional test report
+The report is located in the ``tests`` project under ``target/nasdanika-web-tests`` folder. The report cannot be browsed over the ``file`` 
+protocol, so you should publish it to a web server, e.g. local Apache HTTPD.  
+  
 #### Plug-in projects
 ![workspace projects](workspace-projects.png)
 
@@ -90,6 +118,24 @@ Use the aggregator project/pom.xml to build the workspace with [Maven](http://ma
 #### CI job
 It is recommended to store sources in a version control system and set up a Continuous Integration job or multiple jobs (say, build the UI Driver and then the application), e.g. using [Jenkins](http://jenkins-ci.org/).
 
+#### Walking Skeleton
+After setting up the workspace you will have a [Walking Skeleton](http://www.slideshare.net/hepphep/walking-skeleton) of the application/system which features some basic
+functionality validated by automated tests and build scripts producing shippable code - bundles in a P2 repository and/or Eclipse products. 
+If you put code to source control and set up a CI job then you have Continuous Delivery and Continuous Functional Inspection right out 
+of the box! Now you can start adding real functionality to the application as described below.
+
+#### Multiple workspaces and build pipelines
+To distribute work between teams and team members you can assign different teams to different projects in the same 
+workspace, or you can generate several workspaces, e.g.:
+* Model workspace delivers a model bundle to a binary repository.
+* Application workspace uses model bundles from the repositories and delivers the product.
+* UI Driver
+  * Specification workspace(s)
+  * Implementation workspace(s)
+* Tests workspace uses UI driver bundles and delivers a standalone test application.  
+
+Then you can set up build pipelines in your CI system.
+
 ### Increment
 This section lists possible increment steps. Not all of them might be required or executed in the sequence in which they are listed, and some of them
 may be performed in parallel - e.g. modification of actor/page/test methods and implementation of new functionality in the model. 
@@ -105,3 +151,12 @@ may be performed in parallel - e.g. modification of actor/page/test methods and 
 * Build the product, tests will be executed as part of the build.
 
 ![Increment](increment.png)
+
+  
+### Sundry
+You may install "[Tycho Build Tools](http://marketplace.eclipse.org/content/tycho-build-tools)" from the Eclipse Marketplace
+to help you manage bundle versions and qualifiers. 
+
+[Examples](https://github.com/Nasdanika/examples) and [Examples Bank UI Driver](https://github.com/Nasdanika/examples-bank-ui-driver) can be used as
+a reference or a template for workspace setup.
+
