@@ -160,3 +160,7 @@ to help you manage bundle versions and qualifiers.
 [Examples](https://github.com/Nasdanika/examples) and [Examples Bank UI Driver](https://github.com/Nasdanika/examples-bank-ui-driver) can be used as
 a reference or a template for workspace setup.
 
+Install "JavaScript Tools" and "Eclipse Web Tools" to get JavaScript, CSS and HTML editors with syntax highlighting and validations. 
+![JavaScript Tools Installation](JavaScriptDevelopmentToolsInstall.png)
+
+
