@@ -109,7 +109,9 @@ model.
 * Feature - grouping of application or UI Driver plug-ins, see [org.nasdanika.examples.feature](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.feature) and [org.nasdanika.examples.bank.ui.driver.feature](https://github.com/Nasdanika/examples-bank-ui-driver/tree/master/org.nasdanika.examples.bank.ui.driver.feature)
 * Parent - contains parent POM, see [org.nasdanika.examples.parent](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.parent) and [org.nasdanika.examples.bank.ui.driver.parent](https://github.com/Nasdanika/examples-bank-ui-driver/tree/master/org.nasdanika.examples.bank.ui.driver.parent) 
 * Target platform - target platform definition, see [org.nasdanika.examples.target](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.target). Set as the target platform in Eclipse.
-* Repository - product(s) definition(s), see [org.nasdanika.examples.repository](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.repository) and [org.nasdanika.examples.bank.ui.driver.repository](https://github.com/Nasdanika/examples-bank-ui-driver/tree/master/org.nasdanika.examples.bank.ui.driver.repository) 
+* Repository - product(s) definition(s), see [org.nasdanika.examples.repository](https://github.com/Nasdanika/examples/tree/master/org.nasdanika.examples.repository) and [org.nasdanika.examples.bank.ui.driver.repository](https://github.com/Nasdanika/examples-bank-ui-driver/tree/master/org.nasdanika.examples.bank.ui.driver.repository)
+* Tests feature - used by the tests product in the repository project. Tests product and feature are not used by the Tycho/Maven build and
+are intended to be used for testing from the Eclipse IDE.  
 
 #### Aggregator
 Aggregator POM lists modules to be built, see [Examples aggregator](https://github.com/Nasdanika/examples/blob/master/pom.xml) and [UI Driver Aggregator](https://github.com/Nasdanika/examples-bank-ui-driver/blob/master/pom.xml)
