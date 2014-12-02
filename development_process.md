@@ -17,9 +17,11 @@ On the General Information page enter application name, group id, and version:
 ![General Information Page](wizard-general-information.png)
 
 For example:
+
 ![General Information Filled Out](wizard-general-information-filled-out.png)
 
 Then click Next and select application projects to be generated:
+
 ![Application Projects](wizard-projects.png)
 
 Depending on your development pipeline setup you may generate all projects at once or only some of them, e.g.
@@ -27,6 +29,7 @@ only UI driver projects or only the tests project. If the tests project is gener
 it is generated as a fragment to the application project. Otherwise it is generated as an Eclipse application.
 
 If the application project is selected then there is one more page to configure application components:
+
 ![Application configuration](wizard-components.png)
 
 Depending on the architecture and modularity of the system the application project may include all the components
@@ -37,10 +40,14 @@ Click Finish. After some processing the wizard will generate application project
 #### Install Tycho m2e connectors
 After project generation pom.xml files may have error markers on them if Tycho M2E connectors have not been installed.
 Open one of pom.xml files and click on the error message, then click on "Discover new m2e connectors":
+
 ![m2e errors](m2e-errors.png)
 
 Install Tycho Configurator:
+
 ![tycho configurator](tycho-m2e-connectors-marketplace.png)
+
+Alternatively, navigate to Window > Preferences > Maven > Discovery and click "Open Catalog" button. 
 
 #### Configure and set the Target Platform 
 The workspace wizard generates a target platform project and file. Open the target platform file and click "Set as
