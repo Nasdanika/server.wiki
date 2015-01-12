@@ -57,6 +57,21 @@ Lazy reference strategy is used if the reference cardinality is ``many`` or if i
 With this loading strategy referenced elements paths are loaded on access and the elements are loaded on access. Property getter returns a promise of a facade if cardinality is ``1`` or
 a promise of an an array of functions returning promises of facades if cardinality is ``many``.
 
+##### Preload
+###### Object
+Preload object strategy is used if the reference is annotated with ``org.nasdanika.cdo:preload-obj``. 
+
+This strategy is identical to lazy-obj. The only difference is that the module accesses reference's property before exporting the facade. 
+Access of the property initiates asynchronous loading of referenced elements. This strategy can be used to improve application response time when
+there is high probability that the reference will be accessed in one of next user interactions. For example, when account object is loaded there is
+high probability that its ``currentStatement`` reference will be accessed and this reference can be configured as ``preload-obj``. 
+
+###### Reference
+Preload reference strategy is used if the reference is annotated with ``org.nasdanika.cdo:preload-ref``. 
+
+This strategy is identical to lazy-ref. The only difference is that the module accesses reference's property before exporting the facade. 
+Access of the property initiates asynchronous loading of the list of referenced elements paths. 
+
 ### Operations
 TODO
 
