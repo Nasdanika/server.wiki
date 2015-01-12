@@ -13,6 +13,7 @@ which operate on domain models residing in [CDO](https://www.eclipse.org/cdo/) r
     * boxing
     * flow
     * [H2](h2) - repository provider which uses [H2 database](http://www.h2database.com/html/main.html).
+    * [JavaScript API](cdo.javascript.api) - this page describes JavaScript API generated for model elements by the routes from the CDO bundle.
     * [Security](cdo.security) - model and helper classes for protecting access to repository objects at the application level.
     * xa
   * [Core](core) - foundation classes used by other bundles.

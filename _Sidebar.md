@@ -6,6 +6,7 @@
     * boxing
     * flow
     * [H2](h2)
+    * [JavaScript API](cdo.javascript.api)
     * [Security](cdo.security)
     * xa
   * [Core](core)
