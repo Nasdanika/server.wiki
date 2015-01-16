@@ -75,6 +75,11 @@ Access of the property initiates asynchronous loading of the list of referenced 
 ### Operations
 TODO
 
+### Custom facade definitions
+Custom facade definitions can be added with ``org.nasdanika.cdo:facade-entries`` annotation. For each detail in the annotation a facade entry
+is generated with the key and value taken from the annotation detail. The generation process iterates over supertypes and entries defined in
+a subtype override entries defined in a supertype, which allow to implement client-side polymorphism.
+
 ### Example
 ```html
 <html>
