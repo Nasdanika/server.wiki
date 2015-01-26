@@ -99,7 +99,9 @@ If type namespace URI is not specified then it defaults to reference type's name
 
 Example:
 ```javascript
-hub.applications.push(function() { return { name: 'My application #'+hub.applications.length}; });
+hub.applications.push(function() { 
+	return { name: 'My application #'+hub.applications.length}; 
+});
 ```
 
 ### Operations
