@@ -53,6 +53,7 @@ wait for a certain condition (e.g. visibility of a particular page element loade
 this can be useful when testing mobile applications in emulators.
 * **[ActorFactory](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/ActorFactory.html)** - A field annotation to inject actor factory OSGi service into a test class.
 * **[PageFactory](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/PageFactory.html)** - A field annotation to inject page factory OSGi service into a test class.
+* **[Service](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Service.html)** - A field annotation to inject an OSGi service into a test class, e.g. a service providing data for a parameterized test.
 
 ## Report structure
 

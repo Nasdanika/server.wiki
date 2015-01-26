@@ -1,84 +1,162 @@
 CDO JavaScript API
 ========
 
-The CDO bundle provides routes which generate JavaScript API to retrieve and modify model data. The API uses [RequireJS](http://requirejs.org/),
-[Q](https://github.com/kriskowal/q), and [jQuery](http://jquery.com/).
+The CDO bundle provides routes which generate JavaScript API to retrieve and modify model data. The API uses 
+[RequireJS](http://requirejs.org/), [Q](https://github.com/kriskowal/q), and [jQuery](http://jquery.com/).
 
-Each model object is represented by a RequireJS module. Module's URL is model object's URL with ``.js`` extension, e.g. ``http://localhost:18080/router/transaction/elements/WebTestHub/L250.js``.
-Model object's module exports a facade object with properties to access and modify object's attributes and references and functions to invoke object's operations.
-JavaScript API generation for a model element (class, attribute, reference, or operation) can be suppressed by adding an annotation to the
-model element with source  ``org.nasdanika.cdo:no-js``.
+Each model object is represented by a RequireJS module. Module's URL is model object's URL with ``.js`` extension, e.g. 
+``http://localhost:18080/router/transaction/elements/WebTestHub/L250.js``.
+Model object's module exports a facade object with properties to access and modify object's attributes and references and functions to invoke
+object's operations. JavaScript API generation for a model element (class, attribute, reference, or operation) can be suppressed by adding an
+annotation to the model element with source ``org.nasdanika.cdo.web:private``.
 
-![no-js annotation](cdo.javascript.api.no-js.png)
+![no-js annotation](cdo.javascript.api.private.png)
 
-Adding ``org.nasdanika.cdo:no-js`` suppresses API generation for all class features and operations, although a module for the class is still generated.
+Adding ``org.nasdanika.cdo.web:private`` to a clas suppresses API generation for all class features and operations, although a module for the
+class is still generated.
 
 ### Attributes
-Model object attributes are generated in a facade as properties with getter and setter methods. The getter is generated if the context principal has ``read`` permission
-for the attribute. The setter is generated if the attribute is changeable, and the context principal has ``write`` permission for the attribute.
+Model object attributes are generated to a facade as properties with getter and setter methods. The getter is generated if the context 
+principal has ``read`` permission for the attribute. The setter is generated if the attribute is changeable, and the context principal has 
+``write`` permission for the attribute.
 
 ### References
-Model object references are generated in a facade as properties with getter and setter methods. The getter is generated if the context principal has ``read`` permission
-for the reference. The setter is generated if the attribute is changeable, and the context principal has ``write`` permission for the reference.
+Model object references are generated to a facade as properties with getter and setter methods. The getter is generated if the context 
+principal has ``read`` permission for the reference. The setter is generated if the attribute is changeable, and the context principal has 
+``write`` permission for the reference.
+
+#### $container
+If model object has a container and the principal has ``read`` permission for the object, then object's JavaScript facade would be generated
+``$container`` lazy reference property. 
 
 #### Loading strategies
 References can be loaded using 3 strategies - eager, lazy, and preload - and 2 sub-strategies - object or reference - for each strategy. Loading 
 strategy for a reference is determined by the reference cardinality - one or many and can be customized using annotations.
 
+Currently attributes support only eager loading strategy. Lazy attribute loading (e.g. loading of large chunks of text or byte arrays such as 
+images) will be implemented in the future.
+
 ##### Eager
 ###### Object
-Eager object strategy is used if the reference is annotated with ``org.nasdanika.cdo:eager-obj``. 
+Eager object strategy is used if the reference is annotated with ``org.nasdanika.cdo.web:eager-obj``. 
 
-![eager-obj](cdo.javascript.api.eager-obj.png)
+![eager-obj](cdo.javascript.api.eager-obj-and-lenient.png)
 
 With this loading strategy referenced elements are loaded before the referencing elements and reference getter returns either a facade for the 
-referenced element if the reference cardinality is ``1``, or an array of facades for referenced elements if the reference cardinality is ``many``.
+referenced element if the reference cardinality is ``1``, or an array of functions returning facades for referenced elements if the reference 
+cardinality is ``many``.
 
-In the case of eager object circular references the getter may return a promise or some array elements may be promises. In this case use ``Q.when()`` to 
-handle values and promises in a uniform way.
+In the case of eager object circular references the getter may return a promise or some array elements may return promises. In this case use 
+``Q.when()`` to handle values and promises in a uniform way.
+
+In the code snippet below ``app`` variable is assigned an application facade:
+```javascript
+var app = hub.applications[0]();
+```
 
 ###### Reference
-Eager reference strategy is used if the reference cardinality is ``1`` or if it is annotated with ``org.nasdanika.cdo:eager-ref``. 
+Eager reference strategy is used if the reference cardinality is ``1`` or if it is annotated with ``org.nasdanika.cdo.web:eager-ref``. 
 
-With this loading strategy referenced elements paths are loaded with the module, but the elements are loaded on access. Property getter returns a promise of a facade if cardinality is ``1`` or
-an array of functions returning promises of facades if cardinality is ``many``.
+With this loading strategy referenced elements paths are loaded with the module, but the elements are loaded on access. Property getter 
+returns a promise of a facade if cardinality is ``1`` or an array of functions returning promises of facades if cardinality is ``many``.
 
 ##### Lazy
 ###### Object
-Lazy object strategy is used if the reference is annotated with ``org.nasdanika.cdo:lazy-obj``. 
+Lazy object strategy is used if the reference is annotated with ``org.nasdanika.cdo.web:lazy-obj``. 
 
 With this loading strategy a list of referenced elements paths is loaded from the server on access. 
-Referenced elements are loaded after the list of paths is loaded. The reference getter returns a promise for a referenced object facade if the reference cardinality is ``1``, 
-or a promise for an array of facades of referenced elements if the reference cardinality is ``many``.
+Referenced elements are loaded after the list of paths is loaded. The reference getter returns a promise for a referenced object facade if 
+the reference cardinality is ``1``, or a promise for an array of facades of referenced elements if the reference cardinality is ``many``.
 
 ###### Reference
-Lazy reference strategy is used if the reference cardinality is ``many`` or if it is annotated with ``org.nasdanika.cdo:lazy-ref``. 
+Lazy reference strategy is used if the reference cardinality is ``many`` or if it is annotated with ``org.nasdanika.cdo.web:lazy-ref``. 
 
-With this loading strategy referenced elements paths are loaded on access and the elements are loaded on access. Property getter returns a promise of a facade if cardinality is ``1`` or
-a promise of an an array of functions returning promises of facades if cardinality is ``many``.
+With this loading strategy referenced elements paths are loaded on access and the elements are loaded on access. Property getter returns a 
+promise of a facade if cardinality is ``1`` or a promise of an an array of functions returning promises of facades if cardinality is ``many``.
 
 ##### Preload
 ###### Object
-Preload object strategy is used if the reference is annotated with ``org.nasdanika.cdo:preload-obj``. 
+Preload object strategy is used if the reference is annotated with ``org.nasdanika.cdo.web:preload-obj``. 
 
-This strategy is identical to lazy-obj. The only difference is that the module accesses reference's property before exporting the facade. 
-Access of the property initiates asynchronous loading of referenced elements. This strategy can be used to improve application response time when
-there is high probability that the reference will be accessed in one of next user interactions. For example, when account object is loaded there is
-high probability that its ``currentStatement`` reference will be accessed and this reference can be configured as ``preload-obj``. 
+This strategy is identical to ``lazy-obj``. The only difference is that the module accesses reference's property before exporting the facade. 
+Access of the property initiates asynchronous loading of referenced elements. This strategy can be used to improve application response time 
+when there is high probability that the reference will be accessed in one of next user interactions. For example, when account object is 
+loaded there is high probability that its ``currentStatement`` reference will be accessed and this reference can be configured as 
+``preload-obj``. 
 
 ###### Reference
-Preload reference strategy is used if the reference is annotated with ``org.nasdanika.cdo:preload-ref``. 
+Preload reference strategy is used if the reference is annotated with ``org.nasdanika.cdo.web:preload-ref``. 
 
-This strategy is identical to lazy-ref. The only difference is that the module accesses reference's property before exporting the facade. 
+This strategy is identical to ``lazy-ref``. The only difference is that the module accesses reference's property before exporting the facade. 
 Access of the property initiates asynchronous loading of the list of referenced elements paths. 
 
+#### Creating new objects
+To create a new object set a reference property to a new object or an array of objects or modify the objects array by setting/adding objects.
+Property/array element can also be set to a function. In this case function's result is used as a new object.
+
+Object type defaults to the reference type. To override it add ``$type`` key in a format ``<type name>[@<type namespace URI>]``. 
+If type namespace URI is not specified then it defaults to reference type's namespace URI.
+
+Example:
+```javascript
+hub.applications.push(function() { return { name: 'My application #'+hub.applications.length}; });
+```
+
 ### Operations
-TODO
+Model object functions are generated as facade functions if the context principal has ``invoke`` permission for the operation. For overloaded
+operations only one function is generated. Matching of the invocation to the operation is based on the operation name and the number of 
+arguments. Argument type matching is not supported. The operation's function returns a promise fulfilled with the return value of the operation.
+
+Example:
+```javascript
+hub.testOperation(393).then(function(app) {
+	console.log("Application: "+app.name+" "+app.description);
+});
+```  
+
+#### $delete
+``$delete`` facade function is generated if the principal has ``write`` permission on the object. It allows to delete the object from its 
+container. It returns a promise fulfilled with ``true`` upon operation completion.
+
+#### $store
+``$store`` facade function is generated if the principal has ``write`` permission on the object. It sends client-side session deltas to the
+server (see Data exchange with the server below) and is fulfilled with the facade upon completion of data exchange with the server.
+
+### Data exchange with the server 
+The JavaScript API sends client side model modifications (deltas) to the server side when ``$store`` or any other facade function is invoked.
+The API sends modifications from all client-side objects (client session) to the server. The server side applies client side deltas to the 
+model, then invokes the target operation (if any, ``$store`` just stores modifications, ``$delete`` does not invoke an operation but deletes
+the object from the repository), then takes server-side deltas, subtracts from them client-side deltas, and then sends remaining deltas to 
+the client side where they are applied to the model.
+
+#### Lenient and Strict policies
+Model classes and references can be annotated with ``org.nasdanika.cdo.web:strict`` and ``org.nasdanika.cdo.web:lenient``. Lenient is default
+for classes and strict is for references.
+
+##### Strict
+###### Class
+Strict class policy ensures that when client-side deltas are applied server-side version number of the target object is the same as client-side.
+
+###### Reference
+Strict reference policy ensures that the server-side reference content is the the initial client-side content (i.e. content when reference 
+was loaded) before applying deltas. 
+ 
+##### Lenient
+###### Class
+Server-side/client-side version number matching is not enforced. Instead initial client-side values of attributes and references are compared
+with server-side values before applying changes.  
+
+###### Reference
+If a reference is annotated as lenient, then the client side sends a list of reference modification commands to the server side - ``add``, 
+``remove``, ``move``, ``set``. The server side verifies that values at command positions (where applicable) match initial values provided in 
+commands. For example, ``{ type: "set", pos: 3, initialValue: "/path/one", value: { name: "New object" }}`` command will verify that the 
+reference list size is at least 4 and that it has an model element with path ``path/one`` before setting creating a new object and setting
+it as the reference list 4th element.  
 
 ### Custom facade definitions
-Custom facade definitions can be added with ``org.nasdanika.cdo:facade-entries`` annotation. For each detail in the annotation a facade entry
-is generated with the key and value taken from the annotation detail. The generation process iterates over supertypes and entries defined in
-a subtype override entries defined in a supertype, which allow to implement client-side polymorphism.
+Custom facade definitions can be added with ``org.nasdanika.cdo.web:facade-entries`` annotation. For each detail in the annotation a facade
+entry is generated with the key and value taken from the annotation detail. The generation process iterates over supertypes and entries
+defined in a subtype override entries defined in a supertype, which allows to implement client-side polymorphism.
 
 ### Example
 ```html
@@ -112,5 +190,5 @@ a subtype override entries defined in a supertype, which allow to implement clie
 ```
 
 In this example ``L3`` model element is of type ``Hub`` with ``applications`` reference annotated with ``org.nasdanika.cdo:eager-obj``.
-Application class has ``testSessions`` reference with cardinality ``many`` and default loading strategy ``lazy-ref``, i.e. its value is a promise
-for an array of functions returning promises for test session facades.
+Application class has ``testSessions`` reference with cardinality ``many`` and default loading strategy ``lazy-ref``, i.e. its value is a
+promise for an array of functions returning promises for test session facades.
