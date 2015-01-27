@@ -131,6 +131,11 @@ model, then invokes the target operation (if any, ``$store`` just stores modific
 the object from the repository), then takes server-side deltas, subtracts from them client-side deltas, and then sends remaining deltas to 
 the client side where they are applied to the model.
 
+#### Detached objects
+The server side informs the client side about session object which were detached (deleted) from the repository as a result of ``$delete``
+invocation, removal from their containing collection, or as a side-effect of operation invocation. The client side removes detached objects
+from the collection of session objects and deletes ``$delete`` and ``$store`` functions from object's facades. 
+
 #### Lenient and Strict policies
 Model classes and references can be annotated with ``org.nasdanika.cdo.web:strict`` and ``org.nasdanika.cdo.web:lenient``. Lenient is default
 for classes and strict is for references.
@@ -141,7 +146,11 @@ Strict class policy ensures that when client-side deltas are applied server-side
 
 ###### Reference
 Strict reference policy ensures that the server-side reference content is the the initial client-side content (i.e. content when reference 
-was loaded) before applying deltas. 
+was loaded) before applying deltas.
+
+In some situations reference list modifications may fail due to constraints of the underlying list. E.g. a no duplicates constraint may prevent
+list modifications where it contains duplicates in an intermediate state. In such situations create helper operations to manipulate reference
+lists. 
  
 ##### Lenient
 ###### Class
