@@ -203,3 +203,32 @@ defined in a subtype override entries defined in a supertype, which allows to im
 In this example ``L3`` model element is of type ``Hub`` with ``applications`` reference annotated with ``org.nasdanika.cdo:eager-obj``.
 Application class has ``testSessions`` reference with cardinality ``many`` and default loading strategy ``lazy-ref``, i.e. its value is a
 promise for an array of functions returning promises for test session facades.
+
+### jQuery loading
+Generated modules require ``jquery`` dependency. If your application doesn't use global jQuery then you can either rename jQuery source to ``jquery.js`` or use RequireJS config, e.g.:
+```javascript
+require.config({
+    baseUrl: '/js',
+    paths: {
+        jquery: 'jquery-1.11.1.min'
+    }
+});
+```
+
+If your application uses global jQuery, then loading jQuery by RequireJS will likely create a mess. To avoid this create ``jquery-global.js`` file as shown below (or [download](https://raw.githubusercontent.com/Nasdanika/webtest-hub/master/org.nasdanika.webtest.hub.app/WebContent/js/jquery-global.js)):
+```javascript
+define([], function() {
+	return jQuery;
+});
+```
+
+and then define RequireJS config as follows:
+
+```javascript
+require.config({
+    baseUrl: '/js',
+    paths: {
+        jquery: 'jquery-global'
+    }
+});
+```
