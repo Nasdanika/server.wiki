@@ -105,9 +105,12 @@ hub.applications.push(function() {
 ```
 
 ### Operations
-Model object functions are generated as facade functions if the context principal has ``invoke`` permission for the operation. For overloaded
+Model object operations are generated as facade functions if the context principal has ``invoke`` permission for the operation. For overloaded
 operations only one function is generated. Matching of the invocation to the operation is based on the operation name and the number of 
-arguments. Argument type matching is not supported. The operation's function returns a promise fulfilled with the return value of the operation.
+arguments. Argument type matching is not supported. When model operation is invoked, the first argument is bound to the context and
+other arguments are bound to the values passed from the browser.   
+
+The operation's function returns a promise fulfilled with the return value of the operation.
 
 Example:
 ```javascript
@@ -123,6 +126,16 @@ container. It returns a promise fulfilled with ``true`` upon operation completio
 #### $store
 ``$store`` facade function is generated if the principal has ``write`` permission on the object. It sends client-side session deltas to the
 server (see Data exchange with the server below) and is fulfilled with the facade upon completion of data exchange with the server.
+
+#### Getters
+Operations with ``org.nasdanika.cdo.web:getter`` annotation are generated as property getters. This annnotation shall be used for 
+operations which take one argument through which context is passed to the operation. If the operation name starts with ``get`` then the property name is computed by removing the ``get``
+prefix and un-capitalizing the rest of the operation name, otherwise the property name equals the operation name.
+
+#### Setters
+Operations with ``org.nasdanika.cdo.web:setter`` annotation are generated as property setters. This annnotation shall be used 
+operations which take two arguments - context and property value. If the operation name starts with ``set`` then the property name is computed by removing the ``set``
+prefix and un-capitalizing the rest of the operation name, otherwise the property name equals the operation name.
 
 ### Data exchange with the server 
 The JavaScript API sends client side model modifications (deltas) to the server side when ``$store`` or any other facade function is invoked.
