@@ -130,12 +130,16 @@ server (see Data exchange with the server below) and is fulfilled with the facad
 #### Getters
 Operations with ``org.nasdanika.cdo.web:getter`` annotation are generated as property getters. This annnotation shall be used for 
 operations which take one argument through which context is passed to the operation. If the operation name starts with ``get`` then the property name is computed by removing the ``get``
-prefix and un-capitalizing the rest of the operation name, otherwise the property name equals the operation name.
+prefix and un-capitalizing the rest of the operation name, otherwise the property name equals the operation name. 
+
+Getters check for ``read`` permission instead of ``invoke``.
 
 #### Setters
 Operations with ``org.nasdanika.cdo.web:setter`` annotation are generated as property setters. This annnotation shall be used 
 operations which take two arguments - context and property value. If the operation name starts with ``set`` then the property name is computed by removing the ``set``
 prefix and un-capitalizing the rest of the operation name, otherwise the property name equals the operation name.
+
+Setters check for ``write`` permission instead of ``invoke``.
 
 ### Data exchange with the server 
 The JavaScript API sends client side model modifications (deltas) to the server side when ``$store`` or any other facade function is invoked.
