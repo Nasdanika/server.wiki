@@ -249,3 +249,69 @@ require.config({
     }
 });
 ```
+
+### AngularJS
+This section describes how to use CDO JavaScript API with AngularJS.
+
+#### Module definition
+
+AngularJS module and controllers shall be defined in the function passed to ``require()``, the application shall use explicit bootstraping.
+The [example](https://github.com/Nasdanika/webtest-hub/blob/master/org.nasdanika.webtest.hub/templates/HubAppsController.js.jet) below
+is a [Jet](https://www.eclipse.org/modeling/m2t/?project=jet) template, ``<%=argument%>`` tag is interpolated at runtime with object's path:
+```javascript
+<%@ jet package="org.nasdanika.webtest.hub.impl" class="ApplicationsControllerGenerator"%>
+
+require(["<%=argument%>.js", 'q', 'jquery'], function(hub, Q, jQuery) {
+	angular.module('hubApp', []).controller('ApplicationsController', ['$scope', function ($scope) {  	 
+		// Controller definitions - skipped.       
+	}]);
+    
+	angular.bootstrap(jQuery("#applicationPanel"), ['hubApp']);
+}); 
+```
+
+The controller is injected into the page using code like [this](https://github.com/Nasdanika/webtest-hub/blob/master/org.nasdanika.webtest.hub/src/org/nasdanika/webtest/hub/impl/HubImpl.java#L337): 
+```java
+htmlFactory.tag(TagName.script, new ApplicationsControllerGenerator().generate(context.getObjectPath(this)))
+```
+
+CDO JavaScript API uses promises as function calls return values (including getters), and in reference properties (see above). 
+AngularJS does not automatically resolve promises and promise fulfillment values shall be applied to scope in the resolve function
+and then ``$scope.$apply()`` shall be invoked to notify AngularJS about changes:
+```javascript
+Q.all(hub.applications.map(function(app) { return app().summaryRow })).then(function (summaryRows) {
+    $scope.hubApplicationsSummary = summaryRows;
+    $scope.$apply();
+}).done();    
+```
+
+In the example above ``summaryRow`` is a getter function. It returns a promise. ``Q.all()`` resolves all summary row promises
+into the ``summaryRows`` array. ``$scope.hubApplicationsSummary`` is assigned ``summaryRows`` array and then ``$scope.$apply`` is
+invoked and summary rows are rendered as table rows:
+```java
+Row appRow = applicationsTable.row().ngRepeat("appSummary in hubApplicationsSummary");
+
+Tag nameLink = htmlFactory.tag(TagName.a, "{{ appSummary.name }}").attribute("href", "#router/main/{{ appSummary.$path }}.html");
+		
+Button deleteButton = htmlFactory.button(htmlFactory.fontAwesome().webApplication(WebApplication.trash).getTarget()).style("float", "right");
+deleteButton.ngClick("deleteApp(appSummary.$path)");
+deleteButton.ngShow("appSummary.$delete");
+		
+appRow.cell(nameLink, "&nbsp;", deleteButton);		
+
+appRow.cell().ngBind("appSummary.lastTest").style("text-align", "center");
+
+appRow.cell().ngBind("appSummary.tests.pass").style("text-align", "center");
+appRow.cell().ngBind("appSummary.tests.fail").style("text-align", "center");
+appRow.cell().ngBind("appSummary.tests.error").style("text-align", "center");
+appRow.cell().ngBind("appSummary.tests.pending").style("text-align", "center");
+		
+appRow.cell().ngBind("appSummary.actors.classes").style("text-align", "center");
+appRow.cell().ngBind("appSummary.actors.methods").style("text-align", "center");
+appRow.cell().ngBind("appSummary.actors.coverage").style("text-align", "center");
+
+appRow.cell().ngBind("appSummary.pages.classes").style("text-align", "center");
+appRow.cell().ngBind("appSummary.pages.methods").style("text-align", "center");
+appRow.cell().ngBind("appSummary.pages.elements").style("text-align", "center");
+appRow.cell().ngBind("appSummary.pages.coverage").style("text-align", "center");		
+```
