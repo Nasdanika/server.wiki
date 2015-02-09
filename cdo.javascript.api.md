@@ -345,10 +345,26 @@ to create overlays:
 Tag applicationOverlay = htmlFactory.spinnerOverlay(Spinner.refresh).id("applicationOverlay");
 ```
 
-The overlay shall be added as the first child to the controller/application element (e.g. div):
+The overlay shall be added as the first child to the element which contains elements which the overlay shall cover:
 ```java
-Tag applicationDiv = htmlFactory.div(applicationOverlay, /* ... other application elements ... */).id("appContainer").ngController("ApplicationsController");		
+Tag applicationDiv = htmlFactory.div(applicationOverlay, /* ... other application elements ... */).id("applicationContainer").ngController("ApplicationsController");		
 ```
+
+Add script to the page to set overlay's height and width to match its parent or the sibling which it should cover (second line creates an overlay, the last two lines
+size it):
+```java
+return htmlFactory.div(createBreadcrumbs(context, true)).id("breadcrumbs-container").toString() +
+		htmlFactory.spinnerOverlay(Spinner.cog).id("applicationOverlay") +
+		htmlFactory.panel(
+			Style.INFO, 
+			"Applications", 
+			appFragment, 
+			null).id("applicationPanel").ngController("ApplicationsController") +
+			htmlFactory.tag(TagName.script, new ApplicationsControllerGenerator().generate(context.getObjectPath(this))) +
+			htmlFactory.title(getName()) +
+			htmlFactory.tag(TagName.script, "jQuery('#applicationOverlay').width(jQuery('#applicationPanel').width());") +
+			htmlFactory.tag(TagName.script, "jQuery('#applicationOverlay').height(jQuery('#applicationPanel').height());");
+```  
 
 The overlay is initally displayed. Hide it at the end of the definition of the application controller or in a resolve function:
 ```javascript
