@@ -267,9 +267,9 @@ require(["<%=argument%>.js", 'q', 'jquery'], function(hub, Q, jQuery) {
 	}]);
     
 	angular.bootstrap(jQuery("#applicationPanel"), ['hubApp']);
-}); 
+});
+ 
 ```
-
 The controller is injected into the page using code like [this](https://github.com/Nasdanika/webtest-hub/blob/master/org.nasdanika.webtest.hub/src/org/nasdanika/webtest/hub/impl/HubImpl.java#L337): 
 ```java
 htmlFactory.tag(TagName.script, new ApplicationsControllerGenerator().generate(context.getObjectPath(this)))
@@ -315,3 +315,18 @@ appRow.cell().ngBind("appSummary.pages.methods").style("text-align", "center");
 appRow.cell().ngBind("appSummary.pages.elements").style("text-align", "center");
 appRow.cell().ngBind("appSummary.pages.coverage").style("text-align", "center");		
 ```
+
+``ng-controller`` directive is added to the controller element with ``.ngController()`` method:
+```java
+return htmlFactory.div(
+		createBreadcrumbs(context, true)).id("breadcrumbs-container").toString() +
+		htmlFactory.panel(
+			Style.INFO, 
+			"Applications", 
+			appFragment, 
+			null).id("applicationPanel").ngController("ApplicationsController") +
+			htmlFactory.tag(TagName.script, new ApplicationsControllerGenerator().generate(context.getObjectPath(this))) +
+			htmlFactory.title(getName());
+```
+
+``appFragment`` variable contains the table with ``appRow`` from the previous code snippet. See [full method code](https://github.com/Nasdanika/webtest-hub/blob/master/org.nasdanika.webtest.hub/src/org/nasdanika/webtest/hub/impl/HubImpl.java#L265).
