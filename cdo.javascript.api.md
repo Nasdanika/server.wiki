@@ -275,7 +275,7 @@ The controller is injected into the page using code like [this](https://github.c
 htmlFactory.tag(TagName.script, new ApplicationsControllerGenerator().generate(context.getObjectPath(this)))
 ```
 
-CDO JavaScript API uses promises as function calls return values (including getters), and in reference properties (see above). 
+CDO JavaScript API uses promises as function return values (including getters), and in reference properties (see above). 
 AngularJS does not automatically resolve promises and promise fulfillment values shall be applied to scope in the resolve function
 and then ``$scope.$apply()`` shall be invoked to notify AngularJS about changes:
 ```javascript
@@ -330,3 +330,44 @@ return htmlFactory.div(
 ```
 
 ``appFragment`` variable contains the table with ``appRow`` from the previous code snippet. See [full method code](https://github.com/Nasdanika/webtest-hub/blob/master/org.nasdanika.webtest.hub/src/org/nasdanika/webtest/hub/impl/HubImpl.java#L265).
+
+#### Progress indication with overlays
+Data exchange with the server and rendering of model changes may take some time. If server interaction was initiated by a modal
+dialog, the dialog may stay in place until the operation finishes, perhaps with OK and Cancel buttons disabled and a message 
+indicating that work is in progress. The dialog shall be hidden in the resolve function.
+
+In situations where server interaction is initiated without use of modal dialogs, e.g. by clicking a link or a button, overlays
+can be used to cover the controller/application element to provide visual indication of work in progress and to prevent user interaction
+with the application UI. HTMLFactory provides [overlay()](http://www.nasdanika.org/server/apidocs/org/nasdanika/html/HTMLFactory.html#overlay(java.lang.Object...))
+and [spinnerOverlay()](http://www.nasdanika.org/server/apidocs/org/nasdanika/html/HTMLFactory.html#spinnerOverlay(org.nasdanika.html.FontAwesome.Spinner))  methods
+to create overlays:
+```java
+Tag applicationOverlay = htmlFactory.spinnerOverlay(Spinner.refresh).id("applicationOverlay");
+```
+
+The overlay shall be added as the first child to the controller/application element (e.g. div):
+```java
+Tag applicationDiv = htmlFactory.div(applicationOverlay, /* ... other application elements ... */).id("appContainer").ngController("ApplicationsController");		
+```
+
+The overlay is initally displayed. Hide it at the end of the definition of the application controller or in a resolve function:
+```javascript
+jQuery("#applicationOverlay").css("display", "none");
+```
+
+When a server interaction is initiated, display the overlay with a function like this:
+```javascript
+function showOverlay() {
+	jQuery('#applicationOverlay').width(jQuery('#applicationContainer').width());
+	jQuery('#applicationOverlay').height(jQuery('#applicationContainer').height());
+	jQuery("#applicationOverlay").css("display", "block");		
+};		
+```
+
+Then hide it in a resolve function or a helper function:
+```javascript
+function applyModelChanges() {
+	$scope.$apply();
+	jQuery("#applicationOverlay").css("display", "none");
+};
+```  
