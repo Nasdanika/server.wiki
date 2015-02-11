@@ -353,7 +353,7 @@ app.testSessions.then(function(testSessions) {
 		jQuery("#testSessionsOverlay").css("display", "none");
    	}).done();
 }).done();
-``` 
+```  
 
 #### Progress indication with overlays
 Data exchange with the server and rendering of model changes may take some time. If server interaction was initiated by a modal
