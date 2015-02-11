@@ -331,6 +331,30 @@ return htmlFactory.div(
 
 ``appFragment`` variable contains the table with ``appRow`` from the previous code snippet. See [full method code](https://github.com/Nasdanika/webtest-hub/blob/master/org.nasdanika.webtest.hub/src/org/nasdanika/webtest/hub/impl/HubImpl.java#L265).
 
+##### Lazy reference with getter function example
+In this example ``testSessions`` is a many containment reference of ``app`` with default loading strategy - lazy reference, i.e. its value is
+a promise for an array of functions (``tsAccessor``) returning promises. Each test session has ``summaryRow`` property which is backed by a getter
+function and as such its value is a promise. The code below uses ``Array.map()`` to create an array of promises of summary rows - ``summaryRowPromises``.
+Then ``Q.all()`` resolves all promises to values and puts them into `` summaryRows`` array, which is assigned to ``testSessionsSummary`` scope variable.
+After that ``$sope.$apply()`` renders the array as a table.  
+
+```javascript
+app.testSessions.then(function(testSessions) {	
+	var summaryRowPromises = testSessions.map(
+   			function(tsAccessor) {
+   				return tsAccessor().then(function(ts) {
+   					return ts.summaryRow;
+   				});
+   			});
+		    			 						
+   	Q.all(summaryRowPromises).then(function(summaryRows) {
+   		$scope.testSessionsSummary = summaryRows;
+   		$scope.$apply();			
+		jQuery("#testSessionsOverlay").css("display", "none");
+   	}).done();
+}).done();
+``` 
+
 #### Progress indication with overlays
 Data exchange with the server and rendering of model changes may take some time. If server interaction was initiated by a modal
 dialog, the dialog may stay in place until the operation finishes, perhaps with OK and Cancel buttons disabled and a message 
