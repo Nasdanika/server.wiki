@@ -56,6 +56,7 @@ and variation in order to push the envelope to make automation feasible for more
     * flow
     * [H2](h2) - repository provider which uses [H2 database](http://www.h2database.com/html/main.html).
     * [JavaScript API](cdo.javascript.api) - this page describes JavaScript API generated for model elements by the routes from the CDO bundle.
+    * [Form and model generators](cdo.form_and_model_generators) - helper classes which generate Bootstrap forms and AngularJS models from EClass and EOperation metadata and annotations.    
     * [Security](cdo.security) - model and helper classes for protecting access to repository objects at the application level.
     * xa
   * [Core](core) - foundation classes used by other bundles.

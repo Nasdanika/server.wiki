@@ -7,6 +7,7 @@
     * flow
     * [H2](h2)
     * [JavaScript API](cdo.javascript.api)
+    * [Form and model generators](cdo.form_and_model_generators)
     * [Security](cdo.security)
     * xa
   * [Core](core)
