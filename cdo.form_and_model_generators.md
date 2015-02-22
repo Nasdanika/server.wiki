@@ -32,8 +32,9 @@ Annotations used by the generators are:
   a JavaScript function body returning validation message or a promise for a validation message. If the return value is falsey, e.g. undefined
   or an empty string, then validation is successful, otherwise the return value is displayed as a control-level error message. The function
   body has access to the control value through ``value`` parameter and to the whole model through ``this``.
-  * ``org.nasdanika.cdo.web.html.form`` for EClasses and EOperations. This annotation supports ``validator`` details key, 
-  which is used by AngularJS generators in generation of ``validate()`` model function. The value of the ``validator`` details key shall be
+  * ``org.nasdanika.cdo.web.html.form`` for EClasses and EOperations. This annotation supports the following details keys:
+    * ``model`` - Object declarations to add to the model definition, e.g. helper functions.
+    * ``validator`` is used by AngularJS generators in generation of ``validate()`` model function. The value of the ``validator`` details key shall be
   a JavaScript function body returning validation message or a promise for a validation message. If the return value is falsey, e.g. undefined
   or an empty string, then validation is successful, otherwise the return value is displayed as a form-level error message. The function
   body has access to the model data through ``value`` parameter and to the whole model through ``this``.
