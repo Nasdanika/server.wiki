@@ -18,6 +18,7 @@ Annotations used by the generators are:
 	* ``control-id`` - Control ID, defaults to ``<feature|parameter name>_control``.
 	* ``default`` - Default value. If not set then attribute default value is used for attributes.
 	* ``help-text`` - Help text. No default. In AngularJS generators help text is used to display control-level validation messages.
+        * ``inline`` - Inline checkbox control if set to true.
 	* ``input-type`` - One of [InputType](http://www.nasdanika.org/server/apidocs/org/nasdanika/html/HTMLFactory.InputType.html) values. Default value is computed from feature/parameter type by ``getInputType()`` methods which can be overriden.  
 	* ``label`` - Control label. Defaults to feature/parameter name split by camel case with the first word capitalized and the rest
 	uncapitalized. E.g. a label for ``userName`` parameter or feature would be "User name".
