@@ -64,9 +64,7 @@ Add button to create users, and a dialog for creating/updating users.
 The create/update dialog has a different title depending on whether it shown to create or update a user. In update mode login text input is disabled. If authentication is
 "Password" then "Password" and "Password confirmation" fields are displayed and are required in create mode.
   
-![Create user dialog](webtest-hub-create-user-dialog.png)
- 
-![Update user dialog](webtest-hub-update-user-dialog.png)
+![Create user dialog](webtest-hub-create-user-dialog.png) ![Update user dialog](webtest-hub-update-user-dialog.png)
 
 The dialog model validates that a login for a new user does not already exists and that password and password confirmation match in the 
 authentication mode is "Password".
