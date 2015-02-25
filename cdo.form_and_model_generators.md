@@ -14,10 +14,12 @@ generation. Default method implementations use metadata such as feature/paramete
 ### Annotations
 Annotations used by the generators are:
   * ``org.nasdanika.cdo.web.html.form-control`` for EClass features - attributes and references (by default controls are not generated for references) and for EOperation parameters. This annotation supports the following details keys:
-    * ``attribute:<attribute name>`` - Allows to specify any attribute. 
+    * ``attribute:<attribute name>`` - Allows to specify control attribute. 
+    * ``group-attribute:<attribute name>`` - Allows to specify group attribute. 
 	* ``control-id`` - Control ID, defaults to ``<feature|parameter name>_control``.
 	* ``default`` - Default value. If not set then attribute default value is used for attributes.
 	* ``help-text`` - Help text. No default. In AngularJS generators help text is used to display control-level validation messages.
+        * ``inline`` - Inline checkbox control if set to true.
 	* ``input-type`` - One of [InputType](http://www.nasdanika.org/server/apidocs/org/nasdanika/html/HTMLFactory.InputType.html) values. Default value is computed from feature/parameter type by ``getInputType()`` methods which can be overriden.  
 	* ``label`` - Control label. Defaults to feature/parameter name split by camel case with the first word capitalized and the rest
 	uncapitalized. E.g. a label for ``userName`` parameter or feature would be "User name".
@@ -25,12 +27,14 @@ Annotations used by the generators are:
 	* ``private`` - If ``true`` then feature/parameter is not included into the generated form.
 	* ``required`` - Marks the generated control as required if set to ``true``.
 	* ``style:<style name>`` - Allows to customize control style. E.g. ``style:background`` -> ``yellow``
+	* ``group-style:<style name>`` - Allows to customize group style.
 	* ``validator`` - Control validator used by AngularJS generators. The value of the ``validator`` details key shall be
   a JavaScript function body returning validation message or a promise for a validation message. If the return value is falsey, e.g. undefined
   or an empty string, then validation is successful, otherwise the return value is displayed as a control-level error message. The function
   body has access to the control value through ``value`` parameter and to the whole model through ``this``.
-  * ``org.nasdanika.cdo.web.html.form`` for EClasses and EOperations. This annotation supports ``validator`` details key, 
-  which is used by AngularJS generators in generation of ``validate()`` model function. The value of the ``validator`` details key shall be
+  * ``org.nasdanika.cdo.web.html.form`` for EClasses and EOperations. This annotation supports the following details keys:
+    * ``model`` - Object declarations to add to the model definition, e.g. helper functions.
+    * ``validator`` is used by AngularJS generators in generation of ``validate()`` model function. The value of the ``validator`` details key shall be
   a JavaScript function body returning validation message or a promise for a validation message. If the return value is falsey, e.g. undefined
   or an empty string, then validation is successful, otherwise the return value is displayed as a form-level error message. The function
   body has access to the model data through ``value`` parameter and to the whole model through ``this``.
