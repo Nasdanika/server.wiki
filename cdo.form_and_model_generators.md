@@ -1,4 +1,4 @@
-CDO JavaScript API
+Form and model generators
 ========
 
 ``org.nasdanika.cdo`` bundle provides several classes for generating Bootstrap/AngularJS forms and models from EClass and EOperation metadata
