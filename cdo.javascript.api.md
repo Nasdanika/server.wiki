@@ -186,6 +186,39 @@ Custom facade definitions can be added with ``org.nasdanika.cdo.web:facade-entri
 entry is generated with the key and value taken from the annotation detail. The generation process iterates over supertypes and entries
 defined in a subtype override entries defined in a supertype, which allows to implement client-side polymorphism.
 
+### Server-side validations
+``org.nasdanika.cdo.validator`` annotation allows to declaratively add server-side validations to the model. Annotation code shall be stored in
+the ``server`` details entry. The annotation can be added to EOperations, EClasses, EParameters, and EStructuralFeatures (EAttributes and EReferences).
+ 
+![server-side validation annotation](cdo.javascript.server-validation-example.png)
+
+Validator code shall be a JavaScript function body returning String if validation fails or a falsey value (undefined, null, empty string, or nothing).
+
+For EOperations and EParameters the code has access to ``context`` and ``invocationTarget`` variables. Value to validate is passed as ``value`` argument.
+For parameter validators the argument value is passed in ``value``, for EOperation validator an object with keys corresponding to parameter
+names and values to arguments is passed as ``value``. Parameter validators can access values of all arguments through ``data`` object in which arguments
+are keyed by parameter names.
+
+For EClass and EStructuralFeatures the code has access to ``context`` and ``target`` variables. Value to validate is passed as ``value`` argument.
+For feature validators the feature value is passed in ``value``, for EClass validator ``target`` is passed as value.
+
+If server-side validation fails, the transaction is marked for rollback and validation results are sent to the client. When the client code
+receives non-empty validation results it rejects the ``apply`` promise with ``{ validationFailed: true, validationResults: <results from the server> }``.
+
+Validation results have the following structure: 
+```javascript
+{
+	operation: <operation validation results (if any)>,
+	objects: {
+		<object path>: <object validation result>,
+		...
+	}
+}
+```
+
+Server-side validators can be used to parallel [form validators](cdo.form_and_model_generators), and/or to complement them by implementing
+validation logic which is impossible or difficult to implement on the client side. 
+
 ### Example
 ```html
 <html>
