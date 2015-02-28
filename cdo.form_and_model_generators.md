@@ -1,7 +1,7 @@
 Form and model generators
 ========
 
-``org.nasdanika.cdo`` bundle provides several classes for generating Bootstrap/AngularJS forms and models from EClass and EOperation metadata
+``org.nasdanika.cdo`` bundle provides several classes for generating Bootstrap/AngularJS/KnockoutJS forms and models from EClass and EOperation metadata
 and annotations:
 * [FormGeneratorBase](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/FormGeneratorBase.html) - Abstract base class. It has a number of protected methods which can be overriden by subclasses to fine-tune form
 generation. Default method implementations use metadata such as feature/parameter name and type and annotations to generate forms.
@@ -9,7 +9,10 @@ generation. Default method implementations use metadata such as feature/paramete
   * [EOperationFormGenerator](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/EOperationFormGenerator.html) - Generates HTML/Bootstrap form from EOperation metadata and annotations.
   * [AngularJsFormGeneratorBase](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/AngularJsFormGeneratorBase.html) - Abstract base class for generating forms and models to work with AngularJS.
     * [AngularJsEClassFormGenerator](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/AngularJsEClassFormGenerator.html) - Generates HTML/Bootstrap AngularJS form and model from EClass metadata and annotations.
-    * [AngularJsEObjectFormGenerator](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/AngularJsEObjectFormGenerator.html) - Generates HTML/Bootstrap AngularJS form and model from EObject metadata and annotations.
+    * [AngularJsEOperationFormGenerator](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/AngularJsEOperationFormGenerator.html) - Generates HTML/Bootstrap AngularJS form and model from EOperation metadata and annotations.
+  * [KnockoutJsFormGeneratorBase](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/KnockoutJsFormGeneratorBase.html) - Abstract base class for generating forms and models to work with KnockoutJS.
+    * [KnockoutJsEClassFormGenerator](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/KnockoutJsEClassFormGenerator.html) - Generates HTML/Bootstrap KnockoutJS form and model from EClass metadata and annotations.
+    * [KnockoutJsEOperationFormGenerator](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/KnockoutJsEOperationFormGenerator.html) - Generates HTML/Bootstrap KnockoutJS form and model from EOperation metadata and annotations.
   
 ### Annotations
 Annotations used by the generators are:
@@ -28,13 +31,13 @@ Annotations used by the generators are:
 	* ``required`` - Marks the generated control as required if set to ``true``.
 	* ``style:<style name>`` - Allows to customize control style. E.g. ``style:background`` -> ``yellow``
 	* ``group-style:<style name>`` - Allows to customize group style.
-	* ``validator`` - Control validator used by AngularJS generators. The value of the ``validator`` details key shall be
+	* ``validator`` - Control validator used by AngularJS and KnockoutJS generators. The value of the ``validator`` details key shall be
   a JavaScript function body returning validation message or a promise for a validation message. If the return value is falsey, e.g. undefined
   or an empty string, then validation is successful, otherwise the return value is displayed as a control-level error message. The function
   body has access to the control value through ``value`` parameter and to the whole model through ``this``.
   * ``org.nasdanika.cdo.web.html.form`` for EClasses and EOperations. This annotation supports the following details keys:
     * ``model`` - Object declarations to add to the model definition, e.g. helper functions.
-    * ``validator`` is used by AngularJS generators in generation of ``validate()`` model function. The value of the ``validator`` details key shall be
+    * ``validator`` is used by AngularJS and KnockoutJS generators in generation of ``validate()`` model function. The value of the ``validator`` details key shall be
   a JavaScript function body returning validation message or a promise for a validation message. If the return value is falsey, e.g. undefined
   or an empty string, then validation is successful, otherwise the return value is displayed as a form-level error message. The function
   body has access to the model data through ``value`` parameter and to the whole model through ``this``.
@@ -54,8 +57,26 @@ AngularJS generators have ``generateModel()`` method which returns JavaScript ob
   with return value of ``apply()`` or rejected with ``{ validationFailed: true[, validationResults: ...] }`` if client side or server side validation failed, or ``{ targetInvocationError: <target rejection reason> }``. This function expects ``target`` 
   function to return a promise, which is the case for JavaScript API functions generated for model objects' EOperations.
 
+### KnockoutJS model
+KnockoutJS generators have ``generateModel()`` method which returns JavaScript constructor function definition with the following entries:
+  * ``data`` - an property with getter and setter. The setter copies entries from the value to observables, the getter returns an object
+  with its properties having getters and setters bound to observabled. 
+  * ``observableData`` - an object with observables linked to ``data`` entries. Form controls are bound to this object's entries.  
+  * ``clear()`` - this function sets model data undefined/default values and empties validation results.  
+  * ``validationResults`` - a property similar to ``data`` setting and returning validation results.
+  * ``observableValidationResults`` - an object with observables to which form error messages are bound.
+  * ``validate()`` - a function which invokes validators for controls and the form and returns a promise of boolean value. If the promise is
+  resolved with ``true`` then the form is valid.
+  * ``apply()``   
+    * For EOperations it invokes ``applyTarget`` passed to the constructor passing model data as arguments in the order in which they are
+    defined in the ECore model. If ``applyTarget`` is an object with ``<operation name>`` function, then that function is invoked, otherwise ``applyTarget`` assumed to be a function to be invoked.
+    * For EClasses it sets ``applyTarget`` properties to data entries, then invokes ``$store`` function, and returns its return value.    
+  * ``validateAndApply()`` - Invokes ``validate()``. If validation is successful, then it invokes ``apply()``. ``validateAndApply`` returns
+  a promise resolved with return value of ``apply()`` or rejected with ``{ validationFailed: true[, validationResults: ...] }`` if client side
+  or server side validation failed, or ``{ targetInvocationError: <target rejection reason> }``. This function expects ``applyTarget`` 
+  function to return a promise, which is the case for JavaScript API functions generated for model objects' EOperations and ``$store`` function.
   
-### Case study
+### AngularJS generators case study
 
 [Nasdanika WebTest Hub](https://github.com/Nasdanika/webtest-hub) user management application consists of a table listing existing users, 
 Add button to create users, and a dialog for creating/updating users.
