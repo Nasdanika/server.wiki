@@ -67,16 +67,18 @@ KnockoutJS generators have ``generateModel()`` method which returns JavaScript c
   * ``observableValidationResults`` - an object with observables to which form error messages are bound.
   * ``validate()`` - a function which invokes validators for controls and the form and returns a promise of boolean value. If the promise is
   resolved with ``true`` then the form is valid.
-  * ``apply()``   
-    * For EOperations it invokes ``applyTarget`` passed to the constructor passing model data as arguments in the order in which they are
+  * ``apply(applyTarget)``   
+    * For EOperations it invokes ``applyTarget`` passing model data as arguments in the order in which they are
     defined in the ECore model. If ``applyTarget`` is an object with ``<operation name>`` function, then that function is invoked, otherwise ``applyTarget`` assumed to be a function to be invoked.
-    * For EClasses it sets ``applyTarget`` properties to data entries, then invokes ``$store`` function, and returns its return value.    
-  * ``validateAndApply()`` - Invokes ``validate()``. If validation is successful, then it invokes ``apply()``. ``validateAndApply`` returns
+    * For EClasses it sets ``applyTarget`` properties to data entries, then invokes ``applyTarget.$store`` function, and returns its return value.    
+  * ``validateAndApply(applyTarget)`` - Invokes ``validate()``. If validation is successful, then it invokes ``apply()``. ``validateAndApply`` returns
   a promise resolved with return value of ``apply()`` or rejected with ``{ validationFailed: true[, validationResults: ...] }`` if client side
   or server side validation failed, or ``{ targetInvocationError: <target rejection reason> }``. This function expects ``applyTarget`` 
   function to return a promise, which is the case for JavaScript API functions generated for model objects' EOperations and ``$store`` function.
+  * ``loadModel(source)`` is generated for EClasses only. It loads data from ``source`` to observables and can be invoked to refresh views.
   
-### AngularJS generators case study
+### Case study
+#### AngularJS
 
 [Nasdanika WebTest Hub](https://github.com/Nasdanika/webtest-hub) user management application consists of a table listing existing users, 
 Add button to create users, and a dialog for creating/updating users.
