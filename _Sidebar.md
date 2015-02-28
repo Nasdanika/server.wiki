@@ -16,6 +16,8 @@
   * transaction 
   * [Web](web)
   * [WebTest](webtest)
+* [Windows authentication](windows_authentication)
+* [Install as Windows Service](windows_service)
 
 ---
 [API Docs](http://www.nasdanika.org/server/apidocs)
