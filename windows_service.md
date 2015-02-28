@@ -2,11 +2,11 @@ Windows Service
 ========
 
 To set up NSF-based product (or any Equinox product) as a Windows service:
-* Build a launcher jar file for [Service launcher](https://github.com/Nasdanika/server/tree/master/org.nasdanika.service-launcher) project.
+* Build a launcher jar file for [Service stopper](https://github.com/Nasdanika/server/tree/master/org.nasdanika.service-stopeer) project.
 * Create a component in your product listening for a system property to initiate framework shutdown, use [FrameworkStopper](https://github.com/Nasdanika/webtest-hub/blob/master/org.nasdanika.webtest.hub.app/src/org/nasdanika/webtest/hub/app/FrameworkStopperComponent.java) as a template. 
 Also see [framwork-stopper.xml](https://github.com/Nasdanika/webtest-hub/blob/master/org.nasdanika.webtest.hub.app/OSGI-INF/framework-stopper.xml) component descriptor.
 * Use [Apache Procrun](http://commons.apache.org/proper/commons-daemon/procrun.html) to register the service launcher as a Windows service, add ``plugins\org.eclipse.equinox.launcher_1.3.0.v20140415-2008.jar`` to the service 
-classpath in addition ot the launcher jar. Use ``start`` and ``org.eclipse.equinox.launcher.Main`` as start parameters, and ``stop`` and the name of the system property your component listens for as stop parameters.
+classpath in addition ot the launcher jar. Use ``org.eclipse.equinox.launcher.Main`` as start class, and ``org.nasdanika.service.Stopper`` as stop class with the system property your component listens for as a stop parameter.
 
 The code below is an adaptation of Tomcat service management batch file for [WebTest Hub](https://github.com/Nasdanika/webtest-hub). This code assumes that procrun files ``prunsrv.exe`` and ``prunmgr.exe`` are renamed to ``webtesthub.exe`` and ``webtesthubw.exe`` respectively:
 ```batch
@@ -161,12 +161,9 @@ set "CLASSPATH=%WEBTEST_HUB_HOME%\serivce-launcher.jar;%WEBTEST_HUB_HOME%\plugin
     --StopMode jvm ^
     --StartPath "%WEBTEST_HUB_HOME%" ^
     --StopPath "%WEBTEST_HUB_HOME%" ^
-    --StartClass org.nasdanika.service.Launcher ^
+    --StartClass org.eclipse.equinox.launcher.Main ^
     --StopClass org.nasdanika.service.Launcher ^
-    --StartParams start^
-    ++StartParams org.eclipse.equinox.launcher.Main^
-    --StopParams stop^
-    ++StopParams org.nasdanika.webtest.hub.app.shutdown^
+    --StopParams org.nasdanika.webtest.hub.app.shutdown^
     --JvmOptions "-Declipse.ignoreApp=true;-Dosgi.noShutdown=true;-Dorg.osgi.service.http.port=18080" ^
     --JvmMs 128 ^
     --JvmMx 1024
