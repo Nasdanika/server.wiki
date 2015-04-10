@@ -18,6 +18,7 @@
   * [WebTest](webtest)
 * [Windows authentication](windows_authentication)
 * [Install as Windows Service](windows_service)
+* [Connecting to the repository from Eclipse and Web UI](dual_connection)
 
 ---
 [API Docs](http://www.nasdanika.org/server/apidocs)

@@ -67,6 +67,7 @@ and variation in order to push the envelope to make automation feasible for more
   * [WebTest](webtest) - a Web UI automated testing and documentation generation framework built on [Selenium WebDriver](http://www.seleniumhq.org/projects/webdriver/) and [JUnit](http://junit.org/). Take a look at a [sample report](http://www.nasdanika.org/examples/test-report/).
 * [Windows authentication](windows_authentication)
 * [Install as Windows Service](windows_service)
+* [Connecting to the repository from Eclipse and Web UI](dual_connection)
 
 ## Resources
 * p2 repository - ``http://www.nasdanika.org/server/repository``
