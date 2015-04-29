@@ -3,7 +3,8 @@ Nasdanika Foundation Server
 ========
 
 Nasdanika Foundation Server (NFS) is a collection of OSGi/Equinox bundles providing a full stack for building Java Web applications
-which operate on domain models residing in [CDO](https://www.eclipse.org/cdo/) repositories.  
+which operate on domain models residing in [CDO](https://www.eclipse.org/cdo/) repositories. NFS allows to quickly build Web applications by
+leveraging orthogonal persistence provided by CDO, ECORE model metadata, and Java annotations.   
 
 ## Why?
 With so many different web application stacks and frameworks out there one may wonder "Why yet another one?". The answer is in the priorities
@@ -50,10 +51,10 @@ and variation in order to push the envelope to make automation feasible for more
 ## Documentation
 * [Architecture](architecture)
 * [Development Process](development_process)
+* [Asynchronous processing](asynchronous_processing)
+* [SCA](sca)
 * Bundles
   * [CDO](cdo) - routes, converters, and object path resolvers for exposing CDO repository content over HTTP.
-    * boxing
-    * flow
     * [H2](h2) - repository provider which uses [H2 database](http://www.h2database.com/html/main.html).
     * [JavaScript API](cdo.javascript.api) - this page describes JavaScript API generated for model elements by the routes from the CDO bundle.
     * [Form and model generators](cdo.form_and_model_generators) - helper classes which generate Bootstrap forms and AngularJS models from EClass and EOperation metadata and annotations.    
