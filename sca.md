@@ -6,34 +6,34 @@ NSF features a model/diagram editor for creating executable models of interconne
 ### Installation
 Open Help > Install New Software, enter ``http://www.nasdanika.org/server/repository`` into "Work with" text field, and then check "Nasdanika SCA Modeler".
 
-![install](sca_install.png)
+![install](sca/sca_install.png)
 
 ### Modeling
 You'll need Eclipse modeling edition, or you should install Sirius into an existing Eclipse installation.
 
 Create a modeling project, or convert other type of project to a modeling project - right click on the project, select Configure > Convert to Modeling project. Then open File > New wizard and select Nasdanika/Nasdanika SCA Model.
 
-![new_model_wizard](sca_model_wizard.png)
+![new_model_wizard](sca/sca_model_wizard.png)
 
 Switch to the Modeling Perspective, right-click on the project and then on "Viewpoints Selection" menu item. Check "Nasdanika SCA" and click OK.
 
-![viewpoint_selection](sca_viewpoint_selection.png)
+![viewpoint_selection](sca/sca_viewpoint_selection.png)
 
 Then open the new model file, right-click on the root composite and select New Representation > new Composite diagram.
 
-![sca_new_representation](sca_new_representation.png)
+![sca_new_representation](sca/sca_new_representation.png)
 
 Enter a new diagram name and click OK. The new empty diagram will open in the editor.
 
-![sca_empty_diagram](sca_empty_diagram.png)
+![sca_empty_diagram](sca/sca_empty_diagram.png)
 
 The diagram will also appear in the model explorer view under the composite and under ``representations.aird`` file.
 
-![diagrams in the model explorer](sca_diagrams_in_the_model_explorer.png)
+![diagrams in the model explorer](sca/sca_diagrams_in_the_model_explorer.png)
 
 #### Notation
 
-![sca_notation](sca_notation.png)
+![sca_notation](sca/sca_notation.png)
 
 Nasdanika SCA composite consists of components and nested composites connected by wires. A composite may export services and import service references and properties.
 
@@ -42,69 +42,69 @@ In addition to schemes supported by ``java.net.URL`` the following two additiona
 * ``bundle`` - resource in the same bundle, e.g. ``bundle://config/MyComposite.json``. This scheme can be used to allow independent editing of the model and configuration and variability through fragments.
 * ``resource://<bundle>/<resource>`` - resource in a specified bundle, e.g. ``resource://org.myorg.mybundle/config/MyComponent.json``.
 
-##### ![service export](ServiceExport.png) Service Export
-![service export properties](service_export_properties.png)
+##### ![service export](sca/ServiceExport.png) Service Export
+![service export properties](sca/service_export_properties.png)
 Exports a service from a composite. Can be wired to a service provided by one of composite's components. 
 
 
-##### ![property import](PropertyImport.gif) Property Import
-![property import properties](property_import_properties.png)
+##### ![property import](sca/PropertyImport.gif) Property Import
+![property import properties](sca/property_import_properties.png)
 
 Imports property.
 
-##### ![reference import](ReferenceImport.png) Reference Import
-![reference import properties](reference_import_properties.png)
+##### ![reference import](sca/ReferenceImport.png) Reference Import
+![reference import properties](sca/reference_import_properties.png)
 
 Imports reference. Reference type can be selected from a drop-down. To define service/reference types create an ECore model, 
 create EClassifiers - data types or classes - in the model and then use "Load resource" on the SCA model to link the type model to the SCA model.
 
-![type model](type_model.png) ![type model in project browser](type_model_in_project_browser.png)
+![type model](sca/type_model.png) ![type model in project browser](sca/type_model_in_project_browser.png)
   
 
-##### ![component](Component.gif) Component
-![component properties](component_properties.png)
+##### ![component](sca/Component.gif) Component
+![component properties](sca/component_properties.png)
 
 Runtime component can be created in three mutually exclusive ways:
 * By using a component factory at runtime to create a component from a template component with specified ID. Factory filter can be provided to select only specific component factories. If component with a given ID is not created by any available component factory and component's "Optinal" property is set to false (default), then a runtime exception is thrown. Otherwise, references wired to component's services are not set.
 * Using a template component. A model with template component definition shall be loaded as resource and then Implementation reference shall be set to point to the template component.
 * Using an implementation class. A model with class definition shall be loaded as resource and then Implementation Class reference shall be set to point to the implementation class. The implementation class shall extend ``org.nasdanika.cdo.sca.Component``. As such the model which defines implementation class shall load sca.ecore model as resource.   
 
-![scatest model](scatest_ecore.png)
+![scatest model](sca/scatest_ecore.png)
 
 Components which don't have any services are immediately activated. Component which exposes services can be marked as immediately activated
 by setting "Immediately Activated" property to true.
 
-##### ![composite](Composite.gif) Composite
-![composite properties](composite_properties.png)
+##### ![composite](sca/Composite.gif) Composite
+![composite properties](sca/composite_properties.png)
 
 Nested composite, double-click opens a composite sub-diagram. Composite can optionally specify either implementation or implementation class similar to Component.
 Composite implementation class shall extend ``org.nasdanika.cdo.sca.Composite``.  
 
-##### ![composite reference](CompositeReference.gif) Composite Reference
-![composite_reference properties](composite_reference_properties.png)
+##### ![composite reference](sca/CompositeReference.gif) Composite Reference
+![composite_reference properties](sca/composite_reference_properties.png)
 
 References composite defined elsewhere.
 
-##### ![service](Service.png) Service
-![service properties](service_properties.png)
+##### ![service](sca/Service.png) Service
+![service properties](sca/service_properties.png)
 
 Service is a border node of component, composite, or composite reference and defines a service exposed by the component by type and optional name.
 
-##### ![Reference](Reference.png) Reference
-![reference properties](reference_properties.png)
+##### ![Reference](sca/Reference.png) Reference
+![reference properties](sca/reference_properties.png)
 
 Reference is a border node of component, composite, or composite reference and defines a service referenced by the component.
 
 
-##### ![property](Property.gif) Property
-![property properties](property_properties.png)
+##### ![property](sca/Property.gif) Property
+![property properties](sca/property_properties.png)
 
 Component, composite, or composite reference property.
 
-##### ![wire](Wire.png) Wire
+##### ![wire](sca/Wire.png) Wire
 Connects Service Export or Reference with Service or Reference Import.
 
-##### ![property setting](PropertySetting.png) Property Setting
+##### ![property setting](sca/PropertySetting.png) Property Setting
 Connects property with Property Import.
 
 ### Runtime
