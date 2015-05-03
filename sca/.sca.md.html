@@ -1,0 +1,720 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Strict//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>C:\Users\Pavel\git\Nasdanika\server.wiki\sca\.sca.md.html</title>
+
+
+<style type="text/css">
+body {
+	color: #333;
+	font: 13px/1.4 "Helvetica Neue", Helvetica, "Segoe UI", Arial, freesans, sans-serif;
+	padding: 0;
+	margin: 0;
+}
+
+a {
+	background: transparent;
+	color: #4183c4;
+	text-decoration: none;
+}
+
+a:active,
+a:hover {
+	outline: 0 none;
+	text-decoration: underline;
+}
+
+abbr[title] {
+	border-bottom: 1px dotted;
+}
+
+b,
+strong {
+	font-weight: bold;
+}
+
+dfn {
+	font-style: italic;
+}
+h1 {
+	font-size: 2em;
+	margin: 0.67em 0;
+}
+mark {
+	background: #ff0;
+	color: #000;
+}
+small {
+	font-size: 80%;
+}
+sub, sup {
+	font-size: 75%;
+	line-height: 0;
+	position: relative;
+	vertical-align: baseline;
+}
+sup {
+	top: -0.5em;
+}
+sub {
+	bottom: -0.25em;
+}
+img {
+	border: 0 none;
+}
+svg:not(:root) {
+	overflow: hidden;
+}
+figure {
+	margin: 1em 40px;
+}
+hr {
+	box-sizing: content-box;
+	height: 0;
+}
+
+code,
+kbd,
+pre,
+samp {
+	font-family: monospace,monospace;
+	font-size: 1em;
+}
+
+pre {
+	overflow: auto;
+	font: 12px Consolas,"Liberation Mono",Menlo,Courier,monospace;
+	margin-bottom: 0;
+	margin-top: 0;
+}
+
+.markdown-body {
+	padding: 30px;
+	font-size: 16px;
+	line-height: 1.6;
+	word-wrap: break-word;
+}
+
+.markdown-body>*:first-child {
+	margin-top: 0 !important;
+}
+
+.markdown-body>*:last-child {
+	margin-bottom: 0 !important;
+}
+
+.markdown-body .absent {
+	color: #c00;
+}
+
+.markdown-body .anchor {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	display: block;
+	padding-right: 6px;
+	padding-left: 30px;
+	margin-left: -30px;
+}
+
+.markdown-body .anchor:focus {
+	outline: none;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+	position: relative;
+	margin-top: 1em;
+	margin-bottom: 16px;
+	font-weight: bold;
+	line-height: 1.4;
+}
+
+.markdown-body h1 .octicon-link,
+.markdown-body h2 .octicon-link,
+.markdown-body h3 .octicon-link,
+.markdown-body h4 .octicon-link,
+.markdown-body h5 .octicon-link,
+.markdown-body h6 .octicon-link {
+	display: none;
+	color: #000;
+	vertical-align: middle;
+}
+
+.markdown-body h1:hover .anchor,
+.markdown-body h2:hover .anchor,
+.markdown-body h3:hover .anchor,
+.markdown-body h4:hover .anchor,
+.markdown-body h5:hover .anchor,
+.markdown-body h6:hover .anchor {
+	padding-left: 8px;
+	margin-left: -30px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.markdown-body h1:hover .anchor .octicon-link,
+.markdown-body h2:hover .anchor .octicon-link,
+.markdown-body h3:hover .anchor .octicon-link,
+.markdown-body h4:hover .anchor .octicon-link,
+.markdown-body h5:hover .anchor .octicon-link,
+.markdown-body h6:hover .anchor .octicon-link {
+	display: inline-block;
+}
+
+.markdown-body h1 tt,
+.markdown-body h1 code,
+.markdown-body h2 tt,
+.markdown-body h2 code,
+.markdown-body h3 tt,
+.markdown-body h3 code,
+.markdown-body h4 tt,
+.markdown-body h4 code,
+.markdown-body h5 tt,
+.markdown-body h5 code,
+.markdown-body h6 tt,
+.markdown-body h6 code {
+	font-size: inherit;
+}
+
+.markdown-body h1 {
+	padding-bottom: 0.3em;
+	font-size: 2.25em;
+	line-height: 1.2;
+	border-bottom: 1px solid #eee;
+}
+
+.markdown-body h2 {
+	padding-bottom: 0.3em;
+	font-size: 1.75em;
+	line-height: 1.225;
+	border-bottom: 1px solid #eee;
+}
+
+.markdown-body h3 {
+	font-size: 1.5em;
+	line-height: 1.43;
+}
+
+.markdown-body h4 {
+	font-size: 1.25em;
+}
+
+.markdown-body h5 {
+	font-size: 1em;
+}
+
+.markdown-body h6 {
+	font-size: 1em;
+	color: #777;
+}
+
+.markdown-body p,.markdown-body blockquote,
+.markdown-body ul,.markdown-body ol,
+.markdown-body dl,.markdown-body table,
+.markdown-body pre {
+	margin-top: 0;
+	margin-bottom: 16px;
+}
+
+.markdown-body hr {
+	height: 4px;
+	padding: 0;
+	margin: 16px 0;
+	background-color: #e7e7e7;
+	border: 0 none;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+	padding-left: 2em;
+}
+
+.markdown-body ul.no-list,
+.markdown-body ol.no-list {
+	padding: 0;
+	list-style-type: none;
+}
+
+.markdown-body ul ul,
+.markdown-body ul ol,
+.markdown-body ol ol,
+.markdown-body ol ul {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.markdown-body li>p {
+	margin-top: 16px;
+}
+
+.markdown-body dl {
+	padding: 0;
+}
+
+.markdown-body dl dt {
+	padding: 0;
+	margin-top: 16px;
+	font-size: 1em;
+	font-style: italic;
+	font-weight: bold;
+}
+
+.markdown-body dl dd {
+	padding: 0 16px;
+	margin-bottom: 16px;
+}
+
+.markdown-body blockquote {
+	padding: 0 15px;
+	color: #777;
+	border-left: 4px solid #ddd;
+}
+
+.markdown-body blockquote>:first-child {
+	margin-top: 0;
+}
+
+.markdown-body blockquote>:last-child {
+	margin-bottom: 0;
+}
+
+.markdown-body table {
+	display: block;
+	width: 100%;
+	overflow: auto;
+	word-break: normal;
+	word-break: keep-all;
+}
+
+.markdown-body table th {
+	font-weight: bold;
+}
+
+.markdown-body table th,
+.markdown-body table td {
+	padding: 6px 13px;
+	border: 1px solid #ddd;
+}
+
+.markdown-body table tr {
+	background-color: #fff;
+	border-top: 1px solid #ccc;
+}
+
+.markdown-body table tr:nth-child(2n) {
+	background-color: #f8f8f8;
+}
+
+.markdown-body img {
+	max-width: 100%;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+.markdown-body span.frame {
+	display: block;
+	overflow: hidden;
+}
+
+.markdown-body span.frame>span {
+	display: block;
+	float: left;
+	width: auto;
+	padding: 7px;
+	margin: 13px 0 0;
+	overflow: hidden;
+	border: 1px solid #ddd;
+}
+
+.markdown-body span.frame span img {
+	display: block;
+	float: left;
+}
+
+.markdown-body span.frame span span {
+	display: block;
+	padding: 5px 0 0;
+	clear: both;
+	color: #333;
+}
+
+.markdown-body span.align-center {
+	display: block;
+	overflow: hidden;
+	clear: both;
+}
+
+.markdown-body span.align-center>span {
+	display: block;
+	margin: 13px auto 0;
+	overflow: hidden;
+	text-align: center;
+}
+
+.markdown-body span.align-center span img {
+	margin: 0 auto;
+	text-align: center;
+}
+
+.markdown-body span.align-right {
+	display: block;
+	overflow: hidden;
+	clear: both;
+}
+
+.markdown-body span.align-right>span {
+	display: block;
+	margin: 13px 0 0;
+	overflow: hidden;
+	text-align: right;
+}
+
+.markdown-body span.align-right span img {
+	margin: 0;
+	text-align: right;
+}
+
+.markdown-body span.float-left {
+	display: block;
+	float: left;
+	margin-right: 13px;
+	overflow: hidden;
+}
+
+.markdown-body span.float-left span {
+	margin: 13px 0 0;
+}
+
+.markdown-body span.float-right {
+	display: block;
+	float: right;
+	margin-left: 13px;
+	overflow: hidden;
+}
+
+.markdown-body span.float-right>span {
+	display: block;
+	margin: 13px auto 0;
+	overflow: hidden;
+	text-align: right;
+}
+
+.markdown-body code,.markdown-body tt {
+	padding: 0;
+	padding-top: 0.2em;
+	padding-bottom: 0.2em;
+	margin: 0;
+	font-size: 85%;
+	background-color: rgba(0,0,0,0.04);
+	border-radius: 3px;
+}
+
+.markdown-body code:before,
+.markdown-body code:after,
+.markdown-body tt:before,
+.markdown-body tt:after {
+	letter-spacing: -0.2em;
+	content: "\00a0";
+}
+
+.markdown-body code br,
+.markdown-body tt br {
+	display: none;
+}
+
+.markdown-body del code {
+	text-decoration: inherit;
+}
+
+.markdown-body pre>code {
+	padding: 0;
+	margin: 0;
+	font-size: 100%;
+	word-break: normal;
+	white-space: pre;
+	background: transparent;
+	border: 0;
+}
+
+.markdown-body .highlight {
+	margin-bottom: 16px;
+}
+
+.markdown-body .highlight pre,
+.markdown-body pre {
+	padding: 16px;
+	overflow: auto;
+	font-size: 85%;
+	line-height: 1.45;
+	background-color: #f7f7f7;
+	border-radius: 3px;
+}
+
+.markdown-body .highlight pre {
+	margin-bottom: 0;
+	word-break: normal;
+}
+
+.markdown-body pre {
+	word-wrap: normal;
+}
+
+.markdown-body pre code,
+.markdown-body pre tt {
+	display: inline;
+	max-width: initial;
+	padding: 0;
+	margin: 0;
+	overflow: initial;
+	line-height: inherit;
+	word-wrap: normal;
+	background-color: transparent;
+	border: 0;
+}
+
+.markdown-body pre code:before,
+.markdown-body pre code:after,
+.markdown-body pre tt:before,
+.markdown-body pre tt:after {
+	content: normal;
+}
+
+.highlight .pl-coc,
+.highlight .pl-entl,
+.highlight .pl-entm,
+.highlight .pl-eoa,
+.highlight .pl-mai .pl-sf,
+.highlight .pl-mm,
+.highlight .pl-pdv,
+.highlight .pl-sc,
+.highlight .pl-som,
+.highlight .pl-sr,
+.highlight .pl-v,
+.highlight .pl-vpf {
+	color: #0086b3;
+}
+.highlight .pl-eoac,
+.highlight .pl-mdht,
+.highlight .pl-mi1,
+.highlight .pl-mri,
+.highlight .pl-va,
+.highlight .pl-vpu {
+	color: #008080;
+}
+.highlight .pl-c,
+.highlight .pl-pdc {
+	color: #b4b7b4;
+	font-style: italic;
+}
+.highlight .pl-k,
+.highlight .pl-ko,
+.highlight .pl-kolp,
+.highlight .pl-mc,
+.highlight .pl-mr,
+.highlight .pl-ms,
+.highlight .pl-s,
+.highlight .pl-sok,
+.highlight .pl-st {
+	color: #6e5494;
+}
+.highlight .pl-ef,
+.highlight .pl-enf,
+.highlight .pl-enm,
+.highlight .pl-entc,
+.highlight .pl-eoi,
+.highlight .pl-sf,
+.highlight .pl-smc {
+	color: #d12089;
+}
+.highlight .pl-ens,
+.highlight .pl-eoai,
+.highlight .pl-kos,
+.highlight .pl-mh .pl-pdh,
+.highlight .pl-mp,
+.highlight .pl-pde,
+.highlight .pl-stp {
+	color: #458;
+}
+.highlight .pl-enti {
+	color: #d12089;
+	font-weight: bold;
+}
+.highlight .pl-cce,
+.highlight .pl-enc,
+.highlight .pl-kou,
+.highlight .pl-mq {
+	color: #f93;
+}
+.highlight .pl-mp1 .pl-sf {
+	color: #458;
+	font-weight: bold;
+}
+.highlight .pl-cos,
+.highlight .pl-ent,
+.highlight .pl-md,
+.highlight .pl-mdhf,
+.highlight .pl-ml,
+.highlight .pl-pdc1,
+.highlight .pl-pds,
+.highlight .pl-s1,
+.highlight .pl-scp,
+.highlight .pl-sol {
+	color: #df5000;
+}
+.highlight .pl-c1,
+.highlight .pl-cn,
+.highlight .pl-pse,
+.highlight .pl-pse .pl-s2,
+.highlight .pl-vi {
+	color: #a31515;
+}
+.highlight .pl-mb,
+.highlight .pl-pdb {
+	color: #df5000;
+	font-weight: bold;
+}
+.highlight .pl-mi,
+.highlight .pl-pdi {
+	color: #6e5494;
+	font-style: italic;
+}
+.highlight .pl-ms1 {
+	background-color: #f5f5f5;
+}
+.highlight .pl-mdh,
+.highlight .pl-mdi {
+	font-weight: bold;
+}
+.highlight .pl-mdr {
+	color: #0086b3;
+	font-weight: bold;
+}
+.highlight .pl-s2 {
+	color: #333;
+}
+.highlight .pl-ii {
+	background-color: #df5000;
+	color: #fff;
+}
+.highlight .pl-ib {
+	background-color: #f93;
+}
+.highlight .pl-id {
+	background-color: #a31515;
+	color: #fff;
+}
+.highlight .pl-iu {
+	background-color: #b4b7b4;
+}
+.highlight .pl-mo {
+	color: #969896;
+}
+
+</style>
+
+
+<script type="text/javascript">
+
+function getDocumentScrollTop() 
+{
+   var res = document.body.scrollTop || document.documentElement.scrollTop || window.pageYOffset || 0;
+   // alert(res);
+   return res;
+}
+
+function setDocumentScrollTop(ypos) 
+{
+	window.scrollTo(0, ypos);
+}
+
+</script>
+
+
+</head>
+<body class="markdown-body">
+<h1> <a id="user-content-nasdanika-sca" class="anchor" href="#nasdanika-sca" aria-hidden="true"><span class="octicon octicon-link"></span></a>Nasdanika SCA</h1> 
+<p>NSF features a model/diagram editor for creating executable models of interconnected service components. The graphical notation was inspired by the Service Component Architecture notation, and runtime model execution was created to be similar to OSGi component/service wiring. Nasdanika SCA models can be stored in XMI format and/or in a CDO repository.</p> 
+<h3> <a id="user-content-installation" class="anchor" href="#installation" aria-hidden="true"><span class="octicon octicon-link"></span></a>Installation</h3> 
+<p>Open Help &gt; Install New Software, enter <code>http://www.nasdanika.org/server/repository</code> into &quot;Work with&quot; text field, and then check &quot;Nasdanika SCA Modeler&quot;.</p> 
+<p><a href="sca_install.png" target="_blank"><img src="sca_install.png" alt="install" style="max-width:100%;" /></a></p> 
+<h3> <a id="user-content-modeling" class="anchor" href="#modeling" aria-hidden="true"><span class="octicon octicon-link"></span></a>Modeling</h3> 
+<p>You'll need Eclipse modeling edition, or you should install Sirius into an existing Eclipse installation.</p> 
+<p>Create a modeling project, or convert other type of project to a modeling project - right click on the project, select Configure &gt; Convert to Modeling project. Then open File &gt; New wizard and select Nasdanika/Nasdanika SCA Model.</p> 
+<p><a href="sca_model_wizard.png" target="_blank"><img src="sca_model_wizard.png" alt="new_model_wizard" style="max-width:100%;" /></a></p> 
+<p>Switch to the Modeling Perspective, right-click on the project and then on &quot;Viewpoints Selection&quot; menu item. Check &quot;Nasdanika SCA&quot; and click OK.</p> 
+<p><a href="sca_viewpoint_selection.png" target="_blank"><img src="sca_viewpoint_selection.png" alt="viewpoint_selection" style="max-width:100%;" /></a></p> 
+<p>Then open the new model file, right-click on the root composite and select New Representation &gt; new Composite diagram.</p> 
+<p><a href="sca_new_representation.png" target="_blank"><img src="sca_new_representation.png" alt="sca_new_representation" style="max-width:100%;" /></a></p> 
+<p>Enter a new diagram name and click OK. The new empty diagram will open in the editor.</p> 
+<p><a href="sca_empty_diagram.png" target="_blank"><img src="sca_empty_diagram.png" alt="sca_empty_diagram" style="max-width:100%;" /></a></p> 
+<p>The diagram will also appear in the model explorer view under the composite and under <code>representations.aird</code> file.</p> 
+<p><a href="sca_diagrams_in_the_model_explorer.png" target="_blank"><img src="sca_diagrams_in_the_model_explorer.png" alt="diagrams in the model explorer" style="max-width:100%;" /></a></p> 
+<h4> <a id="user-content-notation" class="anchor" href="#notation" aria-hidden="true"><span class="octicon octicon-link"></span></a>Notation</h4> 
+<p><a href="sca_notation.png" target="_blank"><img src="sca_notation.png" alt="sca_notation" style="max-width:100%;" /></a></p> 
+<p>Nasdanika SCA composite consists of components and nested composites connected by wires. A composite may export services and import service references and properties.</p> 
+<p>All model elements have description and configuration properties. Configuration shall be either a JSON object definition or a URL of JSON object definition. In addition to schemes supported by <code>java.net.URL</code> the following two additional schemes are supported:</p> 
+<ul> 
+ <li> <code>bundle</code> - resource in the same bundle, e.g. <code>bundle://config/MyComposite.json</code>. This scheme can be used to allow independent editing of the model and configuration and variability through fragments.</li> 
+ <li> <code>resource://&lt;bundle&gt;/&lt;resource&gt;</code> - resource in a specified bundle, e.g. <code>resource://org.myorg.mybundle/config/MyComponent.json</code>.</li> 
+</ul> 
+<h5> <a id="user-content--service-export" class="anchor" href="#-service-export" aria-hidden="true"><span class="octicon octicon-link"></span></a> <a href="ServiceExport.png" target="_blank"><img src="ServiceExport.png" alt="service export" style="max-width:100%;" /></a> Service Export</h5> 
+<p><a href="service_export_properties.png" target="_blank"><img src="service_export_properties.png" alt="service export properties" style="max-width:100%;" /></a> Exports a service from a composite. Can be wired to a service provided by one of composite's components. </p> 
+<h5> <a id="user-content--property-import" class="anchor" href="#-property-import" aria-hidden="true"><span class="octicon octicon-link"></span></a> <a href="PropertyImport.gif" target="_blank"><img src="PropertyImport.gif" alt="property import" style="max-width:100%;" /></a> Property Import</h5> 
+<p><a href="property_import_properties.png" target="_blank"><img src="property_import_properties.png" alt="property import properties" style="max-width:100%;" /></a></p> 
+<p>Imports property.</p> 
+<h5> <a id="user-content--reference-import" class="anchor" href="#-reference-import" aria-hidden="true"><span class="octicon octicon-link"></span></a> <a href="ReferenceImport.png" target="_blank"><img src="ReferenceImport.png" alt="reference import" style="max-width:100%;" /></a> Reference Import</h5> 
+<p><a href="reference_import_properties.png" target="_blank"><img src="reference_import_properties.png" alt="reference import properties" style="max-width:100%;" /></a></p> 
+<p>Imports reference. Reference type can be selected from a drop-down. To define service/reference types create an ECore model, create EClassifiers - data types or classes - in the model and then use &quot;Load resource&quot; on the SCA model to link the type model to the SCA model.</p> 
+<p><a href="type_model.png" target="_blank"><img src="type_model.png" alt="type model" style="max-width:100%;" /></a> <a href="type_model_in_project_browser.png" target="_blank"><img src="type_model_in_project_browser.png" alt="type model in project browser" style="max-width:100%;" /></a></p> 
+<h5> <a id="user-content--component" class="anchor" href="#-component" aria-hidden="true"><span class="octicon octicon-link"></span></a> <a href="Component.gif" target="_blank"><img src="Component.gif" alt="component" style="max-width:100%;" /></a> Component</h5> 
+<p><a href="component_properties.png" target="_blank"><img src="component_properties.png" alt="component properties" style="max-width:100%;" /></a></p> 
+<p>Runtime component can be created in three mutually exclusive ways:</p> 
+<ul> 
+ <li>By using a component factory at runtime to create a component from a template component with specified ID. Factory filter can be provided to select only specific component factories. If component with a given ID is not created by any available component factory and component's &quot;Optinal&quot; property is set to false (default), then a runtime exception is thrown. Otherwise, references wired to component's services are not set.</li> 
+ <li>Using a template component. A model with template component definition shall be loaded as resource and then Implementation reference shall be set to point to the template component.</li> 
+ <li>Using an implementation class. A model with class definition shall be loaded as resource and then Implementation Class reference shall be set to point to the implementation class. The implementation class shall extend <code>org.nasdanika.cdo.sca.Component</code>. As such the model which defines implementation class shall load sca.ecore model as resource.<br /> </li> 
+</ul> 
+<p><a href="scatest_ecore.png" target="_blank"><img src="scatest_ecore.png" alt="scatest model" style="max-width:100%;" /></a></p> 
+<p>Components which don't have any services are immediately activated. Component which exposes services can be marked as immediately activated by setting &quot;Immediately Activated&quot; property to true.</p> 
+<h5> <a id="user-content--composite" class="anchor" href="#-composite" aria-hidden="true"><span class="octicon octicon-link"></span></a> <a href="Composite.gif" target="_blank"><img src="Composite.gif" alt="composite" style="max-width:100%;" /></a> Composite</h5> 
+<p><a href="composite_properties.png" target="_blank"><img src="composite_properties.png" alt="composite properties" style="max-width:100%;" /></a></p> 
+<p>Nested composite, double-click opens a composite sub-diagram. Composite can optionally specify either implementation or implementation class similar to Component. Composite implementation class shall extend <code>org.nasdanika.cdo.sca.Composite</code>. </p> 
+<h5> <a id="user-content--composite-reference" class="anchor" href="#-composite-reference" aria-hidden="true"><span class="octicon octicon-link"></span></a> <a href="CompositeReference.gif" target="_blank"><img src="CompositeReference.gif" alt="composite reference" style="max-width:100%;" /></a> Composite Reference</h5> 
+<p><a href="composite_reference_properties.png" target="_blank"><img src="composite_reference_properties.png" alt="composite_reference properties" style="max-width:100%;" /></a></p> 
+<p>References composite defined elsewhere.</p> 
+<h5> <a id="user-content--service" class="anchor" href="#-service" aria-hidden="true"><span class="octicon octicon-link"></span></a> <a href="Service.png" target="_blank"><img src="Service.png" alt="service" style="max-width:100%;" /></a> Service</h5> 
+<p><a href="service_properties.png" target="_blank"><img src="service_properties.png" alt="service properties" style="max-width:100%;" /></a></p> 
+<p>Service is a border node of component, composite, or composite reference and defines a service exposed by the component by type and optional name.</p> 
+<h5> <a id="user-content--reference" class="anchor" href="#-reference" aria-hidden="true"><span class="octicon octicon-link"></span></a> <a href="Reference.png" target="_blank"><img src="Reference.png" alt="Reference" style="max-width:100%;" /></a> Reference</h5> 
+<p><a href="reference_properties.png" target="_blank"><img src="reference_properties.png" alt="reference properties" style="max-width:100%;" /></a></p> 
+<p>Reference is a border node of component, composite, or composite reference and defines a service referenced by the component.</p> 
+<h5> <a id="user-content--property" class="anchor" href="#-property" aria-hidden="true"><span class="octicon octicon-link"></span></a> <a href="Property.gif" target="_blank"><img src="Property.gif" alt="property" style="max-width:100%;" /></a> Property</h5> 
+<p><a href="property_properties.png" target="_blank"><img src="property_properties.png" alt="property properties" style="max-width:100%;" /></a></p> 
+<p>Component, composite, or composite reference property.</p> 
+<h5> <a id="user-content--wire" class="anchor" href="#-wire" aria-hidden="true"><span class="octicon octicon-link"></span></a> <a href="Wire.png" target="_blank"><img src="Wire.png" alt="wire" style="max-width:100%;" /></a> Wire</h5> 
+<p>Connects Service Export or Reference with Service or Reference Import.</p> 
+<h5> <a id="user-content--property-setting" class="anchor" href="#-property-setting" aria-hidden="true"><span class="octicon octicon-link"></span></a> <a href="PropertySetting.png" target="_blank"><img src="PropertySetting.png" alt="property setting" style="max-width:100%;" /></a> Property Setting</h5> 
+<p>Connects property with Property Import.</p> 
+<h3> <a id="user-content-runtime" class="anchor" href="#runtime" aria-hidden="true"><span class="octicon octicon-link"></span></a>Runtime</h3> 
+<p>A <a href="http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/sca/Component.html">runtime component</a> is created by calling a model component's <code>createRuntimeComponent(BundleContext, Context)</code>. Then the runtime component's <code>createServiceProvider(ServiceProviderContext)</code> method is used to create a <a href="http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/sca/ServiceProvider.html">ServiceProvider</a>. <a href="http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/sca/SimpleServiceProviderContext.html">SimpleServiceProviderContext</a> is an out-of-the-box implementation of ServiceProviderContext. ServiceProvider is used to obtain service references. Services are obtained from service references. ServiceProvider and ServiceReference interfaces extend AutoCloseable and shall be closed after use. </p> 
+<p>Model components can be either obtained from a <a href="http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/sca/ComponentFactory.html">ComponentFactory</a> or loaded from model resources or CDO repository. <a href="http://www.nasdanika.org/server/apidocs/org/nasdanika/sca/BundleResourceComponentFactory.html">BundleResourceComponentFactory</a> is an implementation of ComponentFactory which loads model components from bundle resources. </p> 
+<p>Both model and runtime components extend CDOObject, so they can be stored in a CDO repository.</p> 
+<h4> <a id="user-content-scopes" class="anchor" href="#scopes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Scopes</h4> 
+<p>Composites can be used in different scopes.</p> 
+<h5> <a id="user-content-request" class="anchor" href="#request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request</h5> 
+<p>In this scenario a composite is created, used and closed during processing of a single request. This is similar to the cloud model where VM's are created for a specific task and are disposed upon task completion. </p> 
+<h5> <a id="user-content-session" class="anchor" href="#session" aria-hidden="true"><span class="octicon octicon-link"></span></a>Session</h5> 
+<p>A composite's service provider can also be stored as a session attribute and be used, for example, to drive a multi-step wizard. In this case a listener shall be used to close the composite's service provider when the owning session gets closed.</p> 
+<h5> <a id="user-content-osgi-component" class="anchor" href="#osgi-component" aria-hidden="true"><span class="octicon octicon-link"></span></a>OSGi Component</h5> 
+<p>In this scenario a service provider is created in <code>activate()</code> and closed in <code>deactivate()</code>. </p> 
+<h5> <a id="user-content-persistent" class="anchor" href="#persistent" aria-hidden="true"><span class="octicon octicon-link"></span></a>Persistent</h5> 
+<p>Runtime components/composites can be persisted in a CDO repository. This approach can be used for execution of long-running asynchronous processes. Runtime component can use <code>getServiceProviderContext(ServiceProviderContext rootContext)</code> protected method to obtain service provider context to execute code in the context of the composite. For example, a component representing a human participant can expose a task service interface. When that service is invoked, the component would store task request in the participant's task list. Later, when the participant opens their task list and completes the task, the participant component obtains service provider context and invokes a service to pass execution to the subsequent activity in the process.</p>
+</body>
+</html>

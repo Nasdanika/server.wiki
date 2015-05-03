@@ -52,7 +52,7 @@ and variation in order to push the envelope to make automation feasible for more
 * [Architecture](architecture)
 * [Development Process](development_process)
 * [Asynchronous processing](asynchronous_processing)
-* [SCA](sca)
+* [SCA](sca/sca)
 * Bundles
   * [CDO](cdo) - routes, converters, and object path resolvers for exposing CDO repository content over HTTP.
     * [H2](h2) - repository provider which uses [H2 database](http://www.h2database.com/html/main.html).
