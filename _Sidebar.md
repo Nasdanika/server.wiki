@@ -2,7 +2,7 @@
 * [Architecture](architecture)
 * [Development process](development_process)
 * [Asynchronous processing](asynchronous_processing)
-* [SCA](sca/sca)
+* [SCA](sca/Home)
 * Bundles
   * [CDO](cdo)
     * [H2](h2)
