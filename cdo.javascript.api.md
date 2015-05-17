@@ -107,8 +107,12 @@ hub.applications.push(function() {
 ### Operations
 Model object operations are generated as facade functions if the context principal has ``invoke`` permission for the operation. For overloaded
 operations only one function is generated. Matching of the invocation to the operation is based on the operation name and the number of 
-arguments. Argument type matching is not supported. When model operation is invoked, the first argument is bound to the context and
-other arguments are bound to the values passed from the browser.   
+arguments. Argument type matching is not supported. 
+
+When model operation is invoked, argument values for parameters with ``org.nasdanika.cdo:context-parameter`` annotation 
+computed by adapting the context, argument values for parameters with ``org.nasdanika.cdo:service-parameter`` parameter
+are computed by looking up an OSGi service with parameter's type, an optional ``filter`` data entry can be used to specify
+service filter. Other arguments are bound to the values passed from the browser.   
 
 The operation's function returns a promise fulfilled with the return value of the operation.
 
@@ -117,7 +121,10 @@ Example:
 hub.testOperation(393).then(function(app) {
 	console.log("Application: "+app.name+" "+app.description);
 });
-```  
+```
+
+``WebSocketContext.onProgress()`` method can be used to send progress notifications to the client side. Such notifications
+will be delivered to the client code through the promise notification mechanism.  
 
 #### $delete
 ``$delete`` facade function is generated if the principal has ``write`` permission on the object. It allows to delete the object from its 
@@ -185,6 +192,13 @@ it as the reference list 4th element.
 Custom facade definitions can be added with ``org.nasdanika.cdo.web:facade-entries`` annotation. For each detail in the annotation a facade
 entry is generated with the key and value taken from the annotation detail. The generation process iterates over supertypes and entries
 defined in a subtype override entries defined in a supertype, which allows to implement client-side polymorphism.
+
+### Required modules
+``org.nasdanika.cdo.web:requires`` allows to modules required by the object module through detail entries with required module
+as detail key, and parameter name as value. This annotation may be used in conjunction with custom facade definitions, e.g.
+a custom facade definition may generate a chart, and chart libraries will be made available to the custom facade code
+using ``org.nasdanika.cdo.web:requires`` annotation. The generation process iterates over supertypes to collect all required modules.  
+
 
 ### Server-side validations
 ``org.nasdanika.cdo.validator`` annotation allows to declaratively add server-side validations to the model. Annotation code shall be stored in
