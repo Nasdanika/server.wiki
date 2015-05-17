@@ -18,7 +18,7 @@ class is still generated.
 ### Attributes
 Model object attributes are generated to a facade as properties with getter and setter methods. The getter is generated if the context 
 principal has ``read`` permission for the attribute. The setter is generated if the attribute is changeable, and the context principal has 
-``write`` permission for the attribute.
+``write`` permission for the attribute. Attributes annotated with ``org.nasdanika.cdo.web:lazy`` are loaded on access, similar to lazy references (see below).
 
 ### References
 Model object references are generated to a facade as properties with getter and setter methods. The getter is generated if the context 
@@ -30,7 +30,7 @@ If model object has a container and the principal has ``read`` permission for th
 ``$container`` lazy reference property. 
 
 #### Loading strategies
-References can be loaded using 3 strategies - eager, lazy, and preload - and 2 sub-strategies - object or reference - for each strategy. Loading 
+References can be loaded using 3 strategies - eager, lazy, and preload - and 2 sub-strategies - object or reference - for eager. Loading 
 strategy for a reference is determined by the reference cardinality - one or many and can be customized using annotations.
 
 Currently attributes support only eager loading strategy. Lazy attribute loading (e.g. loading of large chunks of text or byte arrays such as 
@@ -61,34 +61,20 @@ With this loading strategy referenced elements paths are loaded with the module,
 returns a promise of a facade if cardinality is ``1`` or an array of functions returning promises of facades if cardinality is ``many``.
 
 ##### Lazy
-###### Object
-Lazy object strategy is used if the reference is annotated with ``org.nasdanika.cdo.web:lazy-obj``. 
+Lazy strategy is used if the reference is annotated with ``org.nasdanika.cdo.web:lazy``. 
 
 With this loading strategy a list of referenced elements paths is loaded from the server on access. 
 Referenced elements are loaded after the list of paths is loaded. The reference getter returns a promise for a referenced object facade if 
 the reference cardinality is ``1``, or a promise for an array of facades of referenced elements if the reference cardinality is ``many``.
 
-###### Reference
-Lazy reference strategy is used if the reference cardinality is ``many`` or if it is annotated with ``org.nasdanika.cdo.web:lazy-ref``. 
-
-With this loading strategy referenced elements paths are loaded on access and the elements are loaded on access. Property getter returns a 
-promise of a facade if cardinality is ``1`` or a promise of an an array of functions returning promises of facades if cardinality is ``many``.
-
 ##### Preload
-###### Object
-Preload object strategy is used if the reference is annotated with ``org.nasdanika.cdo.web:preload-obj``. 
+Preload strategy is used if the reference is annotated with ``org.nasdanika.cdo.web:preload``. 
 
-This strategy is identical to ``lazy-obj``. The only difference is that the module accesses reference's property before exporting the facade. 
+This strategy is identical to ``lazy``. The only difference is that the module accesses reference's property before exporting the facade. 
 Access of the property initiates asynchronous loading of referenced elements. This strategy can be used to improve application response time 
 when there is high probability that the reference will be accessed in one of next user interactions. For example, when account object is 
 loaded there is high probability that its ``currentStatement`` reference will be accessed and this reference can be configured as 
 ``preload-obj``. 
-
-###### Reference
-Preload reference strategy is used if the reference is annotated with ``org.nasdanika.cdo.web:preload-ref``. 
-
-This strategy is identical to ``lazy-ref``. The only difference is that the module accesses reference's property before exporting the facade. 
-Access of the property initiates asynchronous loading of the list of referenced elements paths. 
 
 #### Creating new objects
 To create a new object set a reference property to a new object or an array of objects or modify the objects array by setting/adding objects.
