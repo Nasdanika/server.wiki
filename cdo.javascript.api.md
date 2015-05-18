@@ -12,7 +12,7 @@ annotation to the model element with source ``org.nasdanika.cdo.web:private``.
 
 ![no-js annotation](cdo.javascript.api.private.png)
 
-Adding ``org.nasdanika.cdo.web:private`` to a clas suppresses API generation for all class features and operations, although a module for the
+Adding ``org.nasdanika.cdo.web:private`` to a class suppresses API generation for all class features and operations, although a module for the
 class is still generated.
 
 ### Attributes
@@ -95,7 +95,7 @@ Model object operations are generated as facade functions if the context princip
 operations only one function is generated. Matching of the invocation to the operation is based on the operation name and the number of 
 arguments. Argument type matching is not supported. 
 
-When model operation is invoked, argument values for parameters with ``org.nasdanika.cdo:context-parameter`` annotation 
+When model operation is invoked, argument values for parameters with ``org.nasdanika.cdo:context-parameter`` annotation are 
 computed by adapting the context, argument values for parameters with ``org.nasdanika.cdo:service-parameter`` parameter
 are computed by looking up an OSGi service with parameter's type, an optional ``filter`` data entry can be used to specify
 service filter. Other arguments are bound to the values passed from the browser.   

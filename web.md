@@ -96,6 +96,20 @@ Declaration in [plugin.xml](https://github.com/Nasdanika/examples/blob/master/or
 ```
 Routes are matched indirectly when ``WebContext.getAction(Object target, int pathOffset)`` method is invoked.
 
+### EOperation route annotations
+EOperations can be annotated with ``org.nasdanika.cdo.web:route`` and ``org.nasdanika.cdo.web:home-route`` to instruct the 
+framework to route requests to annotated operations. These annotations support the following details:
+  * ``action`` - security action for authorization check, defaults to HTTP method name.
+  * ``qualifier`` - sequrity qualifier for authorization check, defaults to operatin name.
+  * ``method`` - a comma separated list of HTTP methods to match, matches any method if omitted.
+  * ``pattern`` - regex pattern to match request path. Not applicable to the home route annotation. If omitted, path length shall be 1 and equal to the operation name.
+  
+Home route matches the object path with ``.html`` extension, e.g. ``L3.html``.
+
+When model operation is invoked, argument values for parameters with ``org.nasdanika.cdo:context-parameter`` annotation are 
+computed by adapting the context, argument values for parameters with ``org.nasdanika.cdo:service-parameter`` parameter
+are computed by looking up an OSGi service with parameter's type, an optional ``filter`` data entry can be used to specify
+service filter.    
 
 ### HTML Factory
 Declaration in [plugin.xml](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank.app/plugin.xml#L35):
