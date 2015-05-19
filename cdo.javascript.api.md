@@ -2,7 +2,7 @@ CDO JavaScript API
 ========
 
 The CDO bundle provides routes which generate JavaScript API to retrieve and modify model data. The API uses 
-[RequireJS](http://requirejs.org/), [Q](https://github.com/kriskowal/q), and [jQuery](http://jquery.com/).
+[RequireJS](http://requirejs.org/), [Q](https://github.com/kriskowal/q). Client-server communication is done over WebSocket.
 
 Each model object is represented by a RequireJS module. Module's URL is model object's URL with ``.js`` extension, e.g. 
 ``http://localhost:18080/router/transaction/elements/WebTestHub/L250.js``.
@@ -133,6 +133,12 @@ operations which take two arguments - context and property value. If the operati
 prefix and un-capitalizing the rest of the operation name, otherwise the property name equals the operation name.
 
 Setters check for ``write`` permission instead of ``invoke``.
+
+### Permission annotation
+Features and operations can be annotated with ``org.nasdanika.cdo.security:permission``.
+For operations the annotation can have ``action`` and ``qualifier`` keys to 
+override default action (``invoke``, ``read``, or ``write``) and qualifier (operation name). For features, as they have two actions - read and write, ``read`` and ``write`` keys shall 
+be used to override read and write actions respectively.
 
 ### Data exchange with the server 
 The JavaScript API sends client side model modifications (deltas) to the server side when ``$store`` or any other facade function is invoked.

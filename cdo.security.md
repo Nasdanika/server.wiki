@@ -89,6 +89,32 @@ Sub-classes inherit super-classes actions/permissions. During authorization perm
 defined on a subclass takes precedence over a permission defined on a superclass. For example, ``transfer`` permission can be allowed to clerks
 at ``Account`` class but denied at ``MortgateAccount`` class, which is a subclass of ``Account``. 
 
+### Annotation for implying permissions
+Dealing with fine-grained permissions can be cumbersome. Model classes can be annotated with ``org.nasdanika.cdo.security:permissions`` annotation
+to specify permissions ``imply`` relationship. Detail keys correspond to implying permissions in format ``<action>/<qualifier>``, and 
+detail values contain implied permissions ``<action>/<path/qualifier pattern>``- one permission per line. Implied action name ``*`` matches any action.
+Lines starting with ``#`` are considered comment lines.
+
+Implying of permissions works only in the ALLOW direction - allowing the implying permission allows the implied, but denying the implying permission
+does not deny implied permissions because of the one-to-many relationship between the implying and the implied.
+
+#### Example 
+Execution of ``landing`` user story on a class XYZ requires loading of the generated JavaScript module, read access to home and summary rows,
+loading of applications modules, and invocation of getSummaryRow getter. The permissions annotation defines a details entry with
+``story/landing`` key and the value shown below.  
+```
+extension/js
+read/home
+read/summary
+read/applications/getSummaryRow
+extension/applications/js    
+```
+
+Principals are granted ``story/landing`` "business" permission and it implies "technical" permissions:
+```java
+guest.getPermissions().add(createPermission("story", hub, "/landing", true));				
+```
+
 ## LoginPasswordProtectionDomain
 This class is a binding of ProtectionDomain to LoginPasswordCredentials.
 
