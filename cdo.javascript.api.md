@@ -261,7 +261,9 @@ Application class has ``testSessions`` reference with cardinality ``many`` and d
 promise for an array of functions returning promises for test session facades.
 
 ### jQuery loading
-Generated modules require ``jquery`` dependency. If your application doesn't use global jQuery then you can either rename jQuery source to ``jquery.js`` or use RequireJS config, e.g.:
+This section applies to modules which require ``jquery`` dependency. 
+
+If your application doesn't use global jQuery then you can either rename jQuery source to ``jquery.js`` or use RequireJS config, e.g.:
 ```javascript
 require.config({
     baseUrl: '/js',
