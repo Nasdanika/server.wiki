@@ -59,7 +59,7 @@ AngularJS generators have ``generateModel()`` method which returns JavaScript ob
 
 ### KnockoutJS model
 KnockoutJS generators have ``generateModel()`` method which returns JavaScript constructor function definition with the following entries:
-  * ``data`` - an property with getter and setter. The setter copies entries from the value to observables, the getter returns an object
+  * ``data`` - a property with getter and setter. The setter copies entries from the value to observables, the getter returns an object
   with its properties having getters and setters bound to observabled. 
   * ``observableData`` - an object with observables linked to ``data`` entries. Form controls are bound to this object's entries.  
   * ``clear()`` - this function sets model data undefined/default values and empties validation results.  
@@ -140,9 +140,9 @@ validation problems, then ``$scope.$apply()`` is invoked to display error messag
 on the server.   
 
 ### The pattern
-  * Create a route method to generate application template (``usersApp``).
+  * Create a route method to generate the application template (``usersApp``).
   * Create data retrieval operation(s), if required. If parameterless, annotate them as getters. In the hub user management example the data
   retrieval operation is used because ``isAdmin`` and ``authentication`` are computed properties. Otherwise ``hub.users`` reference could have been used.
   * Create data modification operations. These operations may return the same data as data retrieval operation(s).
-  * Create a controller template. Controller methods shall delegate validation and data submission to generated functions.
+  * Create a controller template. Controller methods shall delegate validation and data submission to the generated functions.
   * Add forms generated from the operations into the application template, and models into the controller.     
