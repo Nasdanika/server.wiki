@@ -52,6 +52,7 @@ and variation in order to push the envelope to make automation feasible for more
 * [Architecture](architecture)
 * [Development Process](development_process)
 * [Asynchronous processing](asynchronous_processing)
+* [Tools](tools)
 * [SCA](sca)
 * Bundles
   * [CDO](cdo) - routes, converters, and object path resolvers for exposing CDO repository content over HTTP.

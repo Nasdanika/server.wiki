@@ -2,6 +2,7 @@
 * [Architecture](architecture)
 * [Development process](development_process)
 * [Asynchronous processing](asynchronous_processing)
+* [Tools](tools)
 * [SCA](sca)
 * Bundles
   * [CDO](cdo)

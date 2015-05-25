@@ -16,31 +16,39 @@ generation. Default method implementations use metadata such as feature/paramete
   
 ### Annotations
 Annotations used by the generators are:
-  * ``org.nasdanika.cdo.web.html.form-control`` for EClass features - attributes and references (by default controls are not generated for references) and for EOperation parameters. This annotation supports the following details keys:
-    * ``attribute:<attribute name>`` - Allows to specify control attribute. 
-    * ``group-attribute:<attribute name>`` - Allows to specify group attribute. 
-	* ``control-id`` - Control ID, defaults to ``<feature|parameter name>_control``.
-	* ``default`` - Default value. If not set then attribute default value is used for attributes.
-	* ``help-text`` - Help text. No default. In AngularJS generators help text is used to display control-level validation messages.
-    * ``inline`` - Inline checkbox control if set to true.
-	* ``input-type`` - One of [InputType](http://www.nasdanika.org/server/apidocs/org/nasdanika/html/HTMLFactory.InputType.html) values. Default value is computed from feature/parameter type by ``getInputType()`` methods which can be overriden.  
-	* ``label`` - Control label. Defaults to feature/parameter name split by camel case with the first word capitalized and the rest
+ * ``org.nasdanika.cdo.web.html.form-control`` for EClass features - attributes and references (by default controls are not generated for references) and for EOperation parameters. This annotation supports the following details keys:
+  * ``attribute:<attribute name>`` - Allows to specify control attribute. 
+  * ``group-attribute:<attribute name>`` - Allows to specify group attribute. 
+  * ``control-id`` - Control ID, defaults to ``<feature|parameter name>_control``.
+  * ``default`` - Default value. If not set then attribute default value is used for attributes.
+  * ``help-text`` - Help text. No default. In AngularJS generators help text is used to display control-level validation messages.
+  * ``inline`` - Inline checkbox control if set to true.
+  * ``input-type`` - One of [InputType](http://www.nasdanika.org/server/apidocs/org/nasdanika/html/HTMLFactory.InputType.html) values. Default value is computed from feature/parameter type by ``getInputType()`` methods which can be overriden.  
+  * ``label`` - Control label. Defaults to feature/parameter name split by camel case with the first word capitalized and the rest
 	uncapitalized. E.g. a label for ``userName`` parameter or feature would be "User name".
-	* ``placeholder`` - Control placeholder for controls which support placeholders. Default is the same as for label. 
-	* ``private`` - If ``true`` then feature/parameter is not included into the generated form.
-	* ``required`` - Marks the generated control as required if set to ``true``.
-	* ``style:<style name>`` - Allows to customize control style. E.g. ``style:background`` -> ``yellow``
-	* ``group-style:<style name>`` - Allows to customize group style.
-	* ``validator`` - Control validator used by AngularJS and KnockoutJS generators. The value of the ``validator`` details key shall be
+  * ``placeholder`` - Control placeholder for controls which support placeholders. Default is the same as for label. 
+  * ``private`` - If ``true`` then feature/parameter is not included into the generated form.
+  * ``required`` - Marks the generated control as required if set to ``true``.
+  * ``style:<style name>`` - Allows to customize control style. E.g. ``style:background`` -> ``yellow``
+  * ``group-style:<style name>`` - Allows to customize group style.
+  * ``validator`` - Control validator used by AngularJS and KnockoutJS generators. The value of the ``validator`` details key shall be
   a JavaScript function body returning validation message or a promise for a validation message. If the return value is falsey, e.g. undefined
   or an empty string, then validation is successful, otherwise the return value is displayed as a control-level error message. The function
   body has access to the control value through ``value`` parameter and to the whole model through ``this``.
-  * ``org.nasdanika.cdo.web.html.form`` for EClasses and EOperations. This annotation supports the following details keys:
-    * ``model`` - Object declarations to add to the model definition, e.g. helper functions.
-    * ``validator`` is used by AngularJS and KnockoutJS generators in generation of ``validate()`` model function. The value of the ``validator`` details key shall be
+ * ``org.nasdanika.cdo.web.html.form`` for EClasses and EOperations. This annotation supports the following details keys:
+  * ``model`` - Object declarations to add to the model definition, e.g. helper functions.
+  * ``validator`` is used by AngularJS and KnockoutJS generators in generation of ``validate()`` model function. The value of the ``validator`` details key shall be
   a JavaScript function body returning validation message or a promise for a validation message. If the return value is falsey, e.g. undefined
   or an empty string, then validation is successful, otherwise the return value is displayed as a form-level error message. The function
   body has access to the model data through ``value`` parameter and to the whole model through ``this``.
+ * ``org.nasdanika.cdo:context-parameter`` and ``org.nasdanika.cdo:service-parameter`` - parameters with these annotations are ignored because their values are computed
+ on the server side.
+ 
+The form control annotation can be populated with a table editor:
+
+![operation](guest_register_operation.png)
+
+![table](guest_register_ui_form.png) 
   
 ### AngularJS model
 AngularJS generators have ``generateModel()`` method which returns JavaScript object definition with the following entries:
@@ -138,6 +146,193 @@ validation problems, then ``$scope.$apply()`` is invoked to display error messag
 
 ``validateAndApply()`` invokes (also generated) ``hub.createOrUpdateUser()``, which in turn invokes ``Hub.createOrUpdateUser()`` operation
 on the server.   
+
+#### KnockoutJS - User registration
+In WebTest Hub user registration is implemented with KnockoutJS form generator. User registration story uses two operations:
+  * ``registrationForm`` is a route operation which renders a registration form.
+  * ``register`` processes user registration and is invoked through the JavaScrpt API. 
+
+![operation](guest_with_annotations.png)
+  
+``org.nasdanika.cdo.security:permissions`` annotation on Guest class specifies that ``story/registration`` permission implies the following permissions 
+ * ``GET/registrationForm`` - allows to perform HTTP GET on the ``registrationForm`` route
+ * ``invoke/register`` - allows to invoke ``register`` function through JavaScrpt API
+ * ``extension/js`` - allows to use JavaScript API
+   
+``registrationForm`` operation is annotated as a route and its parameter is annotated as a context parameter. This operation uses Knockout operation form
+generator to generate a form and a model:
+
+```java
+KnockoutJsEOperationFormGenerator formGenerator = new KnockoutJsEOperationFormGenerator(
+		HubPackage.eINSTANCE.getGuest__Register__WebSocketContext_String_String_String_String_String(), 
+		"model", 
+		"submitHandler",
+		"cancelHandler") {
+	
+};
+			
+HTMLFactory htmlFactory = context.adapt(HTMLFactory.class);
+Form form = formGenerator.generateForm(htmlFactory);
+GuestRegistrationGenerator<Context, String> viewModelGenerator = new GuestRegistrationGenerator<Context, String>();
+String script = viewModelGenerator.execute(
+		context, 
+		context.getObjectPath(GuestImpl.this), 
+		formGenerator.generateModel(),
+		"registrationContainer");
+								
+args[0].contentPanel(
+		htmlFactory.div(
+				htmlFactory.spinnerOverlay(Spinner.spinner).id("registrationFormOverlay").style("display", "none"),
+				form).id("registrationContainer"),
+		htmlFactory.tag(Tag.TagName.script, script));
+```
+
+View model template from which GuestRegistrationGenerator is generated contains form processing logic which delegates to
+the KnockoutJS form model generated by the form generator:
+```javascript
+<%@ jet package="org.nasdanika.webtest.hub.impl" class="GuestRegistrationGenerator" skeleton="Command.skeleton"%>
+
+<%
+	T moduleName = args[0];
+	T formHandler = args[1];
+	T applyId = args[2];
+%>
+
+require(["<%=moduleName%>.js", 'q', 'jquery', 'knockout', 'domReady!'], function(guest, Q, jQuery, ko, doc) {
+	ko.applyBindings({
+		model: new <%=formHandler%>(undefined, guest),
+		submitHandler: function(form) {
+			var overlay = jQuery('#registrationFormOverlay')
+			overlay.width(form.offsetWidth);
+			overlay.height(form.offsetHeight);
+			overlay.css("display", "block");		
+
+			this.model.validateAndApply().then(function(value) {
+				if (value.validationResults) {
+					this.validationResults = value.validationResults;
+				} else {
+					window.location.href = value;
+				}
+				overlay.css("display", "none");
+			}.bind(this.model),
+			function(reason) {
+				if (reason.targetInvocationError) {
+					this.validationResults['$this'] = reason.targetInvocationError;
+				}
+				overlay.css("display", "none");
+			}.bind(this.model));
+		},
+		cancelHandler: function() {
+			window.history.back();
+		}		
+	}, doc.getElementById('<%=applyId%>'));
+
+});
+```
+
+``registration()`` form control annotations were populated with a UI form table editor:   
+![operation](guest_register_operation.png)
+
+![table](guest_register_ui_form.png)
+
+``registration()`` implementation performs server-side validations, which could also be defined through ``server`` key of ``org.nasdanika.cdo.validator`` annotation, as
+exemplified in ``passwordConfirmation`` parameter. If validations pass, the operation creates a new user and returns path to the Hub home page, which
+redirects to the principal home page:
+```java
+public Object register(
+		WebSocketContext<LoginPasswordCredentials> context, 
+		final String login, 
+		String name, 
+		String eMail, 
+		final String password, 
+		String passwordConfirmation) throws Exception {
+	
+	Map<String, Object> ret = new HashMap<>();
+	Map<String, Object> validationResults = new HashMap<>();
+
+	// Server-side explicit validation.
+	if (login==null || login.trim().length()==0) {
+		validationResults.put("login", "Login is blank");
+	}
+	
+	if (password==null || password.trim().length()==0) {
+		validationResults.put("password", "Password is blank");
+	}
+	
+	if (passwordConfirmation==null || passwordConfirmation.trim().length()==0) {
+		validationResults.put("passwordConfirm", "Password confirm is blank");
+	} else if (password!=null && !password.equals(passwordConfirmation)) {
+		validationResults.put("passwordConfirm", "Passwords don't match");
+	}
+	
+	// TODO - min length, strength checks.
+	
+	if (!validationResults.isEmpty()) {
+		ret.put("validationResults", validationResults);
+		return ret;
+	}		
+	
+	Hub hub = (Hub) eContainer();
+	CDOLock writeLock = hub.cdoWriteLock();
+	if (writeLock.tryLock(5, TimeUnit.SECONDS)) {
+		try {
+			for (User u: hub.getAllUsers()) {
+				if (u instanceof LoginPasswordHashUser) {
+					LoginPasswordHashUser lphUser = (LoginPasswordHashUser) u;
+					if (lphUser.getLogin()!=null && lphUser.getLogin().equalsIgnoreCase(login)) {
+						validationResults.put("login", "Login already exists");							
+						ret.put("validationResults", validationResults);
+						return ret;
+					}
+				}
+			}
+			org.nasdanika.webtest.hub.User newUser = HubFactory.eINSTANCE.createUser();
+			newUser.setLogin(login);
+			//newUser.setName(name); - later
+			hub.setPasswordHash(newUser, password);
+			hub.getUsers().add(newUser);
+			
+			// Permission				
+			Permission permission = SecurityFactory.eINSTANCE.createPermission();
+			permission.setTarget(newUser); // self-target
+			permission.setAllow(true);
+			permission.setName("GET");
+			permission.setQualifier("/home");
+			newUser.getPermissions().add(permission);				
+			
+			//((UserImpl) newUser).init();
+			
+			Principal authenticatedUser = context.authenticate(new LoginPasswordCredentials() {
+				
+				@Override
+				public String getPassword() {
+					return password;
+				}
+				
+				@Override
+				public String getLogin() {
+					return login;
+				}
+			});
+			
+			if (newUser!=authenticatedUser) {
+				throw new ServerException("Registration failed - server error");
+			}
+			
+			return context.getObjectPath(hub)+".html"; 
+		} finally {
+			writeLock.unlock();
+		}
+	} 
+	
+	throw new org.nasdanika.web.ServerException("Cannot acquire write lock");		
+}
+```   
+
+#### Diagrams
+![registration](registration.png)
+
+![registratio_dependencies](registration_dependencies.png)
 
 ### The pattern
   * Create a route method to generate the application template (``usersApp``).
