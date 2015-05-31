@@ -13,6 +13,7 @@ generation. Default method implementations use metadata such as feature/paramete
   * [KnockoutJsFormGeneratorBase](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/KnockoutJsFormGeneratorBase.html) - Abstract base class for generating forms and models to work with KnockoutJS.
     * [KnockoutJsEClassFormGenerator](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/KnockoutJsEClassFormGenerator.html) - Generates HTML/Bootstrap KnockoutJS form and model from EClass metadata and annotations.
     * [KnockoutJsEOperationFormGenerator](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/KnockoutJsEOperationFormGenerator.html) - Generates HTML/Bootstrap KnockoutJS form and model from EOperation metadata and annotations.
+  * [KnockoutJsOverlaidFormGenerator](http://www.nasdanika.org/server/apidocs/org/nasdanika/cdo/web/html/KnockoutJsOverlaidFormGenerator.html) - This class generates a container DIV with an overlay div, a form, and a form handling script.
   
 ### Annotations
 Annotations used by the generators are:
@@ -148,7 +149,7 @@ validation problems, then ``$scope.$apply()`` is invoked to display error messag
 on the server.   
 
 #### KnockoutJS - User registration
-In WebTest Hub user registration is implemented with KnockoutJS form generator. User registration story uses two operations:
+In WebTest Hub user registration can be implemented with KnockoutJS form generator or with KnockoutJsOverlaidFormGenerator. User registration story uses two operations:
   * ``registrationForm`` is a route operation which renders a registration form.
   * ``register`` processes user registration and is invoked through the JavaScrpt API. 
 
@@ -161,6 +162,31 @@ In WebTest Hub user registration is implemented with KnockoutJS form generator. 
    
 ``registrationForm`` operation is annotated as a route and its parameter is annotated as a context parameter. This operation uses Knockout operation form
 generator to generate a form and a model:
+
+##### registrationForm()
+
+###### Using KnockoutJsOverlaidFormGenerator
+```java
+HTMLFactory htmlFactory = context.adapt(HTMLFactory.class);
+KnockoutJsOverlaidFormGenerator generator = new KnockoutJsOverlaidFormGenerator(
+		HubPackage.eINSTANCE.getGuest__Register__WebSocketContext_String_String_String_String_String(), 
+		htmlFactory, 
+		context.getObjectPath(GuestImpl.this), 
+		"window.location.href = value;", 
+		"window.history.back();");
+												
+args[0].contentPanel(generator.generateSpinnerOverlaidFormContainer(Spinner.spinner));
+```
+The generator generates a form, an overlay DIV, and a script to handle the form.
+When the form is submitted, the overlay is displayed over the form until a response comes from the server side.
+If the server responds with an error, it is displayed in the form header. Otherwise the response value is used to navigate
+the browser to the location returned by the server.
+
+If the user clicks the "Cancel" button, the browser navigates to the previous page.  
+
+###### Using KnockoutJsEOperationFormGenerator
+This approach is more involved and shall be used in situations when the simpler approach described above is not applicable, e.g. if 
+the viewModel contains not only the form, but also other elements.  
 
 ```java
 KnockoutJsEOperationFormGenerator formGenerator = new KnockoutJsEOperationFormGenerator(
@@ -234,6 +260,8 @@ require(["<%=moduleName%>.js", 'q', 'jquery', 'knockout', 'domReady!'], function
 ![operation](guest_register_operation.png)
 
 ![table](guest_register_ui_form.png)
+
+#### registration()
 
 ``registration()`` implementation performs server-side validations, which could also be defined through ``server`` key of ``org.nasdanika.cdo.validator`` annotation, as
 exemplified in ``passwordConfirmation`` parameter. If validations pass, the operation creates a new user and returns path to the Hub home page, which
