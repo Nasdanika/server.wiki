@@ -42,6 +42,8 @@ Annotations used by the generators are:
   a JavaScript function body returning validation message or a promise for a validation message. If the return value is falsey, e.g. undefined
   or an empty string, then validation is successful, otherwise the return value is displayed as a form-level error message. The function
   body has access to the model data through ``value`` parameter and to the whole model through ``this``.
+  * ``inline`` - sets form as inline if value is ``true`` (case insensitive)
+  * ``horizontal`` - sets form as horizontal. Value shall contain a semicolon-separated list of sizes in format ``<device size type>=<size>``, where ``device size type`` is a case-insensitive name of [UIElement.DeviceSize](http://www.nasdanika.org/server/apidocs/org/nasdanika/html/UIElement.DeviceSize.html) enum value. For example: ``LARGE=2;MEDIUM=3``.
  * ``org.nasdanika.cdo:context-parameter`` and ``org.nasdanika.cdo:service-parameter`` - parameters with these annotations are ignored because their values are computed
  on the server side.
  
