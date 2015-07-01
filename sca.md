@@ -118,7 +118,7 @@ Model components can be either obtained from a [ComponentFactory](http://www.nas
 Both model and runtime components extend CDOObject, so they can be stored in a CDO repository.
 
 #### Scopes
-Composites can be used in different scopes.
+Components and service providers created by components can be used in different scopes.
 
 ##### Request
 In this scenario a composite is created, used and closed during processing of a single request. 
