@@ -8,7 +8,7 @@ leveraging orthogonal persistence provided by CDO, ECORE model metadata, and Jav
 
 ## Quick start
 * Install Nasdanika Application Workspace Wizard from ``http://www.nasdanika.org/server/repository``.
-* Open Eclipse help and read Wizard documentation describing how to generate application project and/or watch this [6-minutes video](https://www.youtube.com/watch?v=Gg4CNgqoHR4).
+* Open Eclipse help and read Wizard documentation describing how to generate application projects and/or watch this [6-minutes video](https://www.youtube.com/watch?v=Gg4CNgqoHR4).
 * Generate application projects.
 * Start the application, open documentation in a web browser.
 * Alternatively, you can use the [Nasdanika Information Center](https://github.com/Nasdanika/information-center) to host documentation.
