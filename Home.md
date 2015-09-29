@@ -3,8 +3,7 @@ Nasdanika Foundation Server
 ========
 
 Nasdanika Foundation Server (NFS) is a collection of OSGi/Equinox bundles providing a full stack for building Java Web applications
-which operate on domain models residing in [CDO](https://www.eclipse.org/cdo/) repositories. NFS allows to quickly build Web applications by
-leveraging orthogonal persistence provided by CDO, ECORE model metadata, and Java annotations.   
+which operate on domain models residing in [CDO](https://www.eclipse.org/cdo/) repositories. NFS is a framework for Domain-Driven Web development. It leverages orthogonal persistence provided by CDO, ECORE model metadata and annotations to route HTTP requests to repository objects' operations. It also provides a documentation route which makes model documentation easily accessible through a web browser.   
 
 ## Quick start
 * Install Nasdanika Application Workspace Wizard from ``http://www.nasdanika.org/server/repository``.
@@ -17,8 +16,11 @@ leveraging orthogonal persistence provided by CDO, ECORE model metadata, and Jav
 * Add web functionality by creating route operations.   
 
 ## Documentation
+The bulk of documentation is available through the documentation route of the NFS-based application, or through the Nasdanika Information Center, which is a NFS-based application.
+
+Online documentation:
+
 * [Architecture](architecture)
-* [HTML](html) - Java API for constructing HTML, including [Bootstrap](http://getbootstrap.com/) UI elements and single-page Web applications.
 * [WebTest](webtest) - a Web UI automated testing and documentation generation framework built on [Selenium WebDriver](http://www.seleniumhq.org/projects/webdriver/) and [JUnit](http://junit.org/). Take a look at a [sample report](http://www.nasdanika.org/examples/test-report/).
 
 ## Resources
