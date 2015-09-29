@@ -3,7 +3,10 @@ Nasdanika Foundation Server
 ========
 
 Nasdanika Foundation Server (NFS) is a collection of OSGi/Equinox bundles providing a full stack for building Java Web applications
-which operate on domain models residing in [CDO](https://www.eclipse.org/cdo/) repositories. NFS is a framework for Domain-Driven Web development. It leverages orthogonal persistence provided by CDO, ECORE model metadata and annotations to route HTTP requests to repository objects' operations. It also provides a documentation route which makes model documentation easily accessible through a web browser.   
+which operate on domain models residing in [CDO](https://www.eclipse.org/cdo/) repositories. NFS is a framework for
+Domain-Driven Web development. It leverages orthogonal persistence provided by CDO, ECORE model metadata and annotations to
+route HTTP requests to repository objects' operations and to dynamically generate JavaScript modules facading repository
+objects. It also provides a documentation route which makes model documentation easily accessible through a web browser.   
 
 ## Quick start
 * Install Nasdanika Application Workspace Wizard from ``http://www.nasdanika.org/server/repository``.
