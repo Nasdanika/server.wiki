@@ -13,13 +13,19 @@ NFS-based applications are built with Maven/Tycho and output of the build is an 
 Working on an NFS-based application developers stay focused on the domain instead of infrastructure plumbing - it reduces mental overload and context switching and shortens the cycle between an idea and usable software. 
 
 ## Quick start
+
 * Install Nasdanika Application Workspace Wizard from ``http://www.nasdanika.org/server/repository``.
-* Open Eclipse help and read Wizard documentation describing how to generate application projects and/or watch this [6-minutes video](https://www.youtube.com/watch?v=Gg4CNgqoHR4).
+* Open Eclipse help and read Wizard documentation describing how to generate application projects.
 * Generate application projects.
 * Start the application, open documentation in a web browser.
 * Create models.
 * Document models.
-* Add web functionality by creating route operations.   
+* Add web functionality by creating route operations.
+
+### Videos
+* [Application Workspace Wizard](https://www.youtube.com/watch?v=Gg4CNgqoHR4)- 6 minutes.
+* [Create and document a model](http://www.youtube.com/watch?v=S7eovvqAe24) - 11 minutes.
+   
 
 ## Documentation
 The bulk of documentation is available through the documentation route of a NFS-based application, or through the [Nasdanika Information Center](https://github.com/Nasdanika/information-center), which is a NFS-based application.
