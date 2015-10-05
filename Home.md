@@ -10,7 +10,7 @@ objects. It also provides a documentation route which makes model documentation 
 
 NFS-based applications are built with Maven/Tycho and output of the build is an Eclipse product - executable and ready for deployment. 
 
-Working on an NFS-based application developers stay focused on the domain instead of infrastructure plumbing - it reduces mental overload and context switching and shortens the cycle between an idea and usable software. 
+Working on an NFS-based application developers stay focused on the domain instead of infrastructure plumbing - it reduces mental overload and context switching, facilitates rapid experimentation and model evolution, and shortens the cycle between an idea and usable software. 
 
 ## Quick start
 
