@@ -25,10 +25,11 @@ Working on an NFS-based application developers stay focused on the domain instea
 ### Videos
 * [Application Workspace Wizard](https://www.youtube.com/watch?v=Gg4CNgqoHR4)- 6 minutes.
 * [Create and document a model](http://www.youtube.com/watch?v=qfvr6HWo_Ok) - 11 minutes.
-   
+
+[GitHub repository of the demo application used in the videos](https://github.com/Nasdanika/demo)   
 
 ## Documentation
-The bulk of documentation is available through the documentation route of a NFS-based application, or through the [Nasdanika Information Center](https://github.com/Nasdanika/information-center), which is a NFS-based application.
+The bulk of the documentation is available through the documentation route of a NFS-based application, or through the [Nasdanika Information Center](https://github.com/Nasdanika/information-center), which is a NFS-based application.
 
 Online documentation:
 
