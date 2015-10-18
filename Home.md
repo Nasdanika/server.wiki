@@ -26,6 +26,7 @@ Working on an NFS-based application developers stay focused on the domain instea
 * [Application Workspace Wizard](https://www.youtube.com/watch?v=Gg4CNgqoHR4)- 6 minutes.
 * [Create and document a model](http://www.youtube.com/watch?v=qfvr6HWo_Ok) - 11 minutes.
 * [Add web functionality by creating a route operation](http://www.youtube.com/watch?v=SdVgV-iE0Zs) - 10 minutes.
+* [Convert the application into a single page Bootstrap/Backbone router application with 3 route operations](http://www.youtube.com/watch?v=hwcMSwHS7Ew) - 11 minutes.
 
 [GitHub repository of the demo application used in the videos](https://github.com/Nasdanika/demo)   
 
