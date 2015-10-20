@@ -14,6 +14,11 @@ Working on an NFS-based application developers stay focused on the domain instea
 
 ## Quick start
 
+* Watch videos:
+  * [Application Workspace Wizard](https://www.youtube.com/watch?v=Gg4CNgqoHR4)- 6 minutes.
+  * [Create and document a model](http://www.youtube.com/watch?v=qfvr6HWo_Ok) - 11 minutes.
+  * [Add web functionality by creating a route operation](http://www.youtube.com/watch?v=SdVgV-iE0Zs) - 10 minutes.
+  * [Convert the application into a single page Bootstrap/Backbone router application with 3 route operations](http://www.youtube.com/watch?v=hwcMSwHS7Ew) - 11 minutes.
 * Install Nasdanika Application Workspace Wizard:
   * Drag this icon into a running Eclipse: <a href="http://marketplace.eclipse.org/marketplace-client-intro?mpc_install=2574883" class="drag" title="Drag to your running Eclipse workspace to install Nasdanika Application Workspace Wizard"><img src="https://marketplace.eclipse.org/sites/all/themes/solstice/_themes/solstice_marketplace/public/images/btn-install.png" alt="Drag to your running Eclipse workspace to install Nasdanika Application Workspace Wizard" /></a>
   * Or install from ``http://www.nasdanika.org/server/repository``.
@@ -23,12 +28,6 @@ Working on an NFS-based application developers stay focused on the domain instea
 * Create models.
 * Document models.
 * Add web functionality by creating route operations.
-
-### Videos
-* [Application Workspace Wizard](https://www.youtube.com/watch?v=Gg4CNgqoHR4)- 6 minutes.
-* [Create and document a model](http://www.youtube.com/watch?v=qfvr6HWo_Ok) - 11 minutes.
-* [Add web functionality by creating a route operation](http://www.youtube.com/watch?v=SdVgV-iE0Zs) - 10 minutes.
-* [Convert the application into a single page Bootstrap/Backbone router application with 3 route operations](http://www.youtube.com/watch?v=hwcMSwHS7Ew) - 11 minutes.
 
 [GitHub repository of the demo application used in the videos](https://github.com/Nasdanika/demo)   
 
