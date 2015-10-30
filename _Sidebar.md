@@ -4,4 +4,4 @@
 * [WebTest](webtest)
 
 ---
-[API Docs](http://www.nasdanika.org/server/apidocs)
+[API Docs](api)
