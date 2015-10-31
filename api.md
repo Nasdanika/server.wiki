@@ -18,7 +18,7 @@
 * [function](http://www.nasdanika.org/server/apidocs/org.nasdanika.function/target/site/apidocs/index.html)            
 * [function.cdo](http://www.nasdanika.org/server/apidocs/org.nasdanika.function.cdo/target/site/apidocs/index.html)        
 * [html](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/index.html)                
-* [sca](http://www.nasdanika.org/server/apidocs/org.nasdanika.sca/index.html)                 
+* [sca](http://www.nasdanika.org/server/apidocs/org.nasdanika.sca/target/site/apidocs/index.html)                 
 * [sca.design](http://www.nasdanika.org/server/apidocs/org.nasdanika.sca.design/target/site/apidocs/index.html)          
 * [sca.edit](http://www.nasdanika.org/server/apidocs/org.nasdanika.sca.edit/target/site/apidocs/index.html)            
 * [sca.editor](http://www.nasdanika.org/server/apidocs/org.nasdanika.sca.editor/target/site/apidocs/index.html)          
