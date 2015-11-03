@@ -19,7 +19,10 @@ Working on an NFS-based application developers stay focused on the domain instea
   * [Create and document a model](http://www.youtube.com/watch?v=qfvr6HWo_Ok) - 11 minutes.
   * [Add web functionality by creating a route operation](http://www.youtube.com/watch?v=SdVgV-iE0Zs) - 10 minutes.
   * [Convert the application into a single page Bootstrap/Backbone router application with 3 route operations](http://www.youtube.com/watch?v=hwcMSwHS7Ew) - 11 minutes.
-* Install Nasdanika Application Workspace Wizard from ``http://www.nasdanika.org/server/repository``.
+* Install Nasdanika Application Workspace Wizard:
+  * Using Eclipse Marketplace Client.
+  * By dragging this button <a href="http://marketplace.eclipse.org/marketplace-client-intro?mpc_install=2574883" class="drag" title="Drag to your running Eclipse workspace to install Nasdanika Application Workspace Wizard"><img src="https://marketplace.eclipse.org/sites/all/themes/solstice/_themes/solstice_marketplace/public/images/btn-install.png" alt="Drag to your running Eclipse workspace to install Nasdanika Application Workspace Wizard" /></a> to your running Eclipse workspace.
+  * Or install from ``http://www.nasdanika.org/server/repository``.
 * Open Eclipse help and read Wizard documentation describing how to generate application projects.
 * Generate application projects.
 * Start the application, open documentation in a web browser.
