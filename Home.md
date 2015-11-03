@@ -23,7 +23,7 @@ Working on an NFS-based application developers stay focused on the domain instea
   * Using Eclipse Marketplace Client.
   * By dragging this button <a href="http://marketplace.eclipse.org/marketplace-client-intro?mpc_install=2574883" class="drag" title="Drag to your running Eclipse workspace to install Nasdanika Application Workspace Wizard"><img src="https://marketplace.eclipse.org/sites/all/themes/solstice/_themes/solstice_marketplace/public/images/btn-install.png" alt="Drag to your running Eclipse workspace to install Nasdanika Application Workspace Wizard" /></a> to your running Eclipse workspace.
   * Or install from ``http://www.nasdanika.org/server/repository``.
-* Open Eclipse help and read Wizard documentation describing how to generate application projects.
+* Optionally open Eclipse help and read the Wizard documentation describing how to generate application projects.
 * Generate application projects.
 * Start the application, open documentation in a web browser.
 * Create models.
