@@ -21,39 +21,39 @@ information about page/actor methods coverage which allows to track development 
 The framework also provides several annotations which allow to customize test execution and report generation.  
 
 ## Concepts
-* **Test case** - a JUnit 4 test case class which implements [WebTest](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/WebTest.html) 
-interface and runs with [NasdanikaTestRunner](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/NasdanikaTestRunner.html). 
+* **Test case** - a JUnit 4 test case class which implements [WebTest](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/WebTest.html) 
+interface and runs with [NasdanikaTestRunner](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/NasdanikaTestRunner.html). 
 The test case shall obtain an instance of WebDriver in ``@Before`` method and also create proxies of actor and page factories by invoking 
 ``NasdanikaTestRunner.proxyActorFactory()`` and ``NasdanikaTestRunnar.proxyPageFactory()``. It also shall quit the driver in ``@After`` method.
 * **Test method** - a JUnit test method, NasdanikaTestRunner take a screenshot before and after test method execution. Test methods may operate 
 with web driver directly, but it is recommended to use actor and page layers of abstraction. 
 * **Page** - an interface/class pair which provides a facade for test/actor code to interact with a Web page. It abstracts test/actor code from 
 details of the page implementation. For WebTest to be able to record page method invocations and take snapshots, pages must be defined as 
-interfaces extending [Page](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Page.html) interface. See 
+interfaces extending [Page](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Page.html) interface. See 
 [Page Object](https://code.google.com/p/selenium/wiki/PageObjects) for additional information.
 * **PageFactory** - a factory interface for creating pages.
 * **Actor** - an interface/class pair which groups fine-grained operations on a page or a group of pages into coarse-grained *business* methods.
 * **ActorFactory** - a factory interface for creating actors. 
 
 ## Annotations
-* **[Report](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Report.html)** - can be applied to a test class - case or suite - 
+* **[Report](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Report.html)** - can be applied to a test class - case or suite - 
 to customize report generation.
-* **[Title](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Title.html)** - applies to test/actor/page classes and methods to customize
+* **[Title](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Title.html)** - applies to test/actor/page classes and methods to customize
 how given class/method appears in the report. If this annotation is not provided the title is constructed from class/method name by splitting class/method
 name by camel case character class, capitalizing the first word and lower-casing the others. E.g. a title for ``myVeryComplexTest()`` method would
 be ``My very complex test``.  
-* **[Description](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Description.html)** - allows to attach a description to class/method
+* **[Description](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Description.html)** - allows to attach a description to class/method
 to appear in the report.
-* **[Pending](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Pending.html)** - test methods with this annotation are not executed
+* **[Pending](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Pending.html)** - test methods with this annotation are not executed
 but included into the report. Tests which don't call any page or actor methods are automatically marked as pending. 
-* **[Wait](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Wait.html)** - test/actor/page methods and page classes may use this annotation to 
+* **[Wait](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Wait.html)** - test/actor/page methods and page classes may use this annotation to 
 wait for a certain condition (e.g. visibility of a particular page element loaded using AJAX) before taking a screenshot and executing the method or initializing the page class.
-* **[Waits](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Waits.html)** - Composite wait - a collection of Wait annotations.
-* **[Screenshot](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Screenshot.html)** - Method annotation which allows to suppress taking screenshots or introduce a delay before taking a screenshot - 
+* **[Waits](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Waits.html)** - Composite wait - a collection of Wait annotations.
+* **[Screenshot](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Screenshot.html)** - Method annotation which allows to suppress taking screenshots or introduce a delay before taking a screenshot - 
 this can be useful when testing mobile applications in emulators.
-* **[ActorFactory](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/ActorFactory.html)** - A field annotation to inject actor factory OSGi service into a test class.
-* **[PageFactory](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/PageFactory.html)** - A field annotation to inject page factory OSGi service into a test class.
-* **[Service](http://www.nasdanika.org/server/apidocs/org/nasdanika/webtest/Service.html)** - A field annotation to inject an OSGi service into a test class, e.g. a service providing data for a parameterized test.
+* **[ActorFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/ActorFactory.html)** - A field annotation to inject actor factory OSGi service into a test class.
+* **[PageFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/PageFactory.html)** - A field annotation to inject page factory OSGi service into a test class.
+* **[Service](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Service.html)** - A field annotation to inject an OSGi service into a test class, e.g. a service providing data for a parameterized test.
 
 ## Report structure
 
