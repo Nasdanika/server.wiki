@@ -1,0 +1,308 @@
+<div class="markdown-body" style="max-width: 815px;"><h1><a href="#html" name="html">HTML</a></h1>
+<p><a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/index.html">org.nasdanika.html</a> bundle provides <a href="https://en.wikipedia.org/wiki/Fluent_interface"><i class="fa fa-wikipedia-w"></i> fluent API</a> for building HTML code including:</p>
+<ul>
+  <li>HTML (low level),</li>
+  <li><a href="http://getbootstrap.com/">Bootstrap</a>,</li>
+  <li><a href="https://fortawesome.github.io/Font-Awesome/">Font Awesome</a>,</li>
+  <li><a href="https://angularjs.org/">AngularJS</a>,</li>
+  <li><a href="http://knockoutjs.com/index.html">Knockout</a>,</li>
+  <li>Application - convenience methods and interfaces for constructing single page router applications with a header, navigation bar, content panels and footer.</li>
+</ul>
+<p>The goal of the bundle is to provide a Java developer a set of API’s to build modern Web UI (Bootstrap, Font Awesome) and Single-Page Applications (AngularJS, KnockoutJS) without having to switch contexts (Java -&gt; HTML, Bootstrap, …) and without having to remember all the minutia of the underlying frameworks - API’s, enumerations, and IDE code completion reduce mental load. </p>
+<p>An instance of <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory.html">HTMLFactory</a> is used to create instances of API interfaces, which are then combined together. In applications where HTML API is used not in the context of a web request <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/impl/DefaultHTMLFactory.html">DefaultHTMLFactory</a> class can be directly instantiated and used as HTMLFactory implementation. In the context of a web request, e.g. in routes or route operations, and instance of HTMLFactory can be obtained either by adapting <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.web/target/site/apidocs/org/nasdanika/web/HttpServletRequestContext.html">HttpServletRequestContext</a> or by specifying a context parameter - in this case the framework will adapt the context to HTMLFactory.</p>
+<p>Many HTML interfaces extend <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Producer.html">Producer</a> and <a href="http://docs.oracle.com/javase/8/docs/api/java/lang/Autocloseable.html">Autocloseable</a>. Many API methods take objects as arguments to build a composite HTML object from parts.</p>
+<p>Objects are converted to HTML string (stringified) using the following algorithm (see. <a href="http://www.nasdanika.org/server/apidocs/src-html/org/nasdanika/html/impl/UIElementImpl.html#line.866">UIElementImpl.toHTML()</a> source code): </p>
+<ul>
+  <li>If object is <code>null</code> then it is treated as a blank string.</li>
+  <li>If object is <a href="http://docs.oracle.com/javase/8/docs/api/java/lang/String.html">String</a>, then it is used as-is.</li>
+  <li>If object implements Producer, then its <code>produce()</code> method is invoked and return value is recursively passed to stringification.</li>
+  <li>If object implements <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FactoryProducer.html">FactoryProducer</a>, then its <code>produce(HTMLFactory)</code> method is invoked and return value is recursively passed to stringification.</li>
+  <li>If <code>Producer.Adapter</code> was set in the factory with <code>setProducerAdapter()</code> method, then the adapter is used to adapt object to producer. If adapter returns non-null value then it is passed to stringification.</li>
+  <li>If <code>FactoryProducer.Adapter</code> was set in the factory with <code>setFactoryProducerAdapter()</code> method, then the adapter is used to adapt object to factory producer. If the adapter returns non-null value then it is passed to stringification.</li>
+  <li>If object is <a href="http://docs.oracle.com/javase/8/docs/api/java/io/InputStream.html">InputStream</a> or <a href="http://docs.oracle.com/javase/8/docs/api/java/io/Reader.html">Reader</a>, its content is converted to string.</li>
+  <li>If object is <a href="http://docs.oracle.com/javase/8/docs/api/java/net/URL.html">URL</a>, then its input stream is used to retrieve text content.</li>
+  <li>Otherwise object’s <code>toString()</code> method is invoked.</li>
+</ul>
+<p>Example - loading script from a classloader resource:</p>
+<pre><code class="java hljs">htmlFactory.tag(TagName.script, getClass().getResource(<span class="hljs-string">"Script.js"</span>));
+</code></pre>
+<p>When <code>close()</code> method is invoked on HTML object, the object invokes <code>close</code> on all its parts. It allows to build complex HTML composites from parts which hold system resources such as OSGi services or database connections and release the resources by invoking <code>close</code> on the top object.</p>
+<p><code>Producer</code> and <code>FactoryProducer</code> are functional interfaces. It allows to assemble HTML objects from lambdas and method references.</p>
+<h2><a href="#low-level-api" name="low-level-api">Low level API</a></h2>
+<p>Low level HTML API provide means to construct HTML elements and manipulate their content and attributes. Higher level API implementations are built leveraging low-level API. The base interface for most HTML element interfaces is <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/UIElement.html">UIElement</a>. HTML <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Tag.html">tags</a> can be created using <code>tag(String, Object...)</code> and <code>tag(TagName, Object...)</code> methods of HTMLFactory, where <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Tag.TagName.html">Tag.TagName</a> is an enumeration of tag names. </p>
+<p><code>div(Object...)</code> and <code>span(Object...)</code> are convenience methods - they invoke <code>tag()</code> behind the scenes.</p>
+<p><code>nextId()</code> method can be used to generate element ID’s.</p>
+<p><code>input(InputType)</code> method can be used to create <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Input.html">input</a> elements. <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory.InputType.html">HTMLFactory.InputType</a> is an enumeration of input types. <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/TextArea.html">TextArea</a> and <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Select.html">Select</a> are created by <code>textArea()</code> and <code>select()</code> methods respectively.</p>
+<p><code>fragment(Object...)</code> method creates a <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Fragment.html">Fragment</a>, which is a collection of HTML elements which can operated on as single unit.</p>
+<p>Some other low-level factory methods include <code>link(Object, Object...)</code>, <code>ol(Iterable&lt;?&gt;)</code>, and <code>ul(Iterable&lt;?&gt;)</code>.</p>
+<h2><a href="#css-styles" name="css-styles">CSS Styles</a></h2>
+<p>CSS styles can be set with <code>style(String,Object)</code> method or with UIElement <code>style()</code> method which returns <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Style.html">Style</a> interface providing bindings for frequently used styles, e.g.</p>
+<pre><code class="java hljs">Tag tag = htmlFactory.div(content).style().text().size(<span class="hljs-string">"150%"</span>);
+</code></pre>
+<h2><a href="#bootstrap" name="bootstrap">Bootstrap</a></h2>
+<p>The HTML bundle API provides interfaces and methods for the majority of <a href="http://getbootstrap.com/">Bootstrap</a> elements. The API attempts to follow Bootstrap documentation as close as possible - interface and method names shall be self-descriptive after getting familiar with Bootstrap.</p>
+<p>Bootstrap classes can be set on any UIElement by invoking <code>bootstrap()</code> method and then one of <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Boostrap.html">Boostrap</a> interface methods, e.g.:</p>
+<pre><code class="java hljs">Tag tag = htmlFactory.div(content).bootstrap().grid().container();
+</code></pre>
+<h3><a href="#forms" name="forms">Forms</a></h3>
+<p>Bootstrap forms functionality is available through <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Form.html">Form</a> interface. Inputs shall be created by HTMLFactory and then added to <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FormGroup.html">FormGroup</a>, <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FormInputGroup.html">FormInputGroup</a> or <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/InputGroup.html">InputGroup</a> by invoking respective Form methods.</p>
+<h3><a href="#glyphicons" name="glyphicons">Glyphicons</a></h3>
+<p><a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory.Glyphicons.html">HTMLFactory.Glyphicons</a> enumeration contains a list of Bootstrap glyphs and <code>glyphicon(Glyphicon)</code> factory method can be used to create a glyph:</p>
+<pre><code class="java hljs">Tag searchGlyph = htmlFactory.glyphicon(Glyphicon.search);
+</code></pre>
+<h3><a href="#misc" name="misc">Misc</a></h3>
+<p><code>stackModal()</code> generates JavaScript which allows to stack Bootstrap modals.</p>
+<h2><a href="#font-awesome" name="font-awesome">Font Awesome</a></h2>
+<p><a href="https://fortawesome.github.io/Font-Awesome/">Font Awesome</a> glyphs can be added to any UIElement by invoking <code>fontAwesome()</code> method, and then one of category methods, e.g.:</p>
+<pre><code class="hljs css"><span class="hljs-tag">mySpan</span><span class="hljs-class">.fontAwesome</span>()<span class="hljs-class">.webApplication</span>(<span class="hljs-tag">WebApplication</span><span class="hljs-class">.desktop</span>)
+</code></pre>
+<p><code>fontAwesome()</code> factory method is a shortcut for <code>span("").fontAwesome()</code>. <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FontAwesome;Stack.html">FontAwesome;Stack</a> interface is used for creating <a href="https://fortawesome.github.io/Font-Awesome/examples/#stacked">stacked icons</a>, it can be created with the factory method <code>fontAwesomeStack()</code>.</p>
+<h2><a href="#angularjs" name="angularjs">AngularJS</a></h2>
+<p><a href="https://angularjs.org/">AngularJS</a> directives can be added to UIElement’s by invoking <code>angular()</code> method and then one of methods of returned <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Angular.html">Angular</a> instance:</p>
+<pre><code class="java hljs">myButton.angular().click(<span class="hljs-string">"doCoolStuff()"</span>)
+</code></pre>
+<h2><a href="#knockout" name="knockout">Knockout</a></h2>
+<p>Similarly to AngularJS directives, <a href="http://knockoutjs.com/index.html">Knockout</a> bindings can be added to UIElement’s by invoking <code>knockout()</code> methods and then of of methods of returned <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Knockout.html">Knockout</a> instance:</p>
+<pre><code class="java hljs">myButton.knockout().click(<span class="hljs-string">"doCoolStuff()"</span>)
+</code></pre>
+<p><a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/KnockoutVirtualElement.html">Knockout virtual elements</a> can be created with the factory’s <code>knockoutVirtualElement(Object... content)</code> method.</p>
+<h2><a href="#templates-and-interpolation" name="templates-and-interpolation">Templates and interpolation</a></h2>
+<p>HTMLFactory supports simple templating two <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory.html#interpolate-java.lang.Object-org.nasdanika.html.HTMLFactory.TokenSource-">interpolate</a> methods which expand <code>{{token name}}</code> tokens in the source. Source can be </p>
+<ul>
+  <li><a href="http://docs.oracle.com/javase/8/docs/api/java/lang/String.html">String</a>,</li>
+  <li><a href="http://docs.oracle.com/javase/8/docs/api/java/net/URL.html">URL</a>,</li>
+  <li><a href="http://docs.oracle.com/javase/8/docs/api/java/io/InputStream.html">InputStream</a>,</li>
+  <li><a href="http://docs.oracle.com/javase/8/docs/api/java/io/Reader.html">Reader</a>,</li>
+  <li><a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Producer.html">Producer</a>,</li>
+  <li><a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FactoryProducer.html">FactoryProducer</a>,</li>
+  <li>Object adaptable to Producer or FactoryProducer,</li>
+  <li>Any object - converted to String with <code>toString()</code>.</li>
+</ul>
+<p>See <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/src-html/org/nasdanika/html/impl/UIElementImpl.html#line.1063">UIElementImpl.stringify()</a> source for more details regarding conversion of a source object to String.</p>
+<p>If simple interpolation is not enough you can use <a href="https://eclipse.org/modeling/m2t/?project=jet">JET</a> templates, <a href="https://github.com/spullara/mustache.java">Mustache for Java</a> or any other template engine you like.</p>
+<h3><a href="#example" name="example">Example</a></h3>
+<p>The code below reads <code>Module.js</code> resource, replaces <code>{{dependencies}}</code> token with its value, and creates a script tag.</p>
+<pre><code class="java hljs">Tag script = htmlFactory.tag(TagName.script, htmlFactory.interpolate(getClass().getResource(<span class="hljs-string">"MyModule.js"</span>, Collections.singletonMap(<span class="hljs-string">"dependencies"</span>, <span class="hljs-string">"..."</span>))));
+</code></pre>
+<h2><a href="#application" name="application">Application</a></h2>
+<p><code>applicationPanel()</code> factory methods creates an instance of <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/ApplicationPanel.html">ApplicationPanel</a>, which provides a convenient way to create web pages with a header, navigation bar, several conent panels and a footer.</p>
+<p><code>routerApplication()</code> factory method generates a single-page application with a <a href="http://backbonejs.org/#Router">Backbone route</a> which loads server-side content using <a href="https://en.wikipedia.org/wiki/Ajax_(programming)"><i class="fa fa-wikipedia-w"></i> AJAX</a> to an HTML element with <code>id</code> specified in the route path. In this page’s URL from the information center <code>http://localhost:8080/information-center/router/doc.html#router/doc-content//information-center/router/doc/bundle/org.nasdanika.web/doc/html.md</code>:</p>
+<ul>
+  <li><code>http://localhost:8080/information-center/router/doc.html</code> - Documentation application route URL.</li>
+  <li><code>router</code> - router path.</li>
+  <li><code>doc-content</code> - ID of the HTML element where to load content.</li>
+  <li><code>/information-center/router/doc/bundle/org.nasdanika.web/doc/html.md</code> - URL of the page to load.</li>
+</ul>
+<p>Notice the double-slash in the URL fragment - it is used because the full path to page URL is provided. With a single slash it’d be treated as relative. The same URL can be written as <code>http://localhost:8080/information-center/router/doc.html#router/doc-content/doc/bundle/org.nasdanika.web/doc/html.md</code> with documentation page path relative to the documentation application route path - <code>doc/bundle/org.nasdanika.web/doc/html.md</code>. </p>
+<p>Stylesheets and scripts used by the application can be set at the HTMLFactory level or specified by the client code. In Nasdanika Foundation Server applications application-wide scripts and stylesheets are configured through extensions in <code>plugin.xml</code> of the application bundle.</p>
+<p><code>bootstrapRouterApplication()</code> method is similar to <code>routerApplicationMethod()</code> but allows to specify a UI <a href="http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Theme.html">Theme</a>. Nasdanika Application Workspace Wizard generates applications with the default Bootstrap theme and themes from <a href="https://bootswatch.com/">Bootswatch</a>.</p>
+<h2><a href="#sample-code" name="sample-code">Sample code</a></h2>
+<p>The code below was generated by a wizard:</p>
+<pre><code class="java hljs"><span class="hljs-keyword">package</span> org.nasdanika.demo.app;
+
+<span class="hljs-keyword">import</span> org.nasdanika.html.Accordion;
+<span class="hljs-keyword">import</span> org.nasdanika.html.ApplicationPanel;
+<span class="hljs-keyword">import</span> org.nasdanika.html.Breadcrumbs;
+<span class="hljs-keyword">import</span> org.nasdanika.html.Fragment;
+<span class="hljs-keyword">import</span> org.nasdanika.html.HTMLFactory;
+<span class="hljs-keyword">import</span> org.nasdanika.html.HTMLFactory.Glyphicon;
+<span class="hljs-keyword">import</span> org.nasdanika.html.Navbar;
+<span class="hljs-keyword">import</span> org.nasdanika.html.Theme;
+<span class="hljs-keyword">import</span> org.nasdanika.html.UIElement.DeviceSize;
+<span class="hljs-keyword">import</span> org.nasdanika.html.UIElement.Event;
+<span class="hljs-keyword">import</span> org.nasdanika.html.UIElement.Size;
+<span class="hljs-keyword">import</span> org.nasdanika.html.UIElement.Style;
+<span class="hljs-keyword">import</span> org.nasdanika.web.HttpServletRequestContext;
+<span class="hljs-keyword">import</span> org.nasdanika.web.Action;
+<span class="hljs-keyword">import</span> org.nasdanika.web.Route;
+<span class="hljs-keyword">import</span> java.util.Date;
+
+<span class="hljs-comment">/**
+ * Route to demonstrate/test HTMLFactory capabilities
+ *
+ */</span>
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">DemoAppRoute</span> <span class="hljs-keyword">implements</span> <span class="hljs-title">Route</span> </span>{
+
+	<span class="hljs-annotation">@Override</span>
+	<span class="hljs-function"><span class="hljs-keyword">public</span> Action <span class="hljs-title">execute</span><span class="hljs-params">(HttpServletRequestContext context, Object... args)</span> <span class="hljs-keyword">throws</span> Exception </span>{
+		<span class="hljs-keyword">final</span> HTMLFactory htmlFactory = context.adapt(HTMLFactory.class);
+		
+		ApplicationPanel appPanel = htmlFactory.applicationPanel()
+				.header(<span class="hljs-string">"Demo App"</span>)
+				.headerLink(<span class="hljs-string">"#"</span>)
+				.footer(
+						htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"Contact us"</span>), 
+						<span class="hljs-string">"&amp;nbsp;&amp;middot;&amp;nbsp;"</span>, 
+						htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"Privacy Policy"</span>))
+				.width(<span class="hljs-number">800</span>);
+		
+		Navbar navBar = htmlFactory.navbar(<span class="hljs-string">"Welcome back, Joe Doe"</span>, <span class="hljs-string">"#"</span>)
+				.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"Accounts"</span>), <span class="hljs-keyword">true</span>, <span class="hljs-keyword">false</span>)
+				.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"Customer service"</span>), <span class="hljs-keyword">false</span>, <span class="hljs-keyword">true</span>);
+						
+		navBar.dropdown(<span class="hljs-string">"Transfer"</span>, <span class="hljs-keyword">false</span>)
+				.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"Internal"</span>))
+				.divider()
+				.header(<span class="hljs-string">"External transfers"</span>)
+				.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"Wire"</span>))
+				.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"Payment Gateway"</span>));
+		
+		Breadcrumbs breadcrumbs = htmlFactory.breadcrumbs()
+				.item(<span class="hljs-string">"#"</span>, <span class="hljs-string">"Home"</span>)
+				.item(<span class="hljs-string">"#"</span>, <span class="hljs-string">"My page"</span>)
+				.item(<span class="hljs-keyword">null</span>, <span class="hljs-string">"Details"</span>);
+		
+		appPanel.navigation(navBar, breadcrumbs);
+		
+		appPanel.contentPanel(
+				htmlFactory.linkGroup()
+					.item(<span class="hljs-string">"Item 1"</span>, <span class="hljs-string">"#"</span>, Style.DEFAULT, <span class="hljs-keyword">true</span>)
+					.item(<span class="hljs-string">"Item 2"</span>, <span class="hljs-string">"#"</span>, Style.DEFAULT, <span class="hljs-keyword">false</span>)
+					.item(<span class="hljs-string">"Item 3"</span>, <span class="hljs-string">"#"</span>, Style.SUCCESS, <span class="hljs-keyword">false</span>))
+				.width(DeviceSize.LARGE, <span class="hljs-number">2</span>).id(<span class="hljs-string">"side-panel"</span>);
+				
+		Accordion accordion = htmlFactory.accordion()
+				.item(<span class="hljs-string">"Item 1"</span>, <span class="hljs-string">"Item 1 body"</span>)
+				.item(<span class="hljs-string">"Item 2"</span>, Style.PRIMARY, <span class="hljs-string">"Item 2 body"</span>)
+				.item(<span class="hljs-string">"Item 3"</span>, Style.WARNING, <span class="hljs-string">"Item 3 body"</span>)
+				.style(Style.SUCCESS);
+		
+		Fragment body = htmlFactory.fragment(accordion);
+		
+		<span class="hljs-comment">// Button groups </span>
+		Fragment buttonGroups = htmlFactory.fragment();
+		buttonGroups.content(
+				htmlFactory.buttonGroup(
+						htmlFactory.button(<span class="hljs-string">"A"</span>).on(Event.click, <span class="hljs-string">"alert('Here we go!!!');"</span>),
+						htmlFactory.button(<span class="hljs-string">"B"</span>).style(Style.PRIMARY),
+						htmlFactory.button(<span class="hljs-string">"C"</span>)),
+				<span class="hljs-string">"&amp;nbsp;"</span>,
+				htmlFactory.buttonGroup(
+						htmlFactory.button(<span class="hljs-string">"A"</span>).style(Style.WARNING),
+						htmlFactory.button(<span class="hljs-string">"B"</span>).style(Style.INFO),
+						htmlFactory.button(<span class="hljs-string">"C"</span>)).size(Size.LARGE),
+				<span class="hljs-string">"&amp;nbsp;"</span>,
+				htmlFactory.buttonGroup(
+						htmlFactory.button(<span class="hljs-string">"A"</span>),
+						htmlFactory.button(<span class="hljs-string">"B"</span>).style(Style.PRIMARY),
+						htmlFactory.button(<span class="hljs-string">"C"</span>)).vertical().size(Size.EXTRA_SMALL),
+				<span class="hljs-string">"&amp;nbsp;"</span>,
+				htmlFactory.buttonGroup(
+						htmlFactory.button(<span class="hljs-string">"A"</span>),
+						htmlFactory.button(<span class="hljs-string">"B"</span>).style(Style.PRIMARY),
+						htmlFactory.button(<span class="hljs-string">"C"</span>)
+							.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"C1"</span>))
+							.divider()
+							.header(<span class="hljs-string">"C2"</span>)
+							.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"C2.1"</span>))
+							.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"C2.2"</span>))),
+				<span class="hljs-string">"&amp;nbsp;"</span>,
+				htmlFactory.buttonGroup(
+						htmlFactory.button(<span class="hljs-string">"A"</span>),
+						htmlFactory.button(<span class="hljs-string">"B"</span>).style(Style.PRIMARY),
+						htmlFactory.button(<span class="hljs-string">"C"</span>)
+							.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"C1"</span>))
+							.divider()
+							.header(<span class="hljs-string">"C2"</span>)
+							.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"C2.1"</span>))
+							.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"C2.2"</span>))).vertical(),
+				<span class="hljs-string">"&lt;HR/&gt;"</span>, 
+				htmlFactory.label(Style.SUCCESS, <span class="hljs-string">"This is a button toolbar "</span>, htmlFactory.glyphicon(Glyphicon.arrow_down)),
+				<span class="hljs-string">"&lt;P/&gt;"</span>,
+				htmlFactory.buttonToolbar(
+						htmlFactory.buttonGroup(
+								htmlFactory.button(<span class="hljs-string">"A"</span>),
+								htmlFactory.button(<span class="hljs-string">"B"</span>).style(Style.PRIMARY),
+								htmlFactory.button(<span class="hljs-string">"C"</span>)),
+						htmlFactory.buttonGroup(
+								htmlFactory.button(<span class="hljs-string">"X"</span>),
+								htmlFactory.button(<span class="hljs-string">"Y"</span>).style(Style.PRIMARY),
+								htmlFactory.button(<span class="hljs-string">"Z"</span>)
+								.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"Z1"</span>))
+								.divider()
+								.header(<span class="hljs-string">"Z2"</span>)
+								.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"Z2.1"</span>))
+								.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"Z2.2"</span>)))
+						),
+				<span class="hljs-string">"&lt;HR/&gt;"</span>, 
+				htmlFactory.buttonGroup(
+						htmlFactory.button(<span class="hljs-string">"A"</span>),
+						htmlFactory.button(<span class="hljs-string">"B"</span>).style(Style.PRIMARY),
+						htmlFactory.button(<span class="hljs-string">"C"</span>)
+							.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"C1"</span>))
+							.divider()
+							.header(<span class="hljs-string">"C2"</span>)
+							.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"C2.1"</span>))
+							.item(htmlFactory.link(<span class="hljs-string">"#"</span>, <span class="hljs-string">"C2.2"</span>))).justified()				
+				);
+		
+		
+		body.content(htmlFactory.panel(Style.INFO, <span class="hljs-string">"Button Groups &amp;amp; Toolbars"</span>, buttonGroups, <span class="hljs-keyword">null</span>).id(<span class="hljs-string">"button-groups"</span>));
+		
+		appPanel.contentPanel(body).width(DeviceSize.LARGE, <span class="hljs-number">10</span>);
+		
+		body.content(
+				htmlFactory.panel(
+						Style.INFO, 
+						<span class="hljs-keyword">null</span>,
+						<span class="hljs-keyword">new</span> AutoCloseable() {
+							
+							<span class="hljs-annotation">@Override</span>
+							<span class="hljs-function"><span class="hljs-keyword">public</span> String <span class="hljs-title">toString</span><span class="hljs-params">()</span> </span>{
+								<span class="hljs-comment">// Produce dynamic HTML</span>
+								<span class="hljs-keyword">return</span> htmlFactory
+										.label(Style.SUCCESS, <span class="hljs-keyword">new</span> Date())
+										.toString();
+							}
+							
+							<span class="hljs-annotation">@Override</span>
+							<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">close</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> Exception </span>{
+								<span class="hljs-comment">// Close resources;								</span>
+							}
+						}, 						 
+						<span class="hljs-keyword">null</span>));
+		
+		String themeName = context.getRequest().getParameter(<span class="hljs-string">"theme"</span>);
+		
+		<span class="hljs-keyword">final</span> AutoCloseable app = 
+			htmlFactory.bootstrapRouterApplication(
+				themeName == <span class="hljs-keyword">null</span> ? <span class="hljs-keyword">null</span> : Theme.valueOf(themeName), 
+				<span class="hljs-string">"My Application"</span>, 
+				<span class="hljs-keyword">null</span>, 
+				<span class="hljs-keyword">null</span>, 
+				appPanel);
+		
+		<span class="hljs-comment">// TODO Auto-generated method stub</span>
+		<span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> Action() {
+			
+			<span class="hljs-annotation">@Override</span>
+			<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">close</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> Exception </span>{
+				app.close();				
+			}
+			
+			<span class="hljs-annotation">@Override</span>
+			<span class="hljs-function"><span class="hljs-keyword">public</span> Object <span class="hljs-title">execute</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> Exception </span>{
+				<span class="hljs-keyword">return</span> app.toString();
+			}
+		};
+	}
+
+	<span class="hljs-annotation">@Override</span>
+	<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">boolean</span> <span class="hljs-title">canExecute</span><span class="hljs-params">()</span> </span>{
+		<span class="hljs-keyword">return</span> <span class="hljs-keyword">true</span>;
+	}
+
+	<span class="hljs-annotation">@Override</span>
+	<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">close</span><span class="hljs-params">()</span> <span class="hljs-keyword">throws</span> Exception </span>{
+		<span class="hljs-comment">// NOP</span>
+	}
+
+}
+</code></pre>
+<p>Screenshots:</p>
+<ul>
+  <li><a href="http://localhost:8080/information-center/router/doc/bundle/org.nasdanika.web/doc/demo-app-default-theme.png" data-title="Default theme" data-lightbox="image-1"><span class="glyphicon glyphicon-picture"></span> Default theme</a></li>
+  <li><a href="http://localhost:8080/information-center/router/doc/bundle/org.nasdanika.web/doc/demo-app-slate-theme.png" data-title="Slate theme" data-lightbox="image-2"><span class="glyphicon glyphicon-picture"></span> Slate theme</a></li>
+</ul>
+<h2><a href="#code-formatting" name="code-formatting">Code formatting</a></h2>
+<p>The library formats output code. If, for some reason, formatting performed by the library is not sufficient, an HTML parser like <a href="http://jsoup.org/">jsoup</a> can be used for output formatting. </p></div>
