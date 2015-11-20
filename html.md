@@ -13,7 +13,7 @@ The goal of the bundle is to provide a Java developer a set of API's to build mo
 
 An instance of [HTMLFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory.html) is used to create instances of API interfaces, which are then combined together. In applications where HTML API is used not in the context of a web request [DefaultHTMLFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/impl/DefaultHTMLFactory.html) class can be directly instantiated and used as HTMLFactory implementation. In the context of a web request, e.g. in routes or route operations, and instance of HTMLFactory can be obtained either by adapting [HttpServletRequestContext](http://www.nasdanika.org/server/apidocs/org.nasdanika.web/target/site/apidocs/org/nasdanika/web/HttpServletRequestContext.html) or by specifying a context parameter - in this case the framework will adapt the context to HTMLFactory.
 
-Many HTML interfaces extend [Producer](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Producer.html) and [Autocloseable](http://docs.oracle.com/javase/8/docs/api/java/lang/Autocloseable.html). Many API methods take objects as arguments to build a composite HTML object from parts.
+Many HTML interfaces extend [Producer](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Producer.html) and [AutoCloseable](http://docs.oracle.com/javase/8/docs/api/java/lang/AutoCloseable.html). Many API methods take objects as arguments to build a composite HTML object from parts.
 
 Objects are converted to HTML string (stringified) using the following algorithm (see. [UIElementImpl.toHTML()](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/src-html/org/nasdanika/html/impl/UIElementImpl.html#line.1063) source code):  
 
@@ -46,13 +46,13 @@ Low level HTML API provide means to construct HTML elements and manipulate their
 
 ``input(InputType)`` method can be used to create [input](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Input.html) elements. [InputType](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory.InputType.html) is an enumeration of input types. [TextArea](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/TextArea.html) and [Select](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Select.html) are created by ``textArea()`` and ``select()`` methods respectively.
 
-``fragment(Object...)`` method creates a [Fragment](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Fragment.html]], which is a collection of HTML elements which can be operated on as single unit.
+``fragment(Object...)`` method creates a [Fragment](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Fragment.html), which is a collection of HTML elements which can be operated on as single unit.
 
 Some other low-level factory methods include ``link(Object, Object...)``, ``ol(Iterable<?>)``, and ``ul(Iterable<?>)``.
 
 ## CSS Styles
 
-CSS styles can be set with ``style(String,Object)`` method or with UIElement ``style()`` method which returns [Style](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Style.html]] interface providing bindings for frequently used styles, e.g.
+CSS styles can be set with ``style(String,Object)`` method or with UIElement ``style()`` method which returns [Style](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Style.html) interface providing bindings for frequently used styles, e.g.
 
 ```java
 Tag tag = htmlFactory.div(content).style().text().size("150%");
@@ -68,8 +68,8 @@ Tag tag = htmlFactory.div(content).bootstrap().grid().container();
 ```
 
 ### Forms
-Bootstrap forms functionality is available through [Form](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Form.html]] interface. Inputs shall be created by 
-HTMLFactory and then added to [FormGroup](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FormGroup.html]], [FormInputGroup](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FormInputGroup.html]] or [InputGroup](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/InputGroup.html]] by invoking respective Form methods.
+Bootstrap forms functionality is available through [Form](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Form.html) interface. Inputs shall be created by 
+HTMLFactory and then added to [FormGroup](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FormGroup.html), [FormInputGroup](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FormInputGroup.html) or [InputGroup](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/InputGroup.html) by invoking respective Form methods.
 
 ### Glyphicons
 [Glyphicons](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Bootstrap.Glyphicons.html) enumeration contains a list of [Bootstrap glyphs](http://getbootstrap.com/components/#glyphicons) and ``glyphicon(Glyphicon)`` method can be used to create a glyph:
