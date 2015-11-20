@@ -354,5 +354,13 @@ public class DemoAppRoute implements Route {
 
 ## Code formatting
 
-The library formats output code. If, for some reason, formatting performed by the library is not sufficient, an HTML parser like [jsoup](http://jsoup.org/) can be used for output formatting. 
+The library formats output code. If, for some reason, formatting performed by the library is not sufficient, an HTML parser like [jsoup](http://jsoup.org/) can be used for output formatting.
+
+## References
+
+* Sources
+  * [Github](https://github.com/Nasdanika/server/tree/master/org.nasdanika.html)
+  * [Zipped](http://www.nasdanika.org/bundles/html/org.nasdanika.html-0.1.0-SNAPSHOT-sources.jar)
+* [JAR](http://www.nasdanika.org/bundles/html/org.nasdanika.html-0.1.0-SNAPSHOT.jar)
+  
 
