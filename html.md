@@ -1,6 +1,6 @@
 # HTML
 
-[org.nasdanika.html](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/index.html) bundle provides [[wp>Fluent_interface|fluent API]] for building HTML code including:
+[org.nasdanika.html](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/index.html) bundle provides [fluent API](https://en.wikipedia.org/wiki/Fluent_interface) for building HTML code including:
 
 * HTML (low level), 
 * [Bootstrap](http://getbootstrap.com/), 
@@ -11,20 +11,20 @@
 
 The goal of the bundle is to provide a Java developer a set of API's to build modern Web UI (Bootstrap, Font Awesome) and Single-Page Applications (AngularJS, KnockoutJS) without having to switch contexts (Java -> HTML, Bootstrap, ...) and without having to remember all the minutia of the underlying frameworks - API's, enumerations, and IDE code completion reduce mental load.   
 
-An instance of [[javadoc>org.nasdanika.html.HTMLFactory]] is used to create instances of API interfaces, which are then combined together. In applications where HTML API is used not in the context of a web request [[javadoc>org.nasdanika.html.impl.DefaultHTMLFactory]] class can be directly instantiated and used as HTMLFactory implementation. In the context of a web request, e.g. in routes or route operations, and instance of HTMLFactory can be obtained either by adapting [[javadoc>org.nasdanika.web.HttpServletRequestContext]] or by specifying a context parameter - in this case the framework will adapt the context to HTMLFactory.
+An instance of [HTMLFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory) is used to create instances of API interfaces, which are then combined together. In applications where HTML API is used not in the context of a web request [DefaultHTMLFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/impl/DefaultHTMLFactory) class can be directly instantiated and used as HTMLFactory implementation. In the context of a web request, e.g. in routes or route operations, and instance of HTMLFactory can be obtained either by adapting [HttpServletRequestContext](http://www.nasdanika.org/server/apidocs/org.nasdanika.web/target/site/apidocs/org/nasdanika/web/HttpServletRequestContext.html) or by specifying a context parameter - in this case the framework will adapt the context to HTMLFactory.
 
-Many HTML interfaces extend [[javadoc>org.nasdanika.html.Producer]] and [[javadoc>java.lang.Autocloseable]]. Many API methods take objects as arguments to build a composite HTML object from parts.
+Many HTML interfaces extend [Producer](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Producer) and [Autocloseable](http://docs.oracle.com/javase/8/docs/api/java/lang/Autocloseable.html). Many API methods take objects as arguments to build a composite HTML object from parts.
 
-Objects are converted to HTML string (stringified) using the following algorithm (see. [UIElementImpl.toHTML()](http://www.nasdanika.org/server/apidocs/src-html/org/nasdanika/html/impl/UIElementImpl.html#line.866) source code):  
+Objects are converted to HTML string (stringified) using the following algorithm (see. [UIElementImpl.toHTML()](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/src-html/org/nasdanika/html/impl/UIElementImpl.html#line.1063) source code):  
 
 * If object is ``null`` then it is treated as a blank string.
-* If object is [[javadoc>java.lang.String]], then it is used as-is. 
+* If object is [String](http://docs.oracle.com/javase/8/docs/api/java/lang/String.html), then it is used as-is. 
 * If object implements Producer, then its ``produce()`` method is invoked and return value is recursively passed to stringification. 
-* If object implements [[javadoc>org.nasdanika.html.FactoryProducer]], then its ``produce(HTMLFactory)`` method is invoked and return value is recursively passed to stringification. 
+* If object implements [FactoryProducer](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FactoryProducer), then its ``produce(HTMLFactory)`` method is invoked and return value is recursively passed to stringification. 
 * If ``Producer.Adapter`` was set in the factory with ``setProducerAdapter()`` method, then the adapter is used to adapt object to producer. If adapter returns non-null value then it is passed to stringification.
 * If ``FactoryProducer.Adapter`` was set in the factory with ``setFactoryProducerAdapter()`` method, then the adapter is used to adapt object to factory producer. If the adapter returns non-null value then it is passed to stringification.
-* If object is [[javadoc>java.io.InputStream]] or [[javadoc>java.io.Reader]], its content is converted to string.
-* If object is [[javadoc>java.net.URL]], then its input stream is used to retrieve text content.
+* If object is [InputStream](http://docs.oracle.com/javase/8/docs/api/java/io/InputStream) or [Reader](http://docs.oracle.com/javase/8/docs/api/java/io/Reader), its content is converted to string.
+* If object is [URL](http://docs.oracle.com/javase/8/docs/api/java/net/URL), then its input stream is used to retrieve text content.
 * Otherwise object's ``toString()`` method is invoked.
 
 Example - loading script from a classloader resource:
@@ -38,21 +38,21 @@ When ``close()`` method is invoked on HTML object, the object invokes ``close`` 
 ``Producer`` and ``FactoryProducer`` are functional interfaces. It allows to assemble HTML objects from lambdas and method references.
 
 ## Low level API
-Low level HTML API provide means to construct HTML elements and manipulate their content and attributes. Higher level API implementations are built leveraging low-level API. The base interface for most HTML element interfaces is [[javadoc>org.nasdanika.html.UIElement]]. HTML [[javadoc>org.nasdanika.html.Tag|tags]] can be created using ``tag(String, Object...)`` and ``tag(TagName, Object...)`` methods of HTMLFactory, where [[javadoc>org.nasdanika.html.Tag$TagName]] is an enumeration of tag names. 
+Low level HTML API provide means to construct HTML elements and manipulate their content and attributes. Higher level API implementations are built leveraging low-level API. The base interface for most HTML element interfaces is [UIElement](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/UIElement). HTML [Tag](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Tag|tags) can be created using ``tag(String, Object...)`` and ``tag(TagName, Object...)`` methods of HTMLFactory, where [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Tag$TagName) is an enumeration of tag names. 
 
 ``div(Object...)`` and ``span(Object...)`` are convenience methods - they invoke ``tag()`` behind the scenes.
 
 ``nextId()`` method can be used to generate element ID's.
 
-``input(InputType)`` method can be used to create [[javadoc>org.nasdanika.html.Input|input]] elements. [[javadoc>org.nasdanika.html.HTMLFactory$InputType]] is an enumeration of input types. [[javadoc>org.nasdanika.html.TextArea]] and [[javadoc>org.nasdanika.html.Select]] are created by ``textArea()`` and ``select()`` methods respectively.
+``input(InputType)`` method can be used to create [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Input|input) elements. [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory$InputType) is an enumeration of input types. [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/TextArea) and [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Select) are created by ``textArea()`` and ``select()`` methods respectively.
 
-``fragment(Object...)`` method creates a [[javadoc>org.nasdanika.html.Fragment]], which is a collection of HTML elements which can operated on as single unit.
+``fragment(Object...)`` method creates a [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Fragment]], which is a collection of HTML elements which can operated on as single unit.
 
 Some other low-level factory methods include ``link(Object, Object...)``, ``ol(Iterable<?>)``, and ``ul(Iterable<?>)``.
 
 ## CSS Styles
 
-CSS styles can be set with ``style(String,Object)`` method or with UIElement ``style()`` method which returns [[javadoc>org.nasdanika.html.Style]] interface providing bindings for frequently used styles, e.g.
+CSS styles can be set with ``style(String,Object)`` method or with UIElement ``style()`` method which returns [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Style]] interface providing bindings for frequently used styles, e.g.
 
 ```java
 Tag tag = htmlFactory.div(content).style().text().size("150%");
@@ -61,18 +61,18 @@ Tag tag = htmlFactory.div(content).style().text().size("150%");
 ## Bootstrap
 The HTML bundle API provides interfaces and methods for the majority of [Bootstrap](http://getbootstrap.com/) elements. The API attempts to follow Bootstrap documentation as close as possible - interface and method names shall be self-descriptive after getting familiar with Bootstrap.
 
-Bootstrap classes can be set on any UIElement by invoking ``bootstrap()`` method and then one of [[javadoc>org.nasdanika.html.Boostrap]] interface methods, e.g.:
+Bootstrap classes can be set on any UIElement by invoking ``bootstrap()`` method and then one of [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Boostrap]] interface methods, e.g.:
 
 ```java
 Tag tag = htmlFactory.div(content).bootstrap().grid().container();
 ```
 
 ### Forms
-Bootstrap forms functionality is available through [[javadoc>org.nasdanika.html.Form]] interface. Inputs shall be created by 
-HTMLFactory and then added to [[javadoc>org.nasdanika.html.FormGroup]], [[javadoc>org.nasdanika.html.FormInputGroup]] or [[javadoc>org.nasdanika.html.InputGroup]] by invoking respective Form methods.
+Bootstrap forms functionality is available through [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Form]] interface. Inputs shall be created by 
+HTMLFactory and then added to [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FormGroup]], [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FormInputGroup]] or [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/InputGroup]] by invoking respective Form methods.
 
 ### Glyphicons
-[[javadoc>org.nasdanika.html.HTMLFactory$Glyphicons]] enumeration contains a list of Bootstrap glyphs and ``glyphicon(Glyphicon)`` factory method can be used to create a glyph:
+[](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory$Glyphicons]] enumeration contains a list of Bootstrap glyphs and ``glyphicon(Glyphicon)`` factory method can be used to create a glyph:
 
 ```java
 Tag searchGlyph = htmlFactory.glyphicon(Glyphicon.search);
@@ -88,23 +88,23 @@ Tag searchGlyph = htmlFactory.glyphicon(Glyphicon.search);
 mySpan.fontAwesome().webApplication(WebApplication.desktop)
 ```
 
-``fontAwesome()`` factory method is a shortcut for ``span("").fontAwesome()``. [[javadoc>org.nasdanika.html.FontAwesome;Stack]] interface is used for creating [stacked icons](https://fortawesome.github.io/Font-Awesome/examples/#stacked), it can be created with the factory method ``fontAwesomeStack()``.
+``fontAwesome()`` factory method is a shortcut for ``span("").fontAwesome()``. [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FontAwesome;Stack]] interface is used for creating [stacked icons](https://fortawesome.github.io/Font-Awesome/examples/#stacked), it can be created with the factory method ``fontAwesomeStack()``.
 
 ## AngularJS
-[AngularJS](https://angularjs.org/) directives can be added to UIElement's by invoking ``angular()`` method and then one of methods of returned [[javadoc>org.nasdanika.html.Angular]] instance:
+[AngularJS](https://angularjs.org/) directives can be added to UIElement's by invoking ``angular()`` method and then one of methods of returned [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Angular]] instance:
 
 ```java
 myButton.angular().click("doCoolStuff()")
 ```
 
 ## Knockout
-Similarly to AngularJS directives, [Knockout](http://knockoutjs.com/index.html) bindings can be added to UIElement's by invoking ``knockout()`` methods and then of of methods of returned [[javadoc>org.nasdanika.html.Knockout]] instance:
+Similarly to AngularJS directives, [Knockout](http://knockoutjs.com/index.html) bindings can be added to UIElement's by invoking ``knockout()`` methods and then of of methods of returned [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Knockout]] instance:
 
 ```java
 myButton.knockout().click("doCoolStuff()")
 ```
 
-[[javadoc>org.nasdanika.html.KnockoutVirtualElement|Knockout virtual elements]] can be created with the factory's ``knockoutVirtualElement(Object... content)`` method.
+[](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/KnockoutVirtualElement|Knockout virtual elements]] can be created with the factory's ``knockoutVirtualElement(Object... content)`` method.
 
 ## Templates and interpolation
 HTMLFactory supports simple templating two [interpolate](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory.html#interpolate-java.lang.Object-org.nasdanika.html.HTMLFactory.TokenSource-) methods which expand ``{{token name}}`` tokens in the source. Source can be 
@@ -113,8 +113,8 @@ HTMLFactory supports simple templating two [interpolate](http://www.nasdanika.or
 * [[javadoc>java.net.URL]], 
 * [[javadoc>java.io.InputStream]], 
 * [[javadoc>java.io.Reader]],
-* [[javadoc>org.nasdanika.html.Producer]],
-* [[javadoc>org.nasdanika.html.FactoryProducer]],
+* [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Producer]],
+* [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/FactoryProducer]],
 * Object adaptable to Producer or FactoryProducer,
 * Any object - converted to String with ``toString()``.
 
@@ -133,7 +133,7 @@ Tag script = htmlFactory.tag(TagName.script, htmlFactory.interpolate(getClass().
 
 ## Application
 
-``applicationPanel()`` factory methods creates an instance of [[javadoc>org.nasdanika.html.ApplicationPanel]], which provides a convenient way to create web pages with a header, navigation bar, several conent panels and a footer.
+``applicationPanel()`` factory methods creates an instance of [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/ApplicationPanel]], which provides a convenient way to create web pages with a header, navigation bar, several conent panels and a footer.
 
 ``routerApplication()`` factory method generates a single-page application with a [Backbone route](http://backbonejs.org/#Router) which loads server-side content using [[wp>Ajax_(programming)|AJAX]] to an HTML element with ``id`` specified in the route path. In this page's URL from the information center ``http://localhost:8080/information-center/router/doc.html#router/doc-content//information-center/router/doc/bundle/org.nasdanika.web/doc/html.md``:
 
@@ -146,7 +146,7 @@ Tag script = htmlFactory.tag(TagName.script, htmlFactory.interpolate(getClass().
 
 Stylesheets and scripts used by the application can be set at the HTMLFactory level or specified by the client code. In Nasdanika Foundation Server applications application-wide scripts and stylesheets are configured through extensions in ``plugin.xml`` of the application bundle.
 
-``bootstrapRouterApplication()`` method is similar to ``routerApplicationMethod()`` but allows to specify a UI [[javadoc>org.nasdanika.html.Theme]]. Nasdanika Application Workspace Wizard generates applications with the default Bootstrap theme and themes from [Bootswatch](https://bootswatch.com/).
+``bootstrapRouterApplication()`` method is similar to ``routerApplicationMethod()`` but allows to specify a UI [](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Theme]]. Nasdanika Application Workspace Wizard generates applications with the default Bootstrap theme and themes from [Bootswatch](https://bootswatch.com/).
 
 ## Sample code
 The code below was generated by a wizard:
@@ -353,10 +353,15 @@ public class DemoAppRoute implements Route {
 }
 ``` 
 
-Screenshots:
+### Screenshots
 
-* ![default-theme](demo-app-default-theme.png)
-* ![slate-theme](demo-app-slate-theme.png)
+#### Default theme
+
+![default-theme](demo-app-default-theme.png)
+
+#### Slate theme
+
+![slate-theme](demo-app-slate-theme.png)
 
 ## Code formatting
 
