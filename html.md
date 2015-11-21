@@ -15,6 +15,14 @@ An instance of [HTMLFactory](http://www.nasdanika.org/server/apidocs/org.nasdani
 
 Many HTML interfaces extend [Producer](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Producer.html) and [AutoCloseable](http://docs.oracle.com/javase/8/docs/api/java/lang/AutoCloseable.html). Many API methods take objects as arguments to build a composite HTML object from parts.
 
+The simplest way to produce HTML from an object created by HTMLFactory is to invoke its ``toString()`` method. In classes which implement ``Producer`` ``toString()`` invokes ``produce()`` and then stringifies its return value:
+
+```java
+public String toString() {
+	return stringify(produce(0), 0);
+}
+```
+
 Objects are converted to HTML string (stringified) using the following algorithm (see. [UIElementImpl.toHTML()](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/src-html/org/nasdanika/html/impl/UIElementImpl.html#line.1063) source code):  
 
 * If object is ``null`` then it is treated as a blank string.
@@ -362,5 +370,6 @@ The library formats output code. If, for some reason, formatting performed by th
   * [Github](https://github.com/Nasdanika/server/tree/master/org.nasdanika.html)
   * [Zipped](http://www.nasdanika.org/bundles/html/org.nasdanika.html-0.1.0-SNAPSHOT-sources.jar)
 * [JAR](http://www.nasdanika.org/bundles/html/org.nasdanika.html-0.1.0-SNAPSHOT.jar)
+* [JavaDoc](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/index.html)
   
 
