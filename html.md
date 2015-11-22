@@ -11,7 +11,18 @@
 
 The goal of the bundle is to provide a Java developer a set of API's to build modern Web UI (Bootstrap, Font Awesome) and Single-Page Applications (AngularJS, KnockoutJS) without having to switch contexts (Java -> HTML, Bootstrap, ...) and without having to remember all the minutia of the underlying frameworks - API's, enumerations, and IDE code completion reduce mental load.   
 
-An instance of [HTMLFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory.html) is used to create instances of API interfaces, which are then combined together. In applications where HTML API is used not in the context of a web request [DefaultHTMLFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/impl/DefaultHTMLFactory.html) class can be directly instantiated and used as HTMLFactory implementation. In the context of a web request, e.g. in routes or route operations, and instance of HTMLFactory can be obtained either by adapting [HttpServletRequestContext](http://www.nasdanika.org/server/apidocs/org.nasdanika.web/target/site/apidocs/org/nasdanika/web/HttpServletRequestContext.html) or by specifying a context parameter - in this case the framework will adapt the context to HTMLFactory.
+The library uses [Factory](https://en.wikipedia.org/wiki/Factory_(object-oriented_programming))/[Builder](https://en.wikipedia.org/wiki/Builder_pattern) patterns similar to [Java DOM XML API](https://docs.oracle.com/javase/tutorial/jaxp/dom/index.html):
+* An instance of [HTMLFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/HTMLFactory.html) is used to create instances of API interfaces.
+* Instances created by the factory act as builders. 
+* HTML markup is produced by invoking ``toString()`` or ``produce()`` methods of API interfaces.
+
+Example:
+
+```java
+String scriptTag = htmlFactory.tag(TagName.script, getClass().getResource("Script.js")).toString();
+```
+
+In applications where HTML API is used not in the context of a web request [DefaultHTMLFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/impl/DefaultHTMLFactory.html) class can be directly instantiated and used as HTMLFactory implementation. In the context of a web request, e.g. in routes or route operations, and instance of HTMLFactory can be obtained either by adapting [HttpServletRequestContext](http://www.nasdanika.org/server/apidocs/org.nasdanika.web/target/site/apidocs/org/nasdanika/web/HttpServletRequestContext.html) or by specifying a context parameter - in this case the framework will adapt the context to HTMLFactory.
 
 Many HTML interfaces extend [Producer](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/org/nasdanika/html/Producer.html) and [AutoCloseable](http://docs.oracle.com/javase/8/docs/api/java/lang/AutoCloseable.html). Many API methods take objects as arguments to build a composite HTML object from parts.
 
