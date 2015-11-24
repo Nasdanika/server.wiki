@@ -375,6 +375,14 @@ public class DemoAppRoute implements Route {
 
 The library formats output code. If, for some reason, formatting performed by the library is not sufficient, an HTML parser like [jsoup](http://jsoup.org/) can be used for output formatting.
 
+## Dependencies
+The library depends on [Apache Commons Lang 3](https://commons.apache.org/proper/commons-lang/). In OSGi environment this dependency is taken care of by the framework.
+
+## Sample application
+[Task Manager](https://github.com/Nasdanika/task-manager) is a simple single-page application which demonstrates how to use the library,  Bootstrap and AngularJS API's in particular. The initial list of tasks in the application contains steps to get started with the HTML library.
+
+![screenshot](http://www.nasdanika.org/task-manager/task-manager.png)
+
 ## References
 
 * Sources
@@ -382,5 +390,8 @@ The library formats output code. If, for some reason, formatting performed by th
   * [Zipped](http://www.nasdanika.org/bundles/html/org.nasdanika.html-0.1.0-SNAPSHOT-sources.jar)
 * [JAR](http://www.nasdanika.org/bundles/html/org.nasdanika.html-0.1.0-SNAPSHOT.jar)
 * [JavaDoc](http://www.nasdanika.org/server/apidocs/org.nasdanika.html/target/site/apidocs/index.html)
+* [Apache Commons Lang 3](https://commons.apache.org/proper/commons-lang/)
+* [Task Manager](https://github.com/Nasdanika/task-manager)
+
   
 
