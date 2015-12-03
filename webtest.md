@@ -61,7 +61,7 @@ this can be useful when testing mobile applications in emulators.
 Setting ``NASDANIKA_WEBTEST_TAKE_SCREENSHOTS`` environment variable to ``no`` or ``false`` suppresses screenshot taking. It can be used on developers' machines and in some build configurations to speed-up test execution.  
 
 ### Customizing
-Test, actor and page classes may implement ``org.openqa.selenium.TakesScreenshot`` interface to customize how screenshot is taken. For example, [Appium](http://appium.io/) as of version 1.4.13.1 cannot take a screenshot in a WebView context, it needs to be switched to ``NATIVE_APP``, take a screenshot and then switched back. Page implementation classes which work on web views can either implement ``TakesScreenshot`` or switch from native to web view contexts and back in each method, which is more code to write and maintain.
+Test, actor and page classes may implement ``org.openqa.selenium.TakesScreenshot`` interface to customize how screenshot is taken. 
 
 ## Report structure
 
