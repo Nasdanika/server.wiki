@@ -13,7 +13,7 @@ screenshots after test/suite execution. Screenshots are collected transparently 
 intercepting invocations of test, actor, and page methods. Collected screenshots can be used for educational purposes - to show
 UI flows, and for quality reviews - to quickly explore how the target applications behaves on different browsers, devices and screen sizes. 
 
-The framework encourages separation of actor/page specification and implementation. 
+The framework encourages declarative development style leveraging annotations and separation of actor/page specification and implementation. 
 Such separation enables parallelization of development of tests and actor/page implementations against page specifications. 
 It also allows to write page/actor implementation-independent tests and run them against different implementations. The report provides 
 information about page/actor methods coverage which allows to track development progress in terms of delivered functionality.
@@ -46,7 +46,8 @@ be ``My very complex test``.
 to appear in the report.
 * **[Pending](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Pending.html)** - test methods with this annotation are not executed
 but included into the report. Tests which don't call any page or actor methods are automatically marked as pending. 
-* **[Wait](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Wait.html)** - test/actor/page methods and page classes may use this annotation to 
+* **[Context](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Context.html)** - can be added to page implementation classes and methods to declaratively switch context in [ContextAware](https://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/ContextAware.html) web drivers, e.g. switch between a web context and the native  contexts in a hybrid mobile application.
+* **[Wait](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Wait.html)** - page implementation class methods and page classes may use this annotation to 
 wait for a certain condition (e.g. visibility of a particular page element loaded using AJAX) before taking a screenshot and executing the method or initializing the page class.
 * **[Waits](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Waits.html)** - Composite wait - a collection of Wait annotations.
 * **[Screenshot](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Screenshot.html)** - Method annotation which allows to suppress taking screenshots or introduce a delay before taking a screenshot - 
