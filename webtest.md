@@ -49,10 +49,10 @@ to story [acceptance criteria](http://www.nasdanika.org/server/apidocs/org.nasda
 * **[Report](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Report.html)** - can be applied to a test class - case or suite - 
 to customize report generation.
 * **[ResultsModel](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/ResultsModel.html)** - can be applied to a test class or a test suite class to write [test results model](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest.model/target/site/apidocs/index.html) XML/XMI file and screenshots to disk. The results can then be:
-  * Stored in a binary repository.
-  * Published to the network.
-  * Wrapped into a bundle to be bundled with the product which was tested to become part of documentation served by the documentation route.
-  * Bundled with the [Nasdanika Information Center](https://github.com/Nasdanika/information-center).
+  * Stored in a binary repository or published to a network.
+  * Wrapped into an OSGi/Equinox bundle. The test results bundle can be:
+    * Packaged with the product which was tested and test results can become a part of the product documentation served by the documentation route.
+    * Packaged with/deployed to the [Nasdanika Information Center](https://github.com/Nasdanika/information-center).
   * Used to generate reports. 
 * **[Screenshot](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Screenshot.html)** - Method annotation which allows to suppress taking screenshots or introduce a delay before taking a screenshot - 
 this can be useful when testing mobile applications in emulators.
