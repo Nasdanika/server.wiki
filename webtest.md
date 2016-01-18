@@ -36,25 +36,33 @@ interfaces extending [Page](http://www.nasdanika.org/server/apidocs/org.nasdanik
 * **ActorFactory** - a factory interface for creating actors. 
 
 ## Annotations
-* **[Report](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Report.html)** - can be applied to a test class - case or suite - 
-to customize report generation.
-* **[Title](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Title.html)** - applies to test/actor/page classes and methods to customize
-how given class/method appears in the report. If this annotation is not provided the title is constructed from class/method name by splitting class/method
-name by camel case character class, capitalizing the first word and lower-casing the others. E.g. a title for ``myVeryComplexTest()`` method would
-be ``My very complex test``.  
+* **[ActorFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/ActorFactory.html)** - A field annotation to inject actor factory OSGi service into a test class.
+* **[Context](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Context.html)** - can be added to page implementation classes and methods to declaratively switch context in [ContextAware](https://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/ContextAware.html) web drivers, e.g. switch between a web context and the native  contexts in a hybrid mobile application.
 * **[Description](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Description.html)** - allows to attach a description to class/method
 to appear in the report.
-* **[Pending](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Pending.html)** - test methods with this annotation are not executed
 but included into the report. Tests which don't call any page or actor methods are automatically marked as pending. 
-* **[Context](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Context.html)** - can be added to page implementation classes and methods to declaratively switch context in [ContextAware](https://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/ContextAware.html) web drivers, e.g. switch between a web context and the native  contexts in a hybrid mobile application.
-* **[Wait](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Wait.html)** - page implementation class methods and page classes may use this annotation to 
-wait for a certain condition (e.g. visibility of a particular page element loaded using AJAX) before taking a screenshot and executing the method or initializing the page class.
-* **[Waits](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Waits.html)** - Composite wait - a collection of Wait annotations.
+* **[Link](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Link.html)** - link to an external resource. For example, actor interfaces may link to story [protagonist](http://www.nasdanika.org/server/apidocs/org.nasdanika.story/target/site/apidocs/org/nasdanika/story/Protagonist.html) implementations such as [persona](http://www.nasdanika.org/server/apidocs/org.nasdanika.story/target/site/apidocs/org/nasdanika/story/Persona.html), and test methods may link
+to story [acceptance criteria](http://www.nasdanika.org/server/apidocs/org.nasdanika.story/target/site/apidocs/org/nasdanika/story/AcceptanceCriterion.html).
+* **[Links](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Links.html)** - Composite link - a collection of Link annotations. In Java 8+ simply use multiple ``Link`` annotations.
+* **[PageFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/PageFactory.html)** - A field annotation to inject page factory OSGi service into a test class.
+* **[Pending](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Pending.html)** - test methods with this annotation are not executed
+* **[Report](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Report.html)** - can be applied to a test class - case or suite - 
+to customize report generation.
+* **[ResultsModel](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/ResultsModel.html)** - can be applied to a test class or a test suite class to write [test results model](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest.model/target/site/apidocs/index.html) XML/XMI file and screenshots to disk. The results can then be:
+  * Stored in a binary repository.
+  * Published to the network.
+  * Wrapped into a bundle to be bundled with the product which was tested to become part of documentation served by the documentation route.
+  * Bundled with the [Nasdanika Information Center](https://github.com/Nasdanika/information-center).
+  * Used to generate reports. 
 * **[Screenshot](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Screenshot.html)** - Method annotation which allows to suppress taking screenshots or introduce a delay before taking a screenshot - 
 this can be useful when testing mobile applications in emulators.
-* **[ActorFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/ActorFactory.html)** - A field annotation to inject actor factory OSGi service into a test class.
-* **[PageFactory](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/PageFactory.html)** - A field annotation to inject page factory OSGi service into a test class.
 * **[Service](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Service.html)** - A field annotation to inject an OSGi service into a test class, e.g. a service providing data for a parameterized test.
+* **[Title](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Title.html)** - applies to test/actor/page classes and methods to customize
+how given class/method appears in the report. If this annotation is not provided the title is constructed from class/method name by splitting class/method name by camel case character class, capitalizing the first word and lower-casing the others. E.g. a title for
+``myVeryComplexTest()`` method would be ``My very complex test``.  
+* **[Wait](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Wait.html)** - page implementation class methods and page classes may use this annotation to 
+wait for a certain condition (e.g. visibility of a particular page element loaded using AJAX) before taking a screenshot and executing the method or initializing the page class.
+* **[Waits](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Waits.html)** - Composite wait - a collection of Wait annotations. In Java 8+ simply use multiple ``Wait`` annotations.
 
 
 ## Screenshots
