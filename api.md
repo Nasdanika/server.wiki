@@ -25,5 +25,6 @@
 * [tools.design](http://www.nasdanika.org/server/apidocs/org.nasdanika.tools.design/target/site/apidocs/index.html)        
 * [web](http://www.nasdanika.org/server/apidocs/org.nasdanika.web/target/site/apidocs/index.html)                 
 * [webtest](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/index.html)             
+* [webtest.model](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest.model/target/site/apidocs/index.html)             
 * [webtest.performance](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest.performance/target/site/apidocs/index.html) 
 * [workspace.wizard](http://www.nasdanika.org/server/apidocs/org.nasdanika.workspace.wizard/target/site/apidocs/index.html)    
