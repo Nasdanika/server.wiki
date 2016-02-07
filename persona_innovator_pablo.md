@@ -37,9 +37,9 @@ It also serves the story model documentation with auto-generated UML diagrams as
 
 In addition to auto-generated UML diagrams, images of diagrams from the ECore diagram editor can also be linked to the documentation. While auto-generated UML diagrams are always in sync with the model and don't take any effort to build, diagram images taken from the editor may be more effective in communicating domain knowledge.  
 
-Pablo leverages [Nasdanika HTML](html.md) and company's Bootstrap theme to build Web and hybrid mobile UI compliant with the company branding guidelines. The UI code is implemented in the form routes - it is linked to the generated model classes and uses the model data to produce HTML.
+Pablo leverages [Nasdanika HTML](html) and company's Bootstrap theme to build Web and hybrid mobile UI compliant with the company branding guidelines. The UI code is implemented in the form routes - it is linked to the generated model classes and uses the model data to produce HTML.
 
-Along with development of the prototype UI Pablo creates automated UI tests with [Nasdanika Webtest](webtest.md). Pablo annotates test methods and actor/page classes to link them to acceptance criteria and actors/users/personas in the story model.
+Along with development of the prototype UI Pablo creates automated UI tests with [Nasdanika Webtest](webtest). Pablo annotates test methods and actor/page classes to link them to acceptance criteria and actors/users/personas in the story model.
 Nasdanika Webtest framework outputs test results in a form of a model with associated screenshots. 
 Test results are wrapped into an OSGi bundle, which becomes a part of the prototype product. 
 The documentation route links test results to user stories' acceptance criteria. 

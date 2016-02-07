@@ -15,7 +15,7 @@ Working on an NFS-based application developers stay focused on the domain instea
 ## Value proposition
 
 The value of the NFS is demonstrated through the __user stories__ of the __innovator persona__ 
-[Pablo](persona_innovator_pablo.md) in which he uses NFS to help him to achieve his __goals__.
+[Pablo](persona_innovator_pablo) in which he uses NFS to help him to achieve his __goals__.
 
 ## Quick start
 
