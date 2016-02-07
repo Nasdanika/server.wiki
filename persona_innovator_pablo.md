@@ -33,7 +33,7 @@ Story model element descriptions may include references to the domain model elem
 
 Once the first version model is ready Pablo generates Java code from the model, builds the product with Maven and Tycho and deploys it to the company intranet. 
 The documentation route of the product serves model documentation including auto-generated context UML diagrams for packages and classes. 
-It also serves the story model documentation with auto-generated UML diagrams as well. <sup><a name="sup-1" href="#footnote-1">1</a></sup>
+It also serves the story model documentation with auto-generated UML diagrams as well. <sup><a name="sup-1" href="#user-content-footnote-1">1</a></sup>
 
 In addition to auto-generated UML diagrams, images of diagrams from the ECore diagram editor can also be linked to the documentation. While auto-generated UML diagrams are always in sync with the model and don't take any effort to build, diagram images taken from the editor may be more effective in communicating domain knowledge.  
 
@@ -52,4 +52,4 @@ The above process allows Pablo to effectively and efficiently communicate projec
 
 
 ----
-<b><a name="footnote-1" href="#sup-1">1</a></b> Story model documentation and linking of test results to the story model is work-in-progress.
+<b><a name="footnote-1" href="#user-content-sup-1">1</a></b> Story model documentation and linking of test results to the story model is work-in-progress.
