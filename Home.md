@@ -12,6 +12,11 @@ NFS-based applications are built with Maven/Tycho and output of the build is an 
 
 Working on an NFS-based application developers stay focused on the domain instead of infrastructure plumbing - it reduces mental overload and context switching, facilitates rapid experimentation and model evolution, and shortens the cycle between an idea and usable software. 
 
+## Value proposition
+
+The value of the NFS is demonstrated through the __user stories__ of the __innovator persona__ 
+[Pablo](persona_innovator_pablo.md) in which he uses NFS to help him to achieve his __goals__.
+
 ## Quick start
 
 * Watch videos:
