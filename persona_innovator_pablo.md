@@ -40,6 +40,8 @@ In addition to auto-generated UML diagrams, images of diagrams from the ECore di
 
 Pablo leverages [Nasdanika HTML](html) and company's Bootstrap theme to build Web and hybrid mobile UI compliant with the company branding guidelines. The UI code is implemented in the form routes - it is linked to the generated model classes and uses the model data to produce HTML.
 
+Connectivity to back-end systems is done through helper reusable bundles, mapping between the domain model and back-end data structures is either implemented in the model itself or in helper classes.
+
 Along with development of the prototype UI Pablo creates automated UI tests with [Nasdanika Webtest](webtest). Pablo annotates test methods and actor/page classes to link them to acceptance criteria and actors/users/personas in the story model.
 Nasdanika Webtest framework outputs test results in a form of a model with associated screenshots. 
 Test results are wrapped into an OSGi bundle, which becomes a part of the prototype product. 
@@ -49,7 +51,8 @@ Generated slide-shows and videos are especially beneficial in communicating mobi
 
 Pablo checks-in all sources in a version control system and creates a build job on a CI server which automatically builds, tests, and deploys the product when changes are checked-in to the version control system.
 
-The above process allows Pablo to effectively and efficiently communicate project knowledge to multiple teams and quickly incorporate feedback.
+The above process allows Pablo to effectively and efficiently communicate project knowledge to multiple teams, quickly incorporate feedback, and demonstrate end-to-end traceability from requirements in the form user stories and acceptance criteria to 
+a working application as proven by recorded results of UI tests linked to the acceptance criteria.
 
 
 ----
