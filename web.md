@@ -52,11 +52,11 @@ Declaration in [plugin.xml](https://github.com/Nasdanika/examples/blob/master/or
 Routes to [AppRoute](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank.app/src/org/nasdanika/examples/bank/app/AppRoute.java#L38) which implements Route. Declaration in [plugin.xml](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank.app/plugin.xml#L22):
 ```xml
 <extension point="org.nasdanika.web.route">
-  <root_route
+  <root-route
         class="org.nasdanika.examples.bank.app.AppRoute"
         method="GET"
         pattern="app.html">
-  </root_route>
+  </root-route>
 </extension>
 ```
 ##### Route service
@@ -88,11 +88,11 @@ This kind of assembly of a web application from loosely coupled components is si
 #### Object route
 Declaration in [plugin.xml](https://github.com/Nasdanika/examples/blob/master/org.nasdanika.examples.bank.app/plugin.xml#L12):
 ```xml
-<object_route
+<object-route
       class="org.nasdanika.cdo.web.routes.CDOTransactionRoute"
       method="*"
       target="org.eclipse.emf.cdo.transaction.CDOTransaction">
-</object_route>
+</object-route>
 ```
 Routes are matched indirectly when ``WebContext.getAction(Object target, int pathOffset)`` method is invoked.
 
