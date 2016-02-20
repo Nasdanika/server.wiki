@@ -12,6 +12,8 @@ NFS-based applications are built with Maven/Tycho and output of the build is an 
 
 Working on an NFS-based application developers stay focused on the domain instead of infrastructure plumbing - it reduces mental overload and context switching, facilitates rapid experimentation and model evolution, and shortens the cycle between an idea and usable software. 
 
+In NSF-based applications Web UI is associated with model elements instead of "traditional" way of data being associated with UI through query parameters or path elements. The difference is rather profound! The "traditional" way conceptually corresponds to functional programming - application is a bunch of functions to which data is passed as parameters. The NSF approach corresponds to object-oriented programming - model elements "own" web behavior. In particular it allows to build polymorphic user interfaces, e.g. checking and credit cards account may have the same URL which renders a list of transactions, but rendering might be different.  
+
 ## Value proposition
 
 The value of the NFS is demonstrated through the __user stories__ of the __innovator persona__ 
