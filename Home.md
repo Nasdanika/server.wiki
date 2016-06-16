@@ -46,6 +46,7 @@ Online documentation:
 
 * [Architecture](architecture)
 * [WebTest](webtest) - a Web UI automated testing and documentation generation framework built on [Selenium WebDriver](http://www.seleniumhq.org/projects/webdriver/) and [JUnit](http://junit.org/). Take a look at a [sample report](http://www.nasdanika.org/examples/test-report/).
+* [Server-side Java Development for Innovators](http://server-side-java-development-for-innovators.books.nasdanika.org) - online book, work in progress.
 
 ## Resources
 * p2 repository - ``http://www.nasdanika.org/server/repository``
