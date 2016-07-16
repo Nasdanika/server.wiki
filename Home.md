@@ -52,3 +52,4 @@ Online documentation:
 * p2 repository - ``http://www.nasdanika.org/server/repository``
 * [API Docs](http://www.nasdanika.org/server/apidocs)
 * [Archived repository](http://www.nasdanika.org/server/org.nasdanika.repository-0.1.0-SNAPSHOT.zip)
+* [Docker images](https://hub.docker.com/r/nasdanika/bank/) for the [Nasdanika Bank](https://github.com/Nasdanika/bank) application built on the NFS.
