@@ -54,6 +54,9 @@ to customize report generation.
     * Packaged with the product which was tested and test results can become a part of the product documentation served by the documentation route.
     * Packaged with/deployed to the [Nasdanika Information Center](https://github.com/Nasdanika/information-center).
   * Used to generate reports. 
+* **[Sketch](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Sketch.html)** - test, actor and page methods and page classes may use this annotation to specify sketches/wireframes/mockups to be used
+as screenshots when SketchWebDriver instances is used by the test..
+* **[Sketches](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Sketches.html)** - Composite sketch - a collection of Wait annotations. In Java 8+ simply use multiple ``Sketch`` annotations.
 * **[Screenshot](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Screenshot.html)** - Method annotation which allows to suppress taking screenshots or introduce a delay before taking a screenshot - 
 this can be useful when testing mobile applications in emulators.
 * **[Service](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/target/site/apidocs/org/nasdanika/webtest/Service.html)** - A field annotation to inject an OSGi service into a test class, e.g. a service providing data for a parameterized test.
@@ -76,19 +79,19 @@ Test, actor and page classes may implement ``org.openqa.selenium.TakesScreenshot
 
 With WebTest it is possible to "capture" sketches or wireframes instead of screenshots. This technique can be used to elaborate and communicate application screen flows and screen structure before the application UI is available for testing. This is how it works:   
 
-* [Sketch](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/apidocs/org/nasdanika/webtest/Sketch.html) annotation can be used on test, actor, and page methods to specify sketches to be used instead of screenshots before and after method invocation, and on exception. It can also be used on page classes for before/after page construction "screenshots". Sketches can be PNG images, [PlantUML](http://plantuml.com) diagram specs (e.g. [Salt](http://plantuml.com/salt.html) wireframes), or any resources which can be loaded by a a web browser. In the case of PlantUML wireframes Eclipse users may benefit from [PlantUML Eclipse plug-in](http://plantuml.com/eclipse.html) which allows to preview salt wireframes.  
+* [Sketch](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/apidocs/org/nasdanika/webtest/Sketch.html) annotation can be used on test, actor, and page methods to specify sketches to be used instead of screenshots before and after method invocation, and on exception. It can also be used on page classes for before/after page construction "screenshots". Sketches can be PNG images, [PlantUML](http://plantuml.com) diagram specs (e.g. [Salt](http://plantuml.com/salt.html) wireframes), or any resources which can be loaded by a a web browser. In the case of PlantUML wireframes Eclipse users may benefit from [PlantUML Eclipse plug-in](http://plantuml.com/eclipse.html) which allows to preview salt wireframes. Methods and classes can have more than one Sketch annotation with different selectors to match different SketchWebDriver instances. E.g. ``sketch`` selector may match hand-drawn sketches, ``wireframe`` - wireframes, and ``mockup`` - mock-ups respectively. Or ``sketch/web`` may match browser sketches and ``sketch/mobile`` - mobile sketches. It can be further elaborated into, say ``sketch/mobile/portrait`` and ``sketch/mobile/landscape``, dimensions, etc.   
 
-* [SketchWebDriver](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/apidocs/org/nasdanika/webtest/SketchWebDriver.html) is a marker interface telling the framework to use sketches instead of screenshots. Instances of SketchWebDriver can be created with [WebTestUtil](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/apidocs/org/nasdanika/webtest/WebTestUtil.html).createSketchWebDriver() method. Tests and UI driver classes shall use sketch web driver instances as discriminators to switch between real tests and sketching (see below).
+* [SketchWebDriver](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/apidocs/org/nasdanika/webtest/SketchWebDriver.html) is a marker interface telling the framework to use sketches instead of screenshots. Instances of SketchWebDriver can be created with [WebTestUtil](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/apidocs/org/nasdanika/webtest/WebTestUtil.html).createSketchWebDriver(String selector) method. Tests and UI driver classes shall use sketch web driver instances as discriminators to switch between real tests and sketching (see below).
 
 * ``WebTestUtil.takeSketch()`` method can be used to capture a sketch during test method execution.
 
 ### Example: Parameterized tests with different drivers
 
 This section explains one possible use of sketching. In this example there is a parameterized test class with 
-different WebDriver classes as parameters. The page factory declares two WebDriver type constants - ``WEB_SKETCH_DRIVER`` and ``MOBILE_SKETCH_DRIVER``. 
+different WebDriver classes as parameters. The page factory declares two WebDriver type constants - ``WEB_SKETCH_DRIVER`` and ``MOBILE_SKETCH_DRIVER`` with ``sketch/web`` and ``sketch/mobile`` selectors respectively. 
 The test uses these constants as parameters.
 
-When a regular web driver is used the page factory creates page classes which actually use WebDriver API's to navigate through the web application. However, when ``WEB_SKETCH_DRIVER`` driver is passed to the page factory, it creates page classes which use sketches of web browser pages. Respectively, when ``MOBILE_SKETCH_DRIVER`` is passed to the page factory, it returns page implementations which use mobile UI sketches. 
+When a regular web driver is used the page factory creates page classes which actually use WebDriver API's to navigate through the web application. However, when ``WEB_SKETCH_DRIVER`` or ``MOBILE_SKETCH_DRIVER`` driver is passed to the page factory, it creates page classes which use sketches. The framework matches the driver selector to the annotation selector to choose a proper sketch. 
 
 This approach keeps test and actor methods the same for all types of drivers, only page implementations change. The report contains sketches along with screenshots, which allows to compare design to implementation side-by-side. Also, initially only sketch web drivers can be used, as was mentioned earlier. 
 
