@@ -14,10 +14,6 @@
   * [Editor](http://www.nasdanika.org/server/apidocs/org.nasdanika.cdo.security.editor/apidocs/index.html) 
 * [cdo.web](http://www.nasdanika.org/server/apidocs/org.nasdanika.cdo.web/apidocs/index.html)             
 * [cdo.web.doc](http://www.nasdanika.org/server/apidocs/org.nasdanika.cdo.web.doc/apidocs/index.html)         
-* Code generation              
-  * [Model](http://www.nasdanika.org/server/apidocs/org.nasdanika.codegen/apidocs/index.html)                 
-  * [Edit](http://www.nasdanika.org/server/apidocs/org.nasdanika.codegen.edit/apidocs/index.html)            
-  * [Editor](http://www.nasdanika.org/server/apidocs/org.nasdanika.codegen.editor/apidocs/index.html)    
 * [core](http://www.nasdanika.org/server/apidocs/org.nasdanika.core/apidocs/index.html)                
 * [core.tests](http://www.nasdanika.org/server/apidocs/org.nasdanika.core.tests/apidocs/index.html)          
 * [function](http://www.nasdanika.org/server/apidocs/org.nasdanika.function/apidocs/index.html)            
