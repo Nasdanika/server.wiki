@@ -63,6 +63,8 @@ e.g. auto-formatting of the entire compilation unit.
 
 At this point of time testing of Nasdanika bundles is manual. You can contribute by writing automated tests. In OSGi/Equinox tests are placed in fragment projects. You can use [Core Tests](https://github.com/Nasdanika/server/tree/master/org.nasdanika.core.tests) as a template.
 
+More information - [Tycho Eclipse Test Plugin](https://wiki.eclipse.org/Tycho/Packaging_Types#eclipse-test-plugin).
+
 #### Write JavaDoc
 
 We strive to make code self-descriptive, but if you find a place where it is not self-descriptive enough you can provide clarifications. Also, if you've written an example, a tutorial, or an article
