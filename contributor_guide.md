@@ -80,7 +80,7 @@ Sections below provide brief descriptions of bundles constituting Nasdanika Serv
   
 ## Bundles
 
-* WORK IN PROGRESS *
+*!!! WORK IN PROGRESS !!!*
 
 ### CDO
 
