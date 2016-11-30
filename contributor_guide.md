@@ -16,8 +16,8 @@ The basic pattern when developing with the NFS is as follows:
 * Work with the application domain objects and OSGi services in the context of the transaction.
 * Commit or rollback the transaction.
 
-On the one hand this pattern closely follows the DDD approach, on the other hand it is similar to the JavaScript event loop approach (and [JFace Data Binding Realms](https://wiki.eclipse.org/JFace_Data_Binding/Realm)) with the additional benefit of transparent persitence of the object model. 
-Similarity to the JavaScript event loop inspired scheduler, function and promise bundle groups which attempt to bring simple yet very powerful asynchronous JavaScript programming models
+On the one hand this pattern closely follows the DDD approach, on the other hand it is similar to the JavaScript event loop approach (and [JFace Data Binding Realms](https://wiki.eclipse.org/JFace_Data_Binding/Realm)) with the additional benefit of transparent persistence of the object model. 
+Similarity to the JavaScript event loop inspired scheduler, function and promise bundle groups which attempt to introduce simple yet very powerful asynchronous JavaScript programming models
 into the Java world and bring the meaning of asynchronicity to the next level where asynchronous operations may survive JVM restarts or be executed in a distributed environment. 
      
 
@@ -34,7 +34,7 @@ into the Java world and bring the meaning of asynchronicity to the next level wh
   * Jenkins/CircleCI or similar solutions.
   * Docker images.
 * Self-describing applications - the documentation system is part of the application
-  * Bunldes, components, services and their relationships. Visualizations - auto-generated UML diagrams.
+  * Bundles, components, services and their relationships. Visualizations - auto-generated UML diagrams.
   * ECore models documentation with visualizations by auto-generated UML diagrams.
   * Help topics.  
 
@@ -57,9 +57,10 @@ There are multiple ways how you can contribute to Nasdanika Foundation Server de
 
 If you use Nasdanika Foundation Server and can show that its value comparing to other approaches, you can let the world know about your experience by writing blog posts or articles.
 
-You can also build examples, write tutorials, and record videos about different aspects of the Nasdanika Foundation Server, e.g. how to build a WebSocket based web application.
+You can also build examples, write tutorials, post presentations on SlideShare, or record YTube videos about different aspects of the Nasdanika Foundation Server, 
+e.g. how to build a WebSocket based web application.
 
-Once you publish blog/article/example/tutorial/video, share a link with us by creating a issue, and we will publish the link on the Wiki.
+Once you publish blog/article/example/tutorial/presentation/video, share a link with us by creating a issue, and we will publish the link on the Wiki.
 
 ### Report bugs
 
@@ -217,62 +218,170 @@ It is used by the documentation system to generate documentation and visualizati
 
 ### Promise
 
-*!!! Work In Progress !!!* 
+The promise bundles were inspired by JavaScript promises, [Kris Kowal's Q](https://github.com/kriskowal/q) in particular.
+The goal of the bundles to provide a simple API for working with long-running asynchronous processes.
+
+The basic flow should be as follows:
+
+* ``Deferred`` is created using ``DeferredFactory`` service. Each deferred has a unique ID which can be stored by clients for looking up deferred in the future.
+* ``Promise`` is obtained from the deferred and its ``then()`` method is used to add fulfill, reject and progress handlers.
+* At some future point of time ``PromiseManager`` service is used to look up the Deferred up by its id. Then the Deferred is either fulfilled, rejected, or notified about progress.
+* The promise library invokes respective handlers registered with ``then()`` invocation.    
+
+``org.nasdanika.cdo.web`` bundle "gives" every object in a CDO repository a URL. What it means is that deferred's stored in the repository will automatically get an URL with a REST
+API and Web UI to obtain deferred's status, fulfill it, reject, or report progress.
+
+One interesting consequence of this approach is that humans may be "invoked" in the same manner as services, e.g.:
+
+* A deferred is created. 
+* Security domain is used to notify a user or a group of users about a work item (deferred). Depending on implementation it can be an e-mail notification or an item in user's in-application inbox or something else. In either case users are furnished with the deferred's URL.
+* A user navigates to the URL and uses the deferred's Web UI to fulfill or reject the deferred with appropriate data, e.g. collected with a web form or a wizard.
+* The system invokes deferred's handlers to continue processing.  
+
+The promise bundles are not fully implemented. Also separation of promise functionality into three bundles and the use of generics might be have to be reconsidered as too complex.
+Promise interfaces shall be moved to the ``org.nasdanika.cdo.promise`` bundle and generic types shall be replaced with ``getXXXType()`` methods, e.g. ``getFulfillmentType()``. 
 
 #### promise                    
+
+[org.nasdanika.promise](http://www.nasdanika.org/server/apidocs/org.nasdanika.promise/apidocs/index.html) bundle defines promise API - Deferred, Promise, DeferredFactory, and PromiseManager. The API is ECore/CDO agnostic.
+
 #### promise.cdo
-#### cdo.promise                
+
+[org.nasdanika.promise.cdo](http://www.nasdanika.org/server/apidocs/org.nasdanika.promise.cdo/apidocs/index.html) is a binding of promise interfaces to ``CDOTransactionContext``. 
+
+#### cdo.promise
+
+[org.nasdanika.cdo.promise](http://www.nasdanika.org/server/apidocs/org.nasdanika.cdo.promise/apidocs/index.html) is a CDO implementation of promises.
                 
-### provisioning               
-provisioning.feature       
-repository
+                
+### provisioning
+
+Currently [org.nasdanika.provisioning](http://www.nasdanika.org/server/apidocs/org.nasdanika.provisioning/apidocs/index.html) contains a single component which allows to poll p2 repositories
+and automatically install features found in these repositories without server restart.
+
+The following provisioning-related capabilities are expected to be added in the future:
+
+* Provisioning model to store a list of known repositories and installation history into a CDO repository.
+* Web UI and REST API to manage known repositories, install/uninstall features, and check for updates.                 
                  
-#### SCA
-#### cdo.sca                    
-#### cdo.sca.edit
-               
-#### sca                        
-#### sca.design                 
-#### sca.edit                   
-#### sca.editor                 
-sca.feature
+### SCA
+
+NFS features several SCA (Service Component Architecture) bundles. The bundles are not fully developed, they were created to capture the concept. 
+``org.nasdanika.cdo.sca`` is the only server runtime bundle. All bundles shall be moved to a separate repository.
+
+#### cdo.sca
+
+[org.nasdanika.cdo.sca](http://www.nasdanika.org/server/apidocs/org.nasdanika.cdo.sca/apidocs/index.html) contains a runtime model defining components and wires.
+ 
+The model is expected to be used in the following fashion:
+
+* Runtime model is generated from a desing model (see below), registered using an extension point and packaged into a bundle with supporting services/classes.
+* A bundle is deployed to a runtime environment.
+* A copy of a model instantiated, configured, stored in a CDO repository.
+* The instance is activated by invoking exported wires.
+
+The idea is to provide service wiring/execution model similar to OSGi, but with component definitions stored in a CDO repositories, so multiple service configuration can coexist at the same time, 
+and support of asynchronous execution using deferreds and promises. 
+
+For example, an sca model may be created for an automated build and deployment with manual steps, e.g. approval, deployment, manual testing.    
+  
+#### cdo.sca.edit  
+
+[org.nasdanika.cdo.sca.edit](http://www.nasdanika.org/server/apidocs/org.nasdanika.cdo.sca.edit/apidocs/index.html) provides edit support for ``org.nasdanika.cdo.sca`` bundle.
+
+#### Diagram editor
+
+The following bundles constitute an SCA diagram editor:
+
+* [org.nasdanika.sca](http://www.nasdanika.org/server/apidocs/org.nasdanika.sca/apidocs/index.html) - Design model used by the diagram editor. A runtime model is generated from the design model.
+* [org.nasdanika.sca.design](http://www.nasdanika.org/server/apidocs/org.nasdanika.sca.design/apidocs/index.html) - [Sirius](http://www.eclipse.org/sirius/) diagram editor.
+* [org.nasdanika.sca.edit](http://www.nasdanika.org/server/apidocs/org.nasdanika.sca.edit/apidocs/index.html) - Edit support.
+* [org.nasdanika.sca.editor](http://www.nasdanika.org/server/apidocs/org.nasdanika.sca.editor/apidocs/index.html) - Design model tree editor.
+
                 
-### server.jetty.feature       
 ### service-stopper
 
-### Story            
-story                      
-story.edit                 
-story.editor               
-story.feature
+``org.nasdanika.service-stopper`` is used to run Eclipse applications as Windows services. More information is here - https://github.com/Nasdanika/server/wiki/windows_service
 
-### Tools ?              
-tools.design               
-tools.feature
+### Story          
+
+User story model is used to capture user stories. Story models are bundled with the application and used by the documentation system. 
+The documentation system provides the means of visualizing story models as UML diagrams and linking results of automated UI tests to story model elements, providing traceability from requirements to tests.  
+
+* [org.nasdanika.cdo.story](http://www.nasdanika.org/server/apidocs/org.nasdanika.story/apidocs/index.html) - Model.                      
+* [org.nasdanika.cdo.story.edit](http://www.nasdanika.org/server/apidocs/org.nasdanika.story.edit/apidocs/index.html) - Edit support.                      
+* [org.nasdanika.cdo.story.editor](http://www.nasdanika.org/server/apidocs/org.nasdanika.story.editor/apidocs/index.html) - Editor.
+                      
+
+### Tools              
+
+[org.nasdanika.tools.design](http://www.nasdanika.org/server/apidocs/org.nasdanika.tools.design/apidocs/index.html) is a helper bundle for Sirius diagram editing.
               
-### transaction                
+### transaction      
+
+[org.nasdanika.transaciton](https://github.com/Nasdanika/server/tree/master/org.nasdanika.transaction) bundle features a component exposing JTA TransactionManager and UserTransaction services. The component is powered by [Atomikos Transaction Essentials](https://www.atomikos.com/Main/TransactionsEssentials).
+          
 ### web
 
-### WebTest                        
-webtest                    
-webtest.feature            
-webtest.model              
-webtest.model.routes       
-webtest.performance        
-webtest.performance.feature
+[org.nasdanika.web](http://www.nasdanika.org/server/apidocs/org.nasdanika.web/apidocs/index.html) is the foundation for NFS web functionality. It defines annotations, interfaces, and extension points
+to build route-based HTTP request processing. It also contains routing servlet class, HttpServletRequestContext implementation classes and DispatchingRoute class, which can dispatch HTTP requests to
+annotated methods.
 
+### WebTest   
+
+[WebTest](https://github.com/Nasdanika/server/wiki/webtest) is a Web UI testing framework. It is capable of capturing screenshots and storing test results into a ECore/CDO model.
+The model can then be deployed with the application and the documentation system displays test results and links them to user stories. 
+
+WebTest bundles shall be moved to their own repository. 
+
+* [org.nasdanika.webtest](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest/apidocs/index.html) - WebTest framework.
+* [org.nasdanika.webtest.model](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest.model/apidocs/index.html) - Test results model.
+* [org.nasdanika.webtest.model.routes](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest.model.routes/apidocs/index.html) - Web UI routes for the model. Currently model Web UI is part of the documentation system and as such this bundle shall be removed.
+* [org.nasdanika.webtest.performance](http://www.nasdanika.org/server/apidocs/org.nasdanika.webtest.performance/apidocs/index.html) - [Navigation timing](https://www.w3.org/TR/navigation-timing/) model.
+                         
 ### Workspace Wizard
-workspace.wizard           
-workspace.wizard.feature   
+
+[org.nasdanika.workspace.wizard](http://www.nasdanika.org/server/apidocs/org.nasdanika.workspace.wizard/apidocs/index.html) provides two wizards:
+
+* NFS Workspace Wizard - creates a set of projects constituting NFS application.
+* Modeling Workspace Wizard - creates a modeling project (Maven/Tycho enabled), parent, feature, repository, and aggregator projects.      
+
+Experience gained while working on the Workspace Wizard was one of the driving forces which led to creation of the "Code Generation" group of projects (see below). 
+Once the code generation projects are implemented, the Workspace Wizard will be moved to the code generation repository and refactored to use the code generation model instead of low level API's it facades.    
  
 ## Related projects
 
-### Codegen
+### Code Generation (Codegen)
+
+Repository - https://github.com/Nasdanika/codegen.
+
+This group of projects is under development. It will feature the following solutions:
+
+* Codegen
+  * ECore model which facades low level code generation API's - creation of projects, natures, files, folders, compilation units, merging of changes, ... 
+  * Editor to create template models and generate code from those models.
+* Codegen.ecore - a model and an editor which allow to generate code by selecting a subset of Ecore model elements and then choosing generation target(s). Generation targets are contributed through extensions. For example, Java classes to generate Web UI primitives (panels, tables, forms, dialogs, java script) may be generated for a particular user story by selecting domain object and their features participating in that particular story.
+* Codegen.ecore.targets.web - Codegen.ecore targets for generating Web UI routes and helper classes/methods leveraging the HTML bundle. Once available, it will be used to generate Web UI for the ``Bank`` web application (see below).
+* More targets will be created as needed, e.g. a target to generate Android UI for selected domain model elements. 
+
 
 ### Bank
 
+[Bank](https://github.com/Nasdanika/bank) web application is a reference implementation which demonstrates capabilities of NFS. Its development is explained in the ``Server side Java Development for Innovators`` online book (see below).
+
 ### Server side Java Development for Innovators
+
+Online book walking readers through NFS-base development process. 
+
+* [Book](http://server-side-java-development-for-innovators.books.nasdanika.org/)
+* [Sources](https://github.com/Nasdanika/server-side-java-development-for-innovators)
 
 ### Information Center
 
-### Task Manager 
+[Information center](https://github.com/Nasdanika/information-center) is an NFS application which features only the documentation system and has NFS models and bunldes with documentation installed.
+It is not currently functional and it needs adjustments in configuration.
+
+### Task Manager and UI tests 
+
+[Task Manager](https://github.com/Nasdanika/task-manager) is a simple Single Page Application built with the HTML bundle to be a test target for automated UI tests.
+[UI Tests](https://github.com/Nasdanika/task-manager-ui-tests) automated UI tests of the Task Manager application built with WebTest framework.
