@@ -24,8 +24,8 @@ The value of the NFS is demonstrated through the __user stories__ of the __innov
 Disclaimer - I have good enough understanding of Spring MVC, but in no way an expert.
 
 | Criteria               | Spring MVC  | Nasdanika Foundation Server |
-|-------------           |-------------|-----                        |
-| Number of Entity Types | Single-digits or low double digits serving a particular business function. E.g. Customer, Phone, Address | $1600 |
+|------------------------|-------------|-----------------------------|
+| Number of Entity Types | Single-digits or low double digits serving a particular business function. E.g. Customer, Phone, Address | Double digits serving  |
 | col 2 is      | centered      |   $12 |
 | zebra stripes | are neat      |    $1 |
 
