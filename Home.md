@@ -25,9 +25,13 @@ Disclaimer - I have good enough understanding of Spring MVC, but in no way an ex
 
 | Criteria               | Spring MVC  | Nasdanika Foundation Server |
 |------------------------|-------------|-----------------------------|
-| Number of Entity Types | Single-digits or low double digits serving a particular business function. E.g. Customer, Phone, Address | Double digits serving  |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+| Number of Entity Types | Single-digits or low double digits serving a particular business function. E.g. Customer, Phone, Address | Double digits serving the entire application. E.g. only the security model defines 17 types.  |
+| Number of instances    | Focused on serving large amounts of instances - millions of customers placing millions of orders. | Focus on rich models. Number of objects in thousands and low millions |
+| Repositories           | Repository per entity type, e.g. Customer repository. | Typically a single repository for Connected Data Object objects. It is possible to have multiple cross-referencing repositories. |
+| Entities               | Contain only data, e.g. Customer first name. | Contain data and behavior - EOperations. | 
+| Controllers            | POJO's identified by annotations or defined in xml files | Java classes (Routes) registered as extensions or OSGi services |
+| Services               | POJO's identified by annotations or defined in xml files | Model objects living in the repository and responsible for hosting behavior which doesn't naturally belong to domain objects. In the case of service objects their data is used as configuration. POJO's and OSGi services can also play a role of service. |
+| Security               | Role-based.                                              | Action-based because it might be difficult to define a particular set of roles for an application with a large number of entity types. Actions can be grouped (imply relationship) and granted to users or groups. Different objects in the model can define different action groupings. |  
 
 ## Quick start
 
