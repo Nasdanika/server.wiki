@@ -25,6 +25,7 @@ Disclaimer - I have good enough understanding of Spring MVC, but in no way an ex
 
 | Criteria               | Spring MVC  | Nasdanika Foundation Server |
 |------------------------|-------------|-----------------------------|
+| Paradigm               | Functional - controllers are mapped to fixed URL's and get entity ID as a parameter. Similar to functional programming - ``function(argument)``. | Object-oriented - entities have base URL's. Controllers (routes) are matched to entities by type and are mapped "under" entity url's. Similar to Object-Oriented programming - ``object.method()``. |
 | Number of Entity Types | Single-digits or low double digits serving a particular business function. E.g. Customer, Phone, Address. Typically limited use of polymorphism. | Double digits serving the entire application. E.g. the security model alone defines 17 types. Highly polymorpic. |
 | Number of instances    | Focuses on serving large amounts of instances - millions of customers placing millions of orders - to a large number of clients. | Focuses on serving rich models to a relatively small number of clients (workgroups, intranet applications). Number of objects in thousands and low millions. |
 | Repositories           | Repository per entity type, e.g. Customer repository. | Typically a single repository for Connected Data Object objects. It is possible to have multiple cross-referencing repositories. |
