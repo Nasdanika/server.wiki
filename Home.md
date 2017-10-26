@@ -25,7 +25,7 @@ Disclaimer - I have good enough understanding of Spring MVC, but in no way an ex
 
 | Criteria               | Spring MVC  | Nasdanika Foundation Server |
 |------------------------|-------------|-----------------------------|
-| Number of Entity Types | Single-digits or low double digits serving a particular business function. E.g. Customer, Phone, Address | Double digits serving the entire application. E.g. only the security model defines 17 types.  |
+| Number of Entity Types | Single-digits or low double digits serving a particular business function. E.g. Customer, Phone, Address | Double digits serving the entire application. E.g. the security model alone defines 17 types.  |
 | Number of instances    | Focused on serving large amounts of instances - millions of customers placing millions of orders. | Focus on rich models. Number of objects in thousands and low millions |
 | Repositories           | Repository per entity type, e.g. Customer repository. | Typically a single repository for Connected Data Object objects. It is possible to have multiple cross-referencing repositories. |
 | Entities               | Contain only data, e.g. Customer first name. | Contain data and behavior - EOperations. | 
