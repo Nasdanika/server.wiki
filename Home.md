@@ -32,7 +32,7 @@ Disclaimer - I have good enough understanding of Spring MVC, but in no way an ex
 | Entities               | Contain only data, e.g. Customer first name. | Contain data and behavior - EOperations. | 
 | Controllers            | POJO's identified by annotations or defined in xml files. | Java classes implementing Route interface registered as extensions or OSGi services. |
 | Services               | POJO's identified by annotations or defined in xml files. | Model objects living in the repository and responsible for hosting behavior which doesn't naturally belong to domain objects. In the case of service objects their data is used as configuration. POJO's and OSGi services can also play a role of service. |
-| Security               | Role-based.                                              | Action-based because it might be difficult to define a particular set of roles for an application with a large number of entity types. Similar to OS ACL's which are kept at a file/directory level - read, write, execute... Actions can be grouped (imply relationship) and granted to users or groups. Different objects in the model can define different action groupings. |  
+| Security               | Role-based.                                              | Action-based because it might be difficult to define a particular set of roles for an application with a large number of entity types. Similar to OS ACL's which are kept at a file/directory level - read, write, execute... Actions can be grouped (imply relationship) and granted to users or groups. Different model classes in the model can define different actions and groupings. |  
 
 ## Quick start
 
