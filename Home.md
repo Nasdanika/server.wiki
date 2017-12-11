@@ -55,7 +55,7 @@ Disclaimer - I have good enough understanding of Spring MVC, but in no way an ex
 [GitHub repository of the demo application used in the videos](https://github.com/Nasdanika/demo)   
 
 ## Documentation
-The bulk of the documentation is available through the documentation route of a NFS-based application, or through the [Nasdanika Information Center](https://github.com/Nasdanika/information-center), which is a NFS-based application.
+The bulk of the documentation is available through the documentation route of a NFS-based application.
 
 Online documentation:
 
@@ -65,6 +65,6 @@ Online documentation:
 
 ## Resources
 * p2 repository - ``http://www.nasdanika.org/server/repository``
-* [API Docs](http://www.nasdanika.org/server/apidocs)
+* [Model documentation](http://www.nasdanika.org/server/modeldoc/index.html)
 * [Archived repository](http://www.nasdanika.org/server/org.nasdanika.repository-0.1.0-SNAPSHOT.zip)
 * [Docker images](https://hub.docker.com/r/nasdanika/bank/) for the [Nasdanika Bank](https://github.com/Nasdanika/bank) application built on the NFS.
